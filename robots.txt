@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shimpirka.github.io/SGTVX24/sitemap.xml
