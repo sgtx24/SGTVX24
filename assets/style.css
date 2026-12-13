@@ -17,3 +17,14 @@ button,a,input{touch-action:manipulation}
 
 /* SGTVX24 site identity check (not a third-party platform verification) */
 .brand-name{display:flex;align-items:center;gap:7px}.verified-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2388e8;color:#fff;font-size:12px;font-weight:900;line-height:1;letter-spacing:0;vertical-align:middle;box-shadow:0 0 0 2px rgba(255,255,255,.12)}.verified-mark-footer{width:15px;height:15px;font-size:10px}
+
+/* Homepage latest-news cards */
+.latest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.latest-card{display:block;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px;min-width:0}
+.latest-card h3{font-size:18px;line-height:1.35;color:var(--navy);margin:10px 0}
+.latest-card p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.latest-meta{display:block;color:#8b671c;font-size:9px;font-weight:900;letter-spacing:.8px}
+.latest-more{font-size:12px;font-weight:800;color:#8b671c}
+.latest-card:hover{border-color:#c49a43;transform:translateY(-2px)}
+.latest-card-hold{border-top-color:#b98226;background:#fffaf0}
+@media(max-width:600px){.latest-grid{grid-template-columns:1fr}.latest-card{padding:17px}}
