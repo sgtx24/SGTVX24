@@ -1,36 +1,39 @@
 # SGTVX24 — Official Website
 
-Responsive static website for SGTVX24, designed for mobile and desktop.
+Independent, responsive newsroom website for SGTVX24. Built as a lightweight static site for GitHub Pages.
 
-## Included pages and assets
-- `index.html` — homepage
-- `news.html` — newsroom sections for news, research and analysis
+## Website sections
+- `index.html` — homepage and coverage overview
+- `news.html` — newsroom and dated reports
+- `research.html` — dedicated research desk and research methodology
+- `analysis.html` — dedicated analysis desk and editorial separation
 - `editorial-policy.html` — editorial standards and verification rules
 - `corrections.html` — corrections and accountability policy
 - `privacy.html` — privacy notice
-- `assets/style.css` — responsive design
-- `assets/site.js` — Somali, English and Amharic homepage language selector
+- `404.html` — not-found page
+- `assets/style.css` — responsive visual system
+- `assets/site.js` — homepage language selector: Somali, English, Amharic and Arabic
 - `assets/logo.svg` — SGTVX24 brand mark
 - `robots.txt`, `sitemap.xml`, `.nojekyll`
 
-## Publish with GitHub Pages
-1. Open repository **Settings**.
-2. Open **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then press **Save**.
-5. Wait for the Pages deployment to finish. GitHub will show the live website URL.
+## GitHub Pages
+Repository: https://github.com/sgtx24/SGTVX24
 
-Expected URL: https://shimpirka.github.io/SGTVX24/
+To publish: open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Confirm the deployment in the Actions/Pages status before announcing the site as live.
+
+Expected Pages URL (verify in repository Settings → Pages):
+https://sgtx24.github.io/SGTVX24/
 
 ## Editorial safeguards
-- Never publish unverified claims as established facts.
+- Never present unverified claims as established facts.
 - Mark pending claims **UNVERIFIED — HOLD FOR REVIEW**.
-- Include source links and publication dates with factual reporting.
-- Clearly distinguish reporting, analysis, opinion and sponsored content.
+- Attribute factual reporting to named sources and dates.
+- Distinguish reporting, analysis, opinion and sponsored content.
 - Correct material errors transparently.
+- Do not invent contact details, sources, quotations or publication credentials.
 
-## Publishing updates
-Edit the relevant HTML file in this repository. The current website is static: it has no CMS, database, user accounts, comments, or working submission form. Articles must be added by editing the newsroom page after editorial review.
+## Publishing workflow
+This is a static website. It currently has no CMS, database, secure newsroom login, comments system or live submission form. Add and review stories in the relevant HTML file before publishing. Never place passwords, private keys or personal contact details in public source files.
 
-## Before inviting public submissions
-Add a verified official editorial email address and any verified social accounts. Contact details are intentionally not invented or published until confirmed.
+## Language support
+The homepage includes Somali, English, Amharic and Arabic interface translations. Individual newsroom articles are currently published in Somali unless a translated edition is explicitly prepared and reviewed.
