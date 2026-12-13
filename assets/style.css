@@ -14,3 +14,6 @@ button,a,input{touch-action:manipulation}
 .search-status{font-size:11px;color:var(--muted);margin:7px 0 0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:420px){.brand b{font-size:22px}.brand small{font-size:8px;letter-spacing:1.3px}.header-inner,.nav-inner,.footer-inner{padding-left:16px;padding-right:16px}main{padding-left:16px;padding-right:16px}}
+
+/* SGTVX24 site identity check (not a third-party platform verification) */
+.brand-name{display:flex;align-items:center;gap:7px}.verified-mark{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2388e8;color:#fff;font-size:12px;font-weight:900;line-height:1;letter-spacing:0;vertical-align:middle;box-shadow:0 0 0 2px rgba(255,255,255,.12)}.verified-mark-footer{width:15px;height:15px;font-size:10px}
