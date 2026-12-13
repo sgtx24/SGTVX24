@@ -6,6 +6,7 @@
 <meta name="description" content="Wararka iyo falanqaynta SGTVX24: Soomaaliya, Itoobiya iyo arrimaha caalamka.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="SGTVX24 RSS" href="feed.xml">
 <title>Wararka | SGTVX24</title>
 <style>
 .story-list{display:grid;gap:16px}
@@ -21,14 +22,16 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">U gudub nuxurka</a>
 <div class="topline"><span>SGTVX24 · NEWSROOM</span><span>VERIFICATION FIRST</span></div>
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a><a class="button button-outline" href="index.html">Bogga hore</a></div></header>
 <nav class="main-nav"><div class="nav-inner"><a href="#news">Wararka</a><a href="#somalia">Soomaaliya</a><a href="#ethiopia">Itoobiya</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="#verification">Xaqiijin</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div></nav>
-<main>
+<main id="main-content">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">SGTVX24 NEWSROOM · 13 DECEMBER 2026</div><h1>Wararka iyo falanqaynta.</h1><p>Warbixinno ku saabsan Soomaaliya, Itoobiya iyo arrimaha caalamka. Xaqiiqooyinka la hubiyey waxaan ka soocnaa sheegashooyinka wali u baahan xaqiijin.</p></div></section>
 <section class="section" id="news">
 <div class="section-heading"><div><span class="eyebrow dark">LATEST REPORTS</span><h2>Wararkii ugu dambeeyey</h2></div></div>
-<div class="story-list">
+<form class="news-search" role="search" onsubmit="return false"><label for="news-search-input">Raadi wararka</label><input id="news-search-input" type="search" placeholder="Ku raadi cinwaan ama eray..." autocomplete="off"><p id="search-status" class="search-status" aria-live="polite">Dhammaan wararka ayaa muuqda.</p></form>
+<div class="story-list" id="news-story-list">
 <article class="story" id="somalia-dialogue">
 <div class="story-meta"><span class="story-tag">SIYAASADDA SOOMAALIYA</span><span>Muqdisho · 12 Diseembar 2026</span><span>SGTVX24 Control: la hubiyey</span></div>
 <h3>Soomaaliya oo waddada wada-hadal siyaasadeed; Puntland iyo Jubbaland oo ka digay hannaan kale</h3>
@@ -77,6 +80,9 @@
 </section>
 <div class="notice"><b>UNVERIFIED — HOLD FOR REVIEW</b><br>Sheegasho aan weli la xaqiijin looma soo bandhigo xaqiiqo sugan. Akhri <a href="editorial-policy.html">heerarka tifaftirka</a> iyo <a href="corrections.html">habka sixitaanka</a>.</div>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a><a href="privacy.html">Asturnaanta</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a><a href="privacy.html">Asturnaanta</a><a href="feed.xml">RSS Feed</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
+<script>
+(()=>{const input=document.getElementById("news-search-input");const list=document.getElementById("news-story-list");const status=document.getElementById("search-status");if(!input||!list||!status)return;const stories=[...list.querySelectorAll(".story")];input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase();let shown=0;stories.forEach(story=>{const match=story.textContent.toLocaleLowerCase().includes(q);story.hidden=!match;if(match)shown++;});status.textContent=q?`${shown} natiijo ayaa la helay.`:"Dhammaan wararka ayaa muuqda.";});})();
+</script>
 </body>
 </html>
