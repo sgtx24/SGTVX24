@@ -21,7 +21,7 @@ Repository: https://github.com/sgtx24/SGTVX24
 
 To publish: open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Confirm the deployment in the Actions/Pages status before announcing the site as live.
 
-Expected Pages URL (verify in repository Settings → Pages):
+Expected Pages URL (confirm the live URL in repository Settings → Pages):
 https://sgtx24.github.io/SGTVX24/
 
 ## Editorial safeguards
