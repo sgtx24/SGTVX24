@@ -122,3 +122,66 @@ main{max-width:1220px;margin:34px auto;padding:0 26px}
 @media(prefers-reduced-motion:reduce){
   .coverage-card,.latest-card,.button,.nav-inner a{transition:none}
 }
+
+
+/* SGTVX24 — International newsroom refresh */
+:root{
+ --navy:#07172d;--navy2:#102b4b;--gold:#dcb65f;
+ --paper:#f5f7fa;--ink:#14243a;--muted:#64748a;--line:#e2e8f0;
+}
+body{background:#f5f7fa;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.topline{padding-top:8px;padding-bottom:8px;background:#030e1e}
+.site-header{background:linear-gradient(110deg,#06152b 0%,#0d2948 72%,#143a5e 100%)}
+.header-inner{min-height:102px}
+.brand img{filter:drop-shadow(0 5px 12px #0005)}
+.brand small{letter-spacing:2.1px}
+.main-nav{background:#0c2543;border-bottom:1px solid #294663}
+.nav-inner a{position:relative;padding:16px 0;transition:color .2s ease}
+.nav-inner a:after{content:"";position:absolute;left:0;right:100%;bottom:8px;height:2px;background:var(--gold);transition:right .2s ease}
+.nav-inner a:hover:after,.nav-inner a:focus-visible:after{right:0}
+main{max-width:1240px}
+.hero{isolation:isolate;min-height:410px;border-radius:10px;box-shadow:0 20px 48px #07182f20}
+.hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;right:-110px;bottom:-210px;border:1px solid #dcb65f40;border-radius:50%;box-shadow:0 0 0 35px #dcb65f0b,0 0 0 75px #dcb65f08}
+.hero-copy{max-width:760px}
+.hero .eyebrow{letter-spacing:2.6px}
+.hero h1{max-width:730px}
+.section{margin-top:64px}
+.section-heading{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.coverage-grid{gap:18px}
+.coverage-card{background:linear-gradient(145deg,#fff,#fbfcfe);border-radius:8px;min-height:220px}
+.coverage-card:focus-visible,.latest-card:focus-visible{outline-offset:4px}
+.coverage-card h3{color:#102744}
+.latest-card{background:linear-gradient(145deg,#fff,#fbfcfe);border-radius:8px}
+.latest-card-hold{background:linear-gradient(145deg,#fffaf0,#fff)}
+.verification-banner{border:1px solid #f0dfb6;border-left:5px solid #c99b3d;border-radius:8px}
+.about-section{align-items:start}
+.principles-list{box-shadow:0 8px 25px #102b4b08}
+.principles-list div{transition:padding .18s ease}
+.principles-list div:hover{padding-left:10px}
+.management-note{border-left-width:4px}
+.site-footer{background:linear-gradient(115deg,#030e1e,#0c2949)}
+.footer-inner{row-gap:28px}
+a,.button,button{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+@media(min-width:1000px){
+ .main-nav{position:sticky;top:0}
+ .nav-inner{min-height:48px}
+ .coverage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topline{font-size:8px;letter-spacing:.7px}
+ .header-inner{gap:13px}
+ .hero{border-radius:7px}
+ .hero:after{width:240px;height:240px;right:-120px;bottom:-160px}
+ .section-heading{gap:9px}
+ .coverage-card{border-radius:7px}
+}
+@media(max-width:420px){
+ .topline span:first-child{max-width:55%}
+ .topline span:last-child{text-align:right}
+ .lang{padding:7px 10px}
+ .hero h1{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-inner a,.nav-inner a:after,.principles-list div{transition:none!important}
+}
