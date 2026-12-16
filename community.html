@@ -6,7 +6,7 @@
 <title>Bulshada SGTVX24</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.community-wrap{max-width:980px;margin:48px auto;padding:0 20px}.community-hero{background:#07182f;color:#fff;padding:34px;border-radius:14px}.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:24px}.community-card{border:1px solid #d9dee7;padding:22px;border-radius:12px;background:#fff}.community-card h2{font-size:1.15rem;color:#07182f}.community-note{padding:16px;background:#fff7df;border-left:4px solid #c69a38;margin-top:20px}.community-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.community-actions a{display:inline-block;padding:11px 16px;border-radius:7px;text-decoration:none;background:#c69a38;color:#07182f;font-weight:700}.community-actions a.secondary{background:transparent;border:1px solid #c69a38;color:#fff}.community-status{margin-top:16px;font-size:.95rem;opacity:.9}
+.community-wrap{max-width:980px;margin:42px auto;padding:0 20px}.community-hero{background:#07182f;color:#fff;padding:30px;border-radius:14px}.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}.community-card{border:1px solid #d9dee7;padding:20px;border-radius:12px;background:#fff;min-width:0}.community-card h2{font-size:1.15rem;color:#07182f}.community-card label{display:block;font-weight:650;margin:12px 0 5px}.community-card input,.community-card textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd3df;border-radius:7px;font:inherit}.community-card textarea{min-height:110px;resize:vertical}.community-card button,.community-actions a{display:inline-block;padding:10px 15px;border:0;border-radius:7px;text-decoration:none;background:#c69a38;color:#07182f;font-weight:700;cursor:pointer;margin:8px 6px 0 0}.community-card button.secondary{background:#e9edf3;color:#07182f}.community-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.community-actions a.secondary{background:transparent;border:1px solid #c69a38;color:#fff}.community-status{margin-top:14px;font-size:.95rem}.community-note{padding:14px;background:#fff7df;border-left:4px solid #c69a38;margin-top:20px;color:#332b18}.community-list{padding-left:0;list-style:none}.community-list li{border-top:1px solid #e3e7ed;padding:12px 0;overflow-wrap:anywhere}.muted{color:#657184;font-size:.92rem}.hidden{display:none!important}.community-actions a{color:#07182f}
 </style>
 </head>
 <body>
@@ -14,19 +14,140 @@
 <nav class="main-nav"><div class="nav-inner"><a href="index.html">Bogga hore</a><a href="news.html">Wararka</a><a href="community.html" aria-current="page">Bulshada</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div></nav>
 <main class="community-wrap">
 <section class="community-hero">
-<span class="eyebrow">SGTVX24 COMMUNITY</span>
-<h1>Bulshada SGTVX24</h1>
-<p>Akhristayaashu waxay yeelan karaan profile, ka qaybqaadan karaan doodaha, soo gudbin karaan warar iyo sixitaanno.</p>
+<span class="eyebrow">SGTVX24 COMMUNITY</span><h1>Bulshada SGTVX24</h1>
+<p>Akhristayaashu waxay samaysan karaan profile, faallooyin u diri karaan dib-u-eegis, soo gudbin karaan warar iyo sixitaanno.</p>
 <div class="community-actions"><a href="#account">Samee akoon / Gal</a><a class="secondary" href="#submit">Soo gudbi war ama sixitaan</a></div>
-<p class="community-status" id="connection-status">Xaalad: backend-ka Supabase wali lama xirin.</p>
+<p class="community-status" id="connection-status" role="status">Waxaa la hubinayaa isku-xirka...</p>
 </section>
 <div class="community-grid">
-<section class="community-card" id="account"><h2>Akkoon iyo profile</h2><p>Username, sawir iyo qoraal kooban. Email-kaaga laguma soo bandhigayo profile-ka dadweynaha.</p><p><strong>Login/Sign up:</strong> Waxa la hawlgelinayaa marka Supabase la xiro.</p></section>
-<section class="community-card"><h2>Faallooyinka</h2><p>Faallooyinka akhristayaasha waxay mari doonaan hubin ka hor inta aan dadweynaha loo bandhigin.</p></section>
-<section class="community-card" id="submit"><h2>Soo gudbi war</h2><p>Gudbi cinwaan, faahfaahin iyo link il ah. Sawirro/dukumentiyo waxay u baahan yihiin kayd ammaan ah oo Supabase Storage ah.</p></section>
-<section class="community-card"><h2>Sixitaan iyo cabasho</h2><p>Akhristayaashu waxay soo jeedin karaan sixitaan ama soo sheegi karaan faallo/akoon jebinaya xeerarka.</p></section>
+<section class="community-card" id="account">
+<h2>Akoon iyo profile</h2>
+<div id="auth-forms">
+<form id="signup-form"><h3>Samee akoon</h3>
+<label for="signup-name">Magaca muuqanaya</label><input id="signup-name" maxlength="60" required>
+<label for="signup-user">Username (3–24 xaraf)</label><input id="signup-user" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required>
+<label for="signup-email">Email</label><input id="signup-email" type="email" autocomplete="email" required>
+<label for="signup-password">Password (ugu yaraan 8 xaraf)</label><input id="signup-password" type="password" minlength="8" autocomplete="new-password" required>
+<button type="submit">Is diiwaangeli</button></form>
+<hr>
+<form id="login-form"><h3>Gal akoonkaaga</h3>
+<label for="login-email">Email</label><input id="login-email" type="email" autocomplete="email" required>
+<label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
+<button type="submit">Gal</button></form>
 </div>
-<div class="community-note"><strong>Ogeysiis:</strong> Boggan hadda waa hordhac muuqaal ah. Akoonnada, faallooyinka iyo gudbinta xogtu ma shaqaynayaan ilaa mashruuca Supabase la abuuro, SQL-ka la fuliyo, lana geliyo public project URL iyo anon key. Ha gelin service_role key ama furahaaga gaarka ah website-ka.</div>
+<div id="profile-panel" class="hidden"><p id="signed-in-as"></p>
+<form id="profile-form"><label for="profile-display">Magaca muuqanaya</label><input id="profile-display" maxlength="60">
+<label for="profile-bio">Qoraal kooban</label><textarea id="profile-bio" maxlength="240"></textarea>
+<button type="submit">Kaydi profile-ka</button></form><button class="secondary" id="logout-button" type="button">Ka bax</button></div>
+<p class="muted">Email-kaaga laguma soo bandhigayo profile-ka dadweynaha. Adeegso password kuu gaar ah.</p>
+</section>
+<section class="community-card" id="comments">
+<h2>Faallooyinka akhristayaasha</h2><p class="muted">Faallooyinka cusub waxay ahaanayaan pending ilaa tifaftire ansixiyo.</p>
+<form id="comment-form"><label for="comment-slug">Aqoonsiga maqaalka (article slug)</label><input id="comment-slug" maxlength="180" placeholder="Tusaale: article-title" required>
+<label for="comment-body">Faalladaada</label><textarea id="comment-body" minlength="1" maxlength="2000" required></textarea><button type="submit">U dir faallada dib-u-eegista</button></form>
+<h3>Faallooyin la ansixiyey</h3><ul id="comments-list" class="community-list"><li class="muted">Dooro maqaalka kore si aad u aragto faallooyinkiisa.</li></ul>
+</section>
+<section class="community-card" id="submit"><h2>Soo gudbi war</h2><p class="muted">War kasta waa la hubinayaa; gudbintu macnaheedu ma aha in la daabacayo.</p>
+<form id="news-form"><label for="news-headline">Cinwaanka</label><input id="news-headline" minlength="5" maxlength="180" required>
+<label for="news-details">Faahfaahinta</label><textarea id="news-details" minlength="20" maxlength="10000" required></textarea>
+<label for="news-source">Link-ga isha (haddii jiro)</label><input id="news-source" type="url" maxlength="1000" placeholder="https://..."><button type="submit">U dir tifaftirka</button></form>
+</section>
+<section class="community-card" id="correction"><h2>Sixitaan iyo cabasho</h2>
+<form id="correction-form"><label for="correction-slug">Aqoonsiga maqaalka</label><input id="correction-slug" maxlength="180" required>
+<label for="correction-details">Sharax sixitaanka ama sababta cabashada</label><textarea id="correction-details" minlength="10" maxlength="3000" required></textarea>
+<label for="correction-source">Link caddeyn (haddii jiro)</label><input id="correction-source" type="url" maxlength="1000" placeholder="https://..."><button type="submit">Dir sixitaanka</button></form>
+</section>
+</div>
+<div class="community-note"><strong>Ogeysiis:</strong> Akoonnada, profile-yada, faallooyinka iyo gudbinta wararka waxay ku xiran yihiin mashruuca Supabase. Faallooyinka iyo wararka la soo gudbiyo si toos ah looma daabacayo; waxay sugayaan dib-u-eegis. Ha soo gelin xog shakhsiyeed oo xasaasi ah.</div>
 </main>
 <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="https://www.facebook.com/sgtvx24">Facebook</a><a href="privacy.html">Asturnaanta</a></div><div class="copyright">© 2026 SGTVX24</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const PROJECT_URL = "https://jtippyvzlphyfhozuqly.supabase.co";
+  const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aXBweXZ6bHBoeWZob3p1cWx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDcxMTcsImV4cCI6MjExMzAyMzExN30.pCTWuHVQw6AmVev3c8maTbuYV-UCK0DpdBQzncg_I6w";
+  const $ = id => document.getElementById(id);
+  const status = message => { $("connection-status").textContent = message; };
+  const notify = message => window.alert(message);
+  if (!window.supabase || !window.supabase.createClient) {
+    status("Isku-xirku ma bilaaban: maktabadda Supabase lama soo dejin.");
+    return;
+  }
+  const db = window.supabase.createClient(PROJECT_URL, PUBLIC_ANON_KEY);
+  let currentUser = null;
+  const clean = value => String(value || "").trim();
+  const validUrl = value => !value || /^https:\/\//i.test(value);
+  async function refreshAuth() {
+    const {data, error} = await db.auth.getUser();
+    if (error) { status("Xaaladda akoonka lama hubin: " + error.message); return; }
+    currentUser = data.user || null;
+    $("auth-forms").classList.toggle("hidden", !!currentUser);
+    $("profile-panel").classList.toggle("hidden", !currentUser);
+    if (currentUser) {
+      $("signed-in-as").textContent = "Waxaad ku gashay: " + currentUser.email;
+      const {data: profile} = await db.from("profiles").select("username,display_name,bio").eq("id", currentUser.id).maybeSingle();
+      if (profile) { $("signed-in-as").textContent = "@" + profile.username + " · " + currentUser.email; $("profile-display").value = profile.display_name || ""; $("profile-bio").value = profile.bio || ""; }
+      status("Waad ku xiran tahay Supabase.");
+    } else status("Supabase waa la xiriiriyey. Gal ama samee akoon.");
+  }
+  $("signup-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const username = clean($("signup-user").value);
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) return notify("Username-ku ha ahaado 3–24 xaraf, tiro ama underscore.");
+    const {data,error} = await db.auth.signUp({email:clean($("signup-email").value),password:$("signup-password").value,options:{data:{username,display_name:clean($("signup-name").value)}}});
+    if (error) return notify("Diiwaangelintu way fashilantay: " + error.message);
+    if (data.session) { notify("Akoonka waa la sameeyey."); await refreshAuth(); }
+    else notify("Codsiga waa la helay. Ka eeg email-kaaga si aad u xaqiijiso akoonka, dabadeed gal.");
+  });
+  $("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const {error} = await db.auth.signInWithPassword({email:clean($("login-email").value),password:$("login-password").value});
+    if (error) return notify("Gelitaanku wuu fashilmay: " + error.message);
+    await refreshAuth();
+  });
+  $("logout-button").addEventListener("click", async () => {
+    const {error} = await db.auth.signOut();
+    if (error) return notify(error.message);
+    await refreshAuth();
+  });
+  $("profile-form").addEventListener("submit", async e => {
+    e.preventDefault(); if (!currentUser) return notify("Marka hore gal.");
+    const {error} = await db.from("profiles").update({display_name:clean($("profile-display").value),bio:clean($("profile-bio").value)}).eq("id",currentUser.id);
+    if (error) return notify("Profile-ka lama kaydin: " + error.message);
+    notify("Profile-ka waa la kaydiyey."); await refreshAuth();
+  });
+  async function loadComments() {
+    const slug = clean($("comment-slug").value);
+    if (!slug) return;
+    const list = $("comments-list"); list.replaceChildren();
+    const {data,error} = await db.from("comments").select("body,created_at").eq("article_slug",slug).eq("status","published").order("created_at",{ascending:false}).limit(50);
+    if (error) { list.textContent = "Faallooyinka lama soo qaadi karin: " + error.message; return; }
+    if (!data.length) { list.textContent = "Weli ma jiraan faallooyin la ansixiyey."; return; }
+    data.forEach(item => { const li=document.createElement("li"); const p=document.createElement("p"); p.textContent=item.body; const small=document.createElement("small"); small.className="muted"; small.textContent=new Date(item.created_at).toLocaleString(); li.append(p,small); list.append(li); });
+  }
+  $("comment-slug").addEventListener("change",loadComments);
+  $("comment-form").addEventListener("submit", async e => {
+    e.preventDefault(); if (!currentUser) return notify("Si aad faallo u dirto, marka hore gal akoonkaaga.");
+    const {error} = await db.from("comments").insert({article_slug:clean($("comment-slug").value),body:clean($("comment-body").value),user_id:currentUser.id,status:"pending"});
+    if (error) return notify("Faallada lama dirin: " + error.message);
+    $("comment-body").value=""; notify("Faallada waa la gudbiyey, waxayna sugaysaa hubin.");
+  });
+  $("news-form").addEventListener("submit", async e => {
+    e.preventDefault(); if (!currentUser) return notify("Si aad war u gudbiso, marka hore gal.");
+    const source=clean($("news-source").value); if (!validUrl(source)) return notify("Link-ga ishu waa inuu ku bilaabmaa https://");
+    const {error} = await db.from("news_submissions").insert({user_id:currentUser.id,headline:clean($("news-headline").value),details:clean($("news-details").value),source_url:source||null,status:"pending"});
+    if (error) return notify("Warka lama gudbin: " + error.message);
+    $("news-form").reset(); notify("Warka waa la gudbiyey, wuxuuna sugayaa dib-u-eegis.");
+  });
+  $("correction-form").addEventListener("submit", async e => {
+    e.preventDefault(); const source=clean($("correction-source").value);
+    if (!validUrl(source)) return notify("Link-ga caddeyntu waa inuu ku bilaabmaa https://");
+    const {error} = await db.from("correction_suggestions").insert({user_id:currentUser ? currentUser.id : null,article_slug:clean($("correction-slug").value),explanation:clean($("correction-details").value),evidence_url:source||null,status:"pending"});
+    if (error) return notify("Sixitaanka lama dirin: " + error.message);
+    $("correction-form").reset(); notify("Sixitaanka waa la gudbiyey, wuxuuna sugayaa dib-u-eegis.");
+  });
+  db.auth.onAuthStateChange(() => { setTimeout(refreshAuth,0); });
+  refreshAuth();
+})();
+</script>
 </body></html>
