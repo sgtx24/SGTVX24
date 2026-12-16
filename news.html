@@ -19,7 +19,8 @@
 .story-hold{border-left-color:#b98226;background:#fffaf0}
 .story-hold .story-tag{color:#805b16;background:#f7e9c5}
 .editor-note{font-size:12px;color:var(--muted);margin-top:12px}.story-byline{font-size:11px;color:var(--muted);margin:7px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.reporter-profile{display:flex;gap:14px;align-items:center;background:#f5f7fa;border:1px solid var(--line);padding:16px;margin:18px 0}.reporter-profile strong{display:block;color:var(--navy);font-size:15px}.reporter-profile span{font-size:12px;color:var(--muted)}
- .auto-news{padding-top:10px}.auto-news-notice{font-size:12px;color:#6b5a35;background:#fff8e8;border:1px solid #ead9ad;padding:12px 14px;margin:12px 0 18px}.auto-news-list{display:grid;gap:10px}.auto-news-item{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 17px;color:var(--navy);text-decoration:none}.auto-news-item:hover{border-color:var(--gold);transform:translateY(-1px)}.auto-news-item h3{font-size:16px;line-height:1.4;margin:6px 0}.auto-news-meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}.auto-news-item .open-source{font-size:11px;color:#8b671c;font-weight:800}.auto-news-loading{font-size:13px;color:var(--muted)}\n</style>
+ .auto-news{padding-top:10px}.auto-news-notice{font-size:12px;color:#6b5a35;background:#fff8e8;border:1px solid #ead9ad;padding:12px 14px;margin:12px 0 18px}.auto-news-list{display:grid;gap:10px}.auto-news-item{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 17px;color:var(--navy);text-decoration:none}.auto-news-item:hover{border-color:var(--gold);transform:translateY(-1px)}.auto-news-item h3{font-size:16px;line-height:1.4;margin:6px 0}.auto-news-meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}.auto-news-item .open-source{font-size:11px;color:#8b671c;font-weight:800}.auto-news-loading{font-size:13px;color:var(--muted)}\n.news-category-section{margin:30px 0 42px;scroll-margin-top:90px}.news-category-section>.section-heading{margin-bottom:15px}.news-category-section .story-list{display:grid;gap:16px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">U gudub nuxurka</a>
@@ -470,7 +471,69 @@
 </main>
 <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links">Facebook<a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a><a href="privacy.html">Asturnaanta</a><a href="feed.xml">RSS Feed</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
 <script>
-(()=>{const input=document.getElementById("news-search-input");const list=document.getElementById("news-story-list");const status=document.getElementById("search-status");if(!input||!list||!status)return;const stories=[...list.querySelectorAll(".story")];input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase();let shown=0;stories.forEach(story=>{const match=story.textContent.toLocaleLowerCase().includes(q);story.hidden=!match;if(match)shown++;});status.textContent=q?`${shown} natiijo ayaa la helay.`:"Dhammaan wararka ayaa muuqda.";});})();
+(()=>{
+ const input=document.getElementById("news-search-input"),root=document.getElementById("news-story-list"),status=document.getElementById("search-status");
+ if(!input||!root||!status)return;
+ const stories=[...root.querySelectorAll(".story")];
+ const groups=[
+  ["research-food-security","Cilmi-baaris","RESEARCH"],
+  ["daily-briefing","Wararka guud iyo caalamka","GENERAL"],
+  ["business-economy","Ganacsi iyo dhaqaale","BUSINESS"],
+  ["science-technology","Saynis iyo tiknoolaji","SCIENCE"],
+  ["climate-environment","Cimilo iyo deegaan","CLIMATE"],
+  ["fact-check-sudan","Hubinta xaqiiqooyinka","FACT CHECK"],
+  ["education-youth","Waxbarasho iyo dhalinyaro","EDUCATION"],
+  ["health-public","Caafimaadka dadweynaha","HEALTH"],
+  ["agriculture-livestock","Beeraha iyo xoolaha","AGRICULTURE"],
+  ["energy-infrastructure","Tamar iyo kaabayaal","ENERGY"],
+  ["aviation-transport","Duulimaad iyo gaadiid","TRANSPORT"],
+  ["international-relations","Xiriirka caalamiga","DIPLOMACY"],
+  ["culture-history","Dhaqan iyo taariikh","CULTURE"],
+  ["humanitarian-affairs","Arrimaha bani'aadamnimo","HUMANITARIAN"],
+  ["regional-affairs","Soomaaliya iyo Geeska Afrika","REGIONAL"],
+  ["pending-review","UNVERIFIED — HOLD FOR REVIEW","REVIEW"]
+ ];
+ const classify=story=>{
+  const tag=(story.querySelector(".story-tag")?.textContent||"").toUpperCase(),txt=story.textContent.toLowerCase();
+  if(story.classList.contains("story-hold")||tag.includes("UNVERIFIED"))return "pending-review";
+  if(/RESEARCH|CILMI-BAARIS|DARAASAD/.test(tag))return "research-food-security";
+  if(/FACT.?CHECK|HUBINTA XAQIIQOOYINKA/.test(tag))return "fact-check-sudan";
+  if(/BUSINESS|GANACSI|DHAQAALE|SUUQYADA|SAAMIYADA/.test(tag))return "business-economy";
+  if(/SCIENCE|SAYNIS|TECH|TIKNOOLOJI|AI/.test(tag))return "science-technology";
+  if(/CLIMATE|CIMILO|DEEGAAN/.test(tag))return "climate-environment";
+  if(/HEALTH|CAAFIMAAD/.test(tag))return "health-public";
+  if(/EDUCATION|WAXBARASHO|DHALINYARO/.test(tag))return "education-youth";
+  if(/AGRICULTURE|BEERAHA|XOOLAHA/.test(tag))return "agriculture-livestock";
+  if(/ENERGY|TAMAR|KAABAYAAL/.test(tag))return "energy-infrastructure";
+  if(/AVIATION|DUULIMAAD|GAADIID/.test(tag))return "aviation-transport";
+  if(/CULTURE|DHAQAN|TAARIIKH/.test(tag))return "culture-history";
+  if(/HUMANITARIAN|BANI.?AADAMNIMO|GARGAAR/.test(tag))return "humanitarian-affairs";
+  if(/DIPLOMACY|DIBLOMAASIYAD|XIRIIRKA CAALAMIGA/.test(tag))return "international-relations";
+  if(/SOMALIA|SOMALI|SOOMAALIYA|GEESKA AFRIKA|HORN OF AFRICA|ITOOBIYA|ETHIOPIA|DJIBOUTI|JABUUTI|SUDAN|SUUDAAN|ERITREA/.test(tag))return "regional-affairs";
+  if(/AFRICA|AFRIKA|EUROPE|ASIA|BARIGA DHEXE|MIDDLE EAST|CAALAMKA|GLOBAL|UKRAINE|RUUSHKA|ISRAEL|GAZA/.test(tag))return "daily-briefing";
+  if(/malaria|duumo|WHO|caafimaad|cudur/.test(txt))return "health-public";
+  if(/climate|cimilo|abaar|fatahaad|deegaan/.test(txt))return "climate-environment";
+  if(/trade|ganacsi|dhaqaale|suuq|maalgashi/.test(txt))return "business-economy";
+  if(/ai|technology|tiknoolaji|saynis/.test(txt))return "science-technology";
+  return "daily-briefing";
+ };
+ const buckets={};
+ groups.forEach(([id,title,tag])=>{
+  const section=document.createElement("section");section.className="news-category-section";section.id=id;
+  const heading=document.createElement("div");heading.className="section-heading";
+  heading.innerHTML='<div><span class="eyebrow dark">SGTVX24 · '+tag+'</span><h2>'+title+'</h2></div>';
+  const list=document.createElement("div");list.className="story-list";section.append(heading,list);root.append(section);buckets[id]=list;
+ });
+ stories.forEach(story=>buckets[classify(story)].appendChild(story));
+ groups.forEach(([id])=>{const section=document.getElementById(id);if(section&&!section.querySelector(".story"))section.remove();});
+ document.querySelectorAll(".coverage-card").forEach(card=>{
+  const label=(card.querySelector("h3")?.textContent||"").toLowerCase();
+  const map=[["cilmi","research-food-security"],["warbixin maalinle","daily-briefing"],["ganacsi","business-economy"],["saynis","science-technology"],["cimilo","climate-environment"],["hubinta","fact-check-sudan"],["waxbarasho","education-youth"],["caafimaad","health-public"],["beeraha","agriculture-livestock"],["tamar","energy-infrastructure"],["duulimaad","aviation-transport"],["xiriirka","international-relations"],["dhaqan","culture-history"],["bani","humanitarian-affairs"]];
+  const match=map.find(([word])=>label.includes(word));if(match)card.href="#"+match[1];
+ });
+ const all=[...root.querySelectorAll(".story")];
+ input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let shown=0;all.forEach(story=>{const ok=story.textContent.toLowerCase().includes(q);story.hidden=!ok;if(ok)shown++;});status.textContent=q?shown+" natiijo ayaa la helay.":"Wararka waxaa loo kala saaray qaybahooda.";});
+})();
 </script>
 
 
