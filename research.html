@@ -1,15 +1,97 @@
 <!doctype html>
-<html lang="so"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Cilmi-baarista SGTVX24: habraaca, ilaha xogta iyo daahfurnaanta."><link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css"><title>Cilmi-baaris | SGTVX24</title></head>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cilmi-baarista SGTVX24: daraasado, xog, habraac iyo ilo la hubin karo.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<title>Cilmi-baaris | SGTVX24</title>
+<style>
+.research-priorities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.priority-button{width:100%;height:100%;text-align:left;cursor:pointer;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:7px;padding:22px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.priority-button:hover,.priority-button:focus-visible{border-color:#c49a43;transform:translateY(-2px);box-shadow:0 8px 20px #102b4b12}
+.priority-button[aria-pressed="true"]{background:#fff9eb;border-color:#bd9138;box-shadow:0 0 0 2px #dcb65f35}
+.priority-button .category{display:block;margin-bottom:10px}
+.priority-button h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+.priority-button p{margin:0;color:var(--muted);font-size:13px}
+.research-results{margin-top:26px}
+.research-results-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.research-results-head h2{margin:4px 0 0;font-size:24px}
+.research-count{font-size:12px;color:var(--muted)}
+.research-list{display:grid;gap:12px;margin-top:16px}
+.research-item{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:17px 19px;text-decoration:none}
+.research-item:hover{border-color:#c49a43}
+.research-item h3{margin:7px 0;color:var(--navy);font-size:17px;line-height:1.4}
+.research-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.research-open{font-size:11px;font-weight:800;color:#8b671c}
+.research-state{background:#fff;border:1px solid var(--line);padding:18px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.research-priorities{grid-template-columns:1fr}.priority-button{padding:19px}.research-results-head{align-items:start;flex-direction:column}}
+</style>
+</head>
 <body>
-<a class="skip-link" href="#main-content">U gudub nuxurka</a><div class="topline"><span>SGTVX24 · RESEARCH DESK</span><span>DOCUMENTATION · EVIDENCE · TRANSPARENCY</span></div>
+<a class="skip-link" href="#main-content">U gudub nuxurka</a>
+<div class="topline"><span>SGTVX24 · RESEARCH DESK</span><span>DOCUMENTATION · EVIDENCE · TRANSPARENCY</span></div>
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a><a class="button button-outline" href="index.html">Bogga hore</a></div></header>
 <nav class="main-nav"><div class="nav-inner"><a href="index.html">Bogga hore</a><a href="news.html">Wararka</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div></nav>
-<main id="main-content"><section class="hero"><div class="hero-copy"><span class="eyebrow">RESEARCH DESK · SGTVX24</span><h1>Cilmi-baaris ku dhisan caddayn iyo ilo la hubin karo.</h1><p>Qaybtani waxay soo bandhigaysaa daraasado, xog ururin, dukumentiyo iyo baadhitaanno qoto dheer. Natiijo lama daabacayo ilaa habka iyo ilaha la sharxo.</p></div></section>
-<section class="section"><div class="section-heading"><div><span class="eyebrow dark">RESEARCH PRIORITIES</span><h2>Meelaha cilmi-baaristu diiradda saarto</h2></div></div><div class="coverage-grid">
-<article class="coverage-card"><span class="category">HORN OF AFRICA</span><h3>Geeska Afrika</h3><p>Siyaasadda, maamulka, bulshada, dhaqaalaha iyo xiriirka gobolka.</p></article>
-<article class="coverage-card"><span class="category">CLIMATE & ENVIRONMENT</span><h3>Cimilada iyo deegaanka</h3><p>Roobabka, biyo-yaraanta, xaalufka dhulka, deegaanka iyo adkaysiga bulshada.</p></article>
-<article class="coverage-card"><span class="category">PUBLIC POLICY</span><h3>Dowladnimada iyo adeegyada</h3><p>Siyaasadaha dadweynaha, adeegyada aasaasiga ah iyo isla-xisaabtanka.</p></article>
-</div></section>
+<main id="main-content">
+<section class="hero"><div class="hero-copy"><span class="eyebrow">RESEARCH DESK · SGTVX24</span><h1>Cilmi-baaris ku dhisan caddayn iyo ilo la hubin karo.</h1><p>Qaybtani waxay soo bandhigaysaa daraasado, xog ururin, dukumentiyo iyo baadhitaanno qoto dheer. Natiijo lama daabacayo ilaa habka iyo ilaha la sharxo.</p></div></section>
+<section class="section" aria-labelledby="priority-title">
+<div class="section-heading"><div><span class="eyebrow dark">RESEARCH PRIORITIES</span><h2 id="priority-title">Meelaha cilmi-baaristu diiradda saarto</h2><p>Taabo qayb si aad u shaandhayso daraasadaha la xiriira. “Dhammaan” wuxuu soo bandhigayaa dhammaan cilmi-baarista la heli karo.</p></div></div>
+<div class="research-priorities" role="group" aria-label="Shaandhee cilmi-baarista">
+<button class="priority-button" type="button" data-filter="all" aria-pressed="true"><span class="category">ALL RESEARCH</span><h3>Dhammaan cilmi-baarista</h3><p>Dhammaan daraasadaha iyo warbixinnada cilmiyeed ee feed-ka ku jira.</p></button>
+<button class="priority-button" type="button" data-filter="horn" aria-pressed="false"><span class="category">HORN OF AFRICA</span><h3>Geeska Afrika</h3><p>Siyaasadda, maamulka, bulshada, dhaqaalaha iyo xiriirka gobolka.</p></button>
+<button class="priority-button" type="button" data-filter="climate" aria-pressed="false"><span class="category">CLIMATE & ENVIRONMENT</span><h3>Cimilada iyo deegaanka</h3><p>Roobabka, biyo-yaraanta, xaalufka dhulka, deegaanka iyo adkaysiga bulshada.</p></button>
+<button class="priority-button" type="button" data-filter="policy" aria-pressed="false"><span class="category">PUBLIC POLICY</span><h3>Dowladnimada iyo adeegyada</h3><p>Siyaasadaha dadweynaha, adeegyada aasaasiga ah iyo isla-xisaabtanka.</p></button>
+<button class="priority-button" type="button" data-filter="science" aria-pressed="false"><span class="category">SCIENCE & TECHNOLOGY</span><h3>Saynis, caafimaad iyo tiknoolaji</h3><p>Daraasadaha sayniska, caafimaadka, teknoolajiyada iyo joornaallada cilmiyeed.</p></button>
+</div>
+<div class="research-results" aria-live="polite">
+<div class="research-results-head"><div><span class="eyebrow dark">RESEARCH LIBRARY</span><h2 id="research-list-title">Dhammaan cilmi-baarista</h2></div><span class="research-count" id="research-count">Xogta waa la soo rarayaa…</span></div>
+<div class="research-list" id="research-list"><p class="research-state">Cilmi-baarista cusub waa la soo rarayaa…</p></div>
+</div>
+</section>
 <section class="section"><div class="section-heading"><div><span class="eyebrow dark">RESEARCH METHOD</span><h2>Habka shaqada</h2></div></div><div class="empty-state" style="text-align:left"><h3>1. Su'aasha cilmi-baarista</h3><p>Su'aal cad, baaxad la qeexay iyo muddada xogta la eegayo.</p><h3>2. Ilaha iyo xog ururinta</h3><p>Dokumentiyo rasmi ah, xog furan, daraasado cilmiyeed iyo wareysiyo oggolaansho leh. Isha iyo taariikhda helitaanka waa la diiwaangeliyaa.</p><h3>3. Hubinta iyo xaddidaadaha</h3><p>Isbarbardhig ilo kala madax-bannaan, sheeg xaddidaadaha xogta, kana fogow gunaanad aan caddayn taageerin.</p><h3>4. Daabacaad iyo sixid</h3><p>Habka, tixraacyada, taariikhda iyo sixitaannada muhiimka ah si cad ayaa loo muujiyaa.</p></div></section>
-<div class="notice"><b>STATUS: RESEARCH FRAMEWORK</b><br>Halkan hadda waxaa yaalla habraaca cilmi-baarista. Daraasad gaar ah looma calaamadayn natiijo la xaqiijiyey ilaa xogteeda iyo tixraacyadeeda la daabaco.</div></main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="https://www.facebook.com/sgtvx24" target="_blank" rel="noopener noreferrer" aria-label="SGTVX24 on Facebook">Facebook</a><a href="news.html">Wararka</a><a href="analysis.html">Falanqayn</a><a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer></body></html>
+<div class="notice"><b>STATUS: RESEARCH FRAMEWORK</b><br>Wararka iyo daraasadaha otomaatiga ah waa cinwaanno laga soo xigtay ilaha asalka ah; SGTVX24 si madax-bannaan uma xaqiijin dhammaantood. Qaybaha aan weli lahayn daraasado ku habboon waxay si cad u sheegi doonaan in aan xog la helin.</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="https://www.facebook.com/sgtvx24" target="_blank" rel="noopener noreferrer" aria-label="SGTVX24 on Facebook">Facebook</a><a href="news.html">Wararka</a><a href="analysis.html">Falanqayn</a><a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
+<script>
+(()=>{
+ const buttons=[...document.querySelectorAll("[data-filter]")];
+ const list=document.getElementById("research-list");
+ const count=document.getElementById("research-count");
+ const heading=document.getElementById("research-list-title");
+ const titles={all:"Dhammaan cilmi-baarista",horn:"Geeska Afrika",climate:"Cimilada iyo deegaanka",policy:"Dowladnimada iyo adeegyada",science:"Saynis, caafimaad iyo tiknoolaji"};
+ let items=[];
+ let active="all";
+ const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const formatDate=value=>{try{return new Intl.DateTimeFormat("so-ET",{dateStyle:"medium",timeZone:"Africa/Addis_Ababa"}).format(new Date(value));}catch(error){return String(value??"");}};
+ const matches=(item,filter)=>{
+  const text=[item.title,item.source,item.category].join(" ").toLowerCase();
+  if(filter==="all")return true;
+  if(filter==="climate")return /environment|climate|ecology|weather|earth|conservation|biodiversity/.test(text);
+  if(filter==="science")return /science|health|technology|journal|nature|medical|biology|physics|research/.test(text);
+  if(filter==="horn")return /horn of africa|ethiopia|somalia|somaliland|djibouti|eritrea|regional/.test(text);
+  if(filter==="policy")return /policy|governance|government|public service|development|economics/.test(text);
+  return false;
+ };
+ const render=()=>{
+  heading.textContent=titles[active];
+  buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
+  const selected=items.filter(item=>matches(item,active));
+  count.textContent=selected.length+" daraasado / warbixinno";
+  if(!selected.length){
+   const msg=active==="all"?"Weli ma jiraan daraasado la heli karo. Fadlan mar kale hubi marka feed-ka xiga la cusboonaysiiyo.":"Qaybtan weli lagama helin daraasado ku jira ilaha otomaatiga ah. Tani macnaheedu ma aha in mawduucu aanu lahayn cilmi-baaris.";
+   list.innerHTML='<p class="research-state">'+msg+'</p>';
+   return;
+  }
+  list.innerHTML=selected.map(item=>'<a class="research-item" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer"><div class="research-meta"><span>'+escapeHTML(item.source)+'</span><span>'+escapeHTML(item.category)+'</span><span>'+escapeHTML(formatDate(item.published))+'</span></div><h3>'+escapeHTML(item.title)+'</h3><span class="research-open">Akhri isha asalka ah ↗</span></a>').join("");
+ };
+ buttons.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;render();}));
+ fetch("latest-news.json?updated="+Date.now(),{cache:"no-store"})
+  .then(response=>{if(!response.ok)throw new Error("Feed unavailable");return response.json();})
+  .then(data=>{items=Array.isArray(data.research_items)?data.research_items:[];render();})
+  .catch(()=>{count.textContent="Xogta hadda lama heli karo";list.innerHTML='<p class="research-state">Cilmi-baarista otomaatiga ah hadda lama heli karo. Fadlan dib u eeg mar dambe.</p>';});
+})();
+</script>
+</body>
+</html>
