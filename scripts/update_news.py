@@ -15,14 +15,21 @@ from html import unescape
 from pathlib import Path
 
 FEEDS = [
-    ("BBC World", "World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
-    ("BBC Africa", "Africa", "https://feeds.bbci.co.uk/news/world/africa/rss.xml"),
-    ("BBC Business", "Business", "https://feeds.bbci.co.uk/news/business/rss.xml"),
-    ("BBC Technology", "Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
-    ("Al Jazeera", "World", "https://www.aljazeera.com/xml/rss/all.xml"),
-    ("UN News", "World", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
-    ("Shabelle Media", "Regional", "https://shabellemedia.com/feed/"),
-    ("Somali Dispatch", "Regional", "https://somalidispatch.com/feed/"),
+    # Daily reporting: international and Horn of Africa publishers.
+    ("BBC World", "World", "daily", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC Africa", "Africa", "daily", "https://feeds.bbci.co.uk/news/world/africa/rss.xml"),
+    ("BBC Business", "Business", "daily", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+    ("BBC Technology", "Technology", "daily", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
+    ("Al Jazeera", "World", "daily", "https://www.aljazeera.com/xml/rss/all.xml"),
+    ("UN News", "World", "daily", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
+    ("Shabelle Media", "Regional", "daily", "https://shabellemedia.com/feed/"),
+    ("Somali Dispatch", "Regional", "daily", "https://somalidispatch.com/feed/"),
+    # Research desk: separate from daily current-affairs headlines.
+    ("ScienceDaily – Top Science", "Science research", "research", "https://www.sciencedaily.com/rss/top/science.xml"),
+    ("ScienceDaily – Health", "Health research", "research", "https://www.sciencedaily.com/rss/top/health.xml"),
+    ("ScienceDaily – Environment", "Environment research", "research", "https://www.sciencedaily.com/rss/top/environment.xml"),
+    ("ScienceDaily – Technology", "Technology research", "research", "https://www.sciencedaily.com/rss/top/technology.xml"),
+    ("Nature", "Journal research", "research", "https://www.nature.com/nature.rss"),
 ]
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW.timestamp() - 72 * 60 * 60
@@ -40,7 +47,7 @@ def get_text(item, *names):
     return ""
 
 items, seen, successes = [], set(), 0
-for source, category, url in FEEDS:
+for source, category, stream, url in FEEDS:
     try:
         request = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(request, timeout=20) as response:
@@ -70,6 +77,7 @@ for source, category, url in FEEDS:
                 "url": link,
                 "source": source,
                 "category": category,
+                "stream": stream,
                 "published": published.isoformat(),
                 "timestamp": int(published.timestamp())
             })
@@ -83,8 +91,10 @@ items.sort(key=lambda entry: entry["timestamp"], reverse=True)
 payload = {
     "updated_at": NOW.isoformat(),
     "window_hours": 72,
-    "items": items[:40],
+    "items": items[:80],
+    "daily_items": [item for item in items if item["stream"] == "daily"][:40],
+    "research_items": [item for item in items if item["stream"] == "research"][:40],
     "notice": "Headlines are supplied by the named publishers. SGTVX24 has not independently verified every item. Read the original source."
 }
 Path("latest-news.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Built {len(payload['items'])} recent headlines from {successes} RSS sources.")
+print(f"Built {len(payload['daily_items'])} daily headlines and {len(payload['research_items'])} research updates from {successes} RSS sources.")
