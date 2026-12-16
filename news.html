@@ -19,13 +19,13 @@
 .story-hold{border-left-color:#b98226;background:#fffaf0}
 .story-hold .story-tag{color:#805b16;background:#f7e9c5}
 .editor-note{font-size:12px;color:var(--muted);margin-top:12px}.story-byline{font-size:11px;color:var(--muted);margin:7px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.reporter-profile{display:flex;gap:14px;align-items:center;background:#f5f7fa;border:1px solid var(--line);padding:16px;margin:18px 0}.reporter-profile strong{display:block;color:var(--navy);font-size:15px}.reporter-profile span{font-size:12px;color:var(--muted)}
-</style>
+ .auto-news{padding-top:10px}.auto-news-notice{font-size:12px;color:#6b5a35;background:#fff8e8;border:1px solid #ead9ad;padding:12px 14px;margin:12px 0 18px}.auto-news-list{display:grid;gap:10px}.auto-news-item{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 17px;color:var(--navy);text-decoration:none}.auto-news-item:hover{border-color:var(--gold);transform:translateY(-1px)}.auto-news-item h3{font-size:16px;line-height:1.4;margin:6px 0}.auto-news-meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}.auto-news-item .open-source{font-size:11px;color:#8b671c;font-weight:800}.auto-news-loading{font-size:13px;color:var(--muted)}\n</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">U gudub nuxurka</a>
 <div class="topline"><span>SGTVX24 · NEWSROOM</span><span>VERIFICATION FIRST</span></div>
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a><a class="button button-outline" href="index.html">Bogga hore</a></div></header>
-<nav class="main-nav"><div class="nav-inner"><a href="#news">Wararka</a><a href="#somalia-dialogue">Soomaaliya</a><a href="#ethiopia-evisa">Itoobiya</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="#verification">Xaqiijin</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div></nav>
+<nav class="main-nav"><div class="nav-inner"><a href="#news">Wararka</a><a href="#automated-news">Warar cusub</a><a href="#somalia-dialogue">Soomaaliya</a><a href="#ethiopia-evisa">Itoobiya</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="#verification">Xaqiijin</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div></nav>
 <main id="main-content">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">SGTVX24 NEWSROOM · 16 DECEMBER 2026</div><h1>Wararka iyo falanqaynta.</h1><p>Warbixinno ku saabsan Soomaaliya, Itoobiya iyo arrimaha caalamka. Xaqiiqooyinka la hubiyey waxaan ka soocnaa sheegashooyinka wali u baahan xaqiijin.</p></div></section>
 
@@ -51,7 +51,7 @@
 
 <section class="section" id="news">
 <div class="section-heading"><div><span class="eyebrow dark">LATEST REPORTS</span><h2>Wararkii ugu dambeeyey</h2></div></div>
-<form class="news-search" role="search" onsubmit="return false"><label for="news-search-input">Raadi wararka</label><input id="news-search-input" type="search" placeholder="Ku raadi cinwaan ama eray..." autocomplete="off"><p id="search-status" class="search-status" aria-live="polite">Dhammaan wararka ayaa muuqda.</p></form>
+<section class="auto-news section" id="automated-news" aria-labelledby="auto-news-title"><div class="section-heading"><div><span class="eyebrow dark">LIVE SOURCE FEED</span><h2 id="auto-news-title">Warar cusub oo si otomaatig ah loo cusboonaysiiyo</h2><p id="auto-news-updated">Cinwaannada iyo xiriirrada waxaa si toos ah looga soo qaadaa ilaha wararka.</p></div></div><p class="auto-news-notice">Ogeysiis: Kuwani waa cinwaanno laga soo xigtay warbaahinta iyo hay’adaha hoos ku qoran. SGTVX24 si madax-bannaan uma xaqiijin dhammaan wararkan. Fadlan fur isha asalka ah.</p><div id="auto-news-list" class="auto-news-list" aria-live="polite"><p>Wararka cusub waa la soo rarayaa…</p></div></section>\n<form class="news-search" role="search" onsubmit="return false"><label for="news-search-input">Raadi wararka</label><input id="news-search-input" type="search" placeholder="Ku raadi cinwaan ama eray..." autocomplete="off"><p id="search-status" class="search-status" aria-live="polite">Dhammaan wararka ayaa muuqda.</p></form>
 <div class="story-list" id="news-story-list">
 <article class="story" id="india-coal-mine-16dec">
 <div class="story-meta"><span class="story-tag">ASIA · SHAQO IYO BADBAADO</span><span>16 Diseembar 2026</span><span>AP / Reuters</span></div>
@@ -471,5 +471,23 @@
 <script>
 (()=>{const input=document.getElementById("news-search-input");const list=document.getElementById("news-story-list");const status=document.getElementById("search-status");if(!input||!list||!status)return;const stories=[...list.querySelectorAll(".story")];input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase();let shown=0;stories.forEach(story=>{const match=story.textContent.toLocaleLowerCase().includes(q);story.hidden=!match;if(match)shown++;});status.textContent=q?`${shown} natiijo ayaa la helay.`:"Dhammaan wararka ayaa muuqda.";});})();
 </script>
-</body>
+
+<script>
+(async()=>{
+ const host=document.getElementById("auto-news-list");
+ const updated=document.getElementById("auto-news-updated");
+ if(!host)return;
+ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const date=value=>{try{return new Intl.DateTimeFormat("so-ET",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Addis_Ababa"}).format(new Date(value));}catch(e){return value;}};
+ try{
+  const response=await fetch("latest-news.json?updated="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("feed unavailable");
+  const data=await response.json();
+  if(updated&&data.updated_at)updated.textContent="Cusboonaysiintii ugu dambaysay: "+date(data.updated_at)+" · Saacadda Itoobiya.";
+  if(!Array.isArray(data.items)||!data.items.length){host.innerHTML='<p class="auto-news-loading">Ma jiraan cinwaanno cusub oo laga helay ilaha hadda la xiray.</p>';return;}
+  host.innerHTML=data.items.map(item=>'<a class="auto-news-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><div class="auto-news-meta"><span>'+esc(item.source)+'</span><span>'+esc(item.category)+'</span><span>'+esc(date(item.published))+'</span></div><h3>'+esc(item.title)+'</h3><span class="open-source">Akhri isha asalka ah ↗</span></a>').join("");
+ }catch(error){host.innerHTML='<p class="auto-news-loading">Wararka otomaatiga ah hadda lama heli karo. Fadlan mar kale isku day.</p>';}
+})();
+</script>
+\n</body>
 </html>
