@@ -185,3 +185,23 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){
  .nav-inner a,.nav-inner a:after,.principles-list div{transition:none!important}
 }
+
+/* Consistent, accessible button behaviour */
+.button,.lang,.community-actions a{
+  cursor:pointer;
+  transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.button:hover,.community-actions a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 14px #07182f20;
+}
+.button-gold:hover{background:#f0cd7b;color:var(--navy)}
+.button-outline:hover{background:rgba(255,255,255,.12);border-color:var(--gold);color:#fff}
+.button-light:hover{background:#fff0c9;border-color:#c99b3d}
+.lang:hover{border-color:var(--gold);background:rgba(230,189,98,.14)}
+.lang.active:hover{background:var(--gold);color:var(--navy)}
+.button:active,.lang:active,.community-actions a:active{transform:translateY(0) scale(.98)}
+.button:focus-visible,.lang:focus-visible,.community-actions a:focus-visible{
+  outline:3px solid #e6bd62;
+  outline-offset:3px;
+}
