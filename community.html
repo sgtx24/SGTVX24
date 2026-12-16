@@ -6,7 +6,7 @@
 <title>Bulshada SGTVX24</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.community-wrap{max-width:980px;margin:42px auto;padding:0 20px}.community-hero{background:#07182f;color:#fff;padding:30px;border-radius:14px}.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}.community-card{border:1px solid #d9dee7;padding:20px;border-radius:12px;background:#fff;min-width:0}.community-card h2{font-size:1.15rem;color:#07182f}.community-card label{display:block;font-weight:650;margin:12px 0 5px}.community-card input,.community-card textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd3df;border-radius:7px;font:inherit}.community-card textarea{min-height:110px;resize:vertical}.community-card button,.community-actions a{display:inline-block;padding:10px 15px;border:0;border-radius:7px;text-decoration:none;background:#c69a38;color:#07182f;font-weight:700;cursor:pointer;margin:8px 6px 0 0}.community-card button.secondary{background:#e9edf3;color:#07182f}.community-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.community-actions a.secondary{background:transparent;border:1px solid #c69a38;color:#fff}.community-status{margin-top:14px;font-size:.95rem}.community-note{padding:14px;background:#fff7df;border-left:4px solid #c69a38;margin-top:20px;color:#332b18}.community-list{padding-left:0;list-style:none}.community-list li{border-top:1px solid #e3e7ed;padding:12px 0;overflow-wrap:anywhere}.muted{color:#657184;font-size:.92rem}.hidden{display:none!important}.community-actions a{color:#07182f}
+.community-wrap{max-width:980px;margin:42px auto;padding:0 20px}.community-hero{background:#07182f;color:#fff;padding:30px;border-radius:14px}.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}.community-card{border:1px solid #d9dee7;padding:20px;border-radius:12px;background:#fff;min-width:0}.community-card h2{font-size:1.15rem;color:#07182f}.community-card label{display:block;font-weight:650;margin:12px 0 5px}.community-card input,.community-card textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd3df;border-radius:7px;font:inherit}.community-card textarea{min-height:110px;resize:vertical}.community-card button,.community-actions a{display:inline-block;padding:10px 15px;border:0;border-radius:7px;text-decoration:none;background:#c69a38;color:#07182f;font-weight:700;cursor:pointer;margin:8px 6px 0 0}.community-card button.secondary{background:#e9edf3;color:#07182f}.community-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.community-actions a.secondary{background:transparent;border:1px solid #c69a38;color:#fff}.community-status{margin-top:14px;font-size:.95rem}.community-note{padding:14px;background:#fff7df;border-left:4px solid #c69a38;margin-top:20px;color:#332b18}.community-list{padding-left:0;list-style:none}.community-list li{border-top:1px solid #e3e7ed;padding:12px 0;overflow-wrap:anywhere}.member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.member-card{display:flex;gap:12px;align-items:flex-start;border:1px solid #e3e7ed;border-radius:10px;padding:12px;min-width:0}.member-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;object-fit:cover;background:#edf1f6}.member-card p{margin:5px 0;overflow-wrap:anywhere}.member-card strong{color:#07182f}.muted{color:#657184;font-size:.92rem}.hidden{display:none!important}.community-actions a{color:#07182f}
 </style>
 </head>
 <body>
@@ -41,10 +41,12 @@
 <div id="profile-panel" class="hidden"><p id="signed-in-as"></p>
 <form id="password-update-form" class="hidden"><h3>Samee password cusub</h3><label for="new-password">Password cusub (ugu yaraan 8 xaraf)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Cusboonaysii password-ka</button></form>
 <form id="profile-form"><label for="profile-display">Magaca muuqanaya</label><input id="profile-display" maxlength="60">
+<label for="profile-avatar">Link-ga sawirka profile-ka (https://)</label><input id="profile-avatar" type="url" maxlength="1000" placeholder="https://...">
 <label for="profile-bio">Qoraal kooban</label><textarea id="profile-bio" maxlength="240"></textarea>
 <button type="submit">Kaydi profile-ka</button></form><button class="secondary" id="logout-button" type="button">Ka bax</button></div>
 <p class="muted">Email-kaaga laguma soo bandhigayo profile-ka dadweynaha. Adeegso password kuu gaar ah.</p>
 </section>
+<section class="community-card" id="members"><h2>Profiles-ka bulshada</h2><p class="muted">Profiles-ka xubnaha waa dadweyne. Email-ka, password-ka iyo xogta gelitaanka lama soo bandhigo.</p><div id="members-list" class="member-grid" aria-live="polite"><p class="muted">Waxaa la soo gelinayaa xubnaha...</p></div><button type="button" class="secondary" id="refresh-members">Cusboonaysii liiska</button></section>
 <section class="community-card" id="comments">
 <h2>Faallooyinka akhristayaasha</h2><p class="muted">Faallooyinka cusub waxay ahaanayaan pending ilaa tifaftire ansixiyo.</p>
 <form id="comment-form"><label for="comment-slug">Aqoonsiga maqaalka (article slug)</label><input id="comment-slug" maxlength="180" placeholder="Tusaale: article-title" required>
@@ -92,7 +94,7 @@
     if (currentUser) {
       $("signed-in-as").textContent = "Waxaad ku gashay: " + currentUser.email;
       const {data: profile} = await db.from("profiles").select("username,display_name,bio").eq("id", currentUser.id).maybeSingle();
-      if (profile) { $("signed-in-as").textContent = "@" + profile.username + " · " + currentUser.email; $("profile-display").value = profile.display_name || ""; $("profile-bio").value = profile.bio || ""; }
+      if (profile) { $("signed-in-as").textContent = "@" + profile.username + " · " + currentUser.email; $("profile-display").value = profile.display_name || ""; $("profile-avatar").value = profile.avatar_url || ""; $("profile-bio").value = profile.bio || ""; }
       status("Waad ku xiran tahay Supabase.");
     } else status("Supabase waa la xiriiriyey. Gal ama samee akoon.");
   }
@@ -136,10 +138,33 @@
   });
   $("profile-form").addEventListener("submit", async e => {
     e.preventDefault(); if (!currentUser) return notify("Marka hore gal.");
-    const {error} = await db.from("profiles").update({display_name:clean($("profile-display").value),bio:clean($("profile-bio").value)}).eq("id",currentUser.id);
+    const avatar=clean($("profile-avatar").value); if (avatar && !/^https:\/\//i.test(avatar)) return notify("Link-ga sawirku waa inuu ku bilaabmaa https://");
+    const {error} = await db.from("profiles").update({display_name:clean($("profile-display").value),avatar_url:avatar||null,bio:clean($("profile-bio").value)}).eq("id",currentUser.id);
     if (error) return notify("Profile-ka lama kaydin: " + error.message);
     notify("Profile-ka waa la kaydiyey."); await refreshAuth();
   });
+  async function loadPublicProfiles() {
+    const list = $("members-list");
+    const {data,error} = await db.from("profiles")
+      .select("username,display_name,avatar_url,bio,created_at")
+      .order("created_at",{ascending:false}).limit(60);
+    list.replaceChildren();
+    if (error) { const p=document.createElement("p"); p.className="muted"; p.textContent="Profiles-ka lama soo qaadi karin. Hubi in RLS-ku oggol yahay akhriska dadweynaha."; list.append(p); return; }
+    if (!data || !data.length) { const p=document.createElement("p"); p.className="muted"; p.textContent="Weli ma jiraan xubno isdiiwaangeliyey."; list.append(p); return; }
+    data.forEach(member => {
+      const card=document.createElement("article"); card.className="member-card";
+      const avatar=document.createElement("img"); avatar.className="member-avatar"; avatar.alt="Sawirka profile-ka";
+      const photo=String(member.avatar_url||"");
+      avatar.src=/^https:\/\//i.test(photo) ? photo : "assets/logo.svg";
+      avatar.onerror=()=>{avatar.src="assets/logo.svg";};
+      const info=document.createElement("div");
+      const name=document.createElement("strong"); name.textContent=member.display_name || member.username || "Xubin SGTVX24";
+      const handle=document.createElement("p"); handle.className="muted"; handle.textContent="@"+member.username;
+      const bio=document.createElement("p"); bio.textContent=member.bio || "Xubin ka tirsan bulshada SGTVX24.";
+      info.append(name,handle,bio); card.append(avatar,info); list.append(card);
+    });
+  }
+  $("refresh-members").addEventListener("click",loadPublicProfiles);
   async function loadComments() {
     const slug = clean($("comment-slug").value);
     if (!slug) return;
@@ -175,6 +200,7 @@
     setTimeout(refreshAuth,0);
   });
   refreshAuth();
+  loadPublicProfiles();
 })();
 </script>
 </body></html>
