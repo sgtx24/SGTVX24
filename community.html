@@ -34,8 +34,12 @@
 <label for="login-email">Email</label><input id="login-email" type="email" autocomplete="email" required>
 <label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
 <button type="submit">Gal</button></form>
+<form id="reset-form"><h3>Ma illowday password-ka?</h3>
+<label for="reset-email">Email-ka akoonka</label><input id="reset-email" type="email" autocomplete="email" required>
+<button type="submit" class="secondary">Ii soo dir link dib-u-dejin</button></form>
 </div>
 <div id="profile-panel" class="hidden"><p id="signed-in-as"></p>
+<form id="password-update-form" class="hidden"><h3>Samee password cusub</h3><label for="new-password">Password cusub (ugu yaraan 8 xaraf)</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Cusboonaysii password-ka</button></form>
 <form id="profile-form"><label for="profile-display">Magaca muuqanaya</label><input id="profile-display" maxlength="60">
 <label for="profile-bio">Qoraal kooban</label><textarea id="profile-bio" maxlength="240"></textarea>
 <button type="submit">Kaydi profile-ka</button></form><button class="secondary" id="logout-button" type="button">Ka bax</button></div>
@@ -76,6 +80,8 @@
   const db = window.supabase.createClient(PROJECT_URL, PUBLIC_ANON_KEY);
   let currentUser = null;
   const clean = value => String(value || "").trim();
+  const cleanEmail = value => clean(value).toLowerCase();
+  const redirectUrl = window.location.origin + window.location.pathname;
   const validUrl = value => !value || /^https:\/\//i.test(value);
   async function refreshAuth() {
     const {data, error} = await db.auth.getUser();
@@ -94,16 +100,34 @@
     e.preventDefault();
     const username = clean($("signup-user").value);
     if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) return notify("Username-ku ha ahaado 3–24 xaraf, tiro ama underscore.");
-    const {data,error} = await db.auth.signUp({email:clean($("signup-email").value),password:$("signup-password").value,options:{data:{username,display_name:clean($("signup-name").value)}}});
+    const email = cleanEmail($("signup-email").value);
+    const {data,error} = await db.auth.signUp({email,password:$("signup-password").value,options:{emailRedirectTo:redirectUrl,data:{username,display_name:clean($("signup-name").value)}}});
     if (error) return notify("Diiwaangelintu way fashilantay: " + error.message);
     if (data.session) { notify("Akoonka waa la sameeyey."); await refreshAuth(); }
     else notify("Codsiga waa la helay. Ka eeg email-kaaga si aad u xaqiijiso akoonka, dabadeed gal.");
   });
   $("login-form").addEventListener("submit", async e => {
     e.preventDefault();
-    const {error} = await db.auth.signInWithPassword({email:clean($("login-email").value),password:$("login-password").value});
+    const {error} = await db.auth.signInWithPassword({email:cleanEmail($("login-email").value),password:$("login-password").value});
     if (error) return notify("Gelitaanku wuu fashilmay: " + error.message);
     await refreshAuth();
+  });
+  $("reset-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = cleanEmail($("reset-email").value);
+    const {error} = await db.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
+    if (error) return notify("Link-ga dib-u-dejinta lama dirin: " + error.message);
+    notify("Haddii email-ku ka diiwaangashan yahay, link dib-u-dejin ayaa loo diray. Ka eeg Inbox iyo Spam.");
+  });
+  $("password-update-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const password = $("new-password").value;
+    if (password.length < 8) return notify("Password-ku waa inuu ahaadaa ugu yaraan 8 xaraf.");
+    const {error} = await db.auth.updateUser({password});
+    if (error) return notify("Password-ka lama cusboonaysiin: " + error.message);
+    $("new-password").value = "";
+    $("password-update-form").classList.add("hidden");
+    notify("Password-ka waa la cusboonaysiiyey.");
   });
   $("logout-button").addEventListener("click", async () => {
     const {error} = await db.auth.signOut();
@@ -146,7 +170,10 @@
     if (error) return notify("Sixitaanka lama dirin: " + error.message);
     $("correction-form").reset(); notify("Sixitaanka waa la gudbiyey, wuxuuna sugayaa dib-u-eegis.");
   });
-  db.auth.onAuthStateChange(() => { setTimeout(refreshAuth,0); });
+  db.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") $("password-update-form").classList.remove("hidden");
+    setTimeout(refreshAuth,0);
+  });
   refreshAuth();
 })();
 </script>
