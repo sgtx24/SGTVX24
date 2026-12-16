@@ -51,7 +51,8 @@
 
 <section class="section" id="news">
 <div class="section-heading"><div><span class="eyebrow dark">LATEST REPORTS</span><h2>Wararkii ugu dambeeyey</h2></div></div>
-<section class="auto-news section" id="automated-news" aria-labelledby="auto-news-title"><div class="section-heading"><div><span class="eyebrow dark">LIVE SOURCE FEED</span><h2 id="auto-news-title">Warar cusub oo si otomaatig ah loo cusboonaysiiyo</h2><p id="auto-news-updated">Cinwaannada iyo xiriirrada waxaa si toos ah looga soo qaadaa ilaha wararka.</p></div></div><p class="auto-news-notice">Ogeysiis: Kuwani waa cinwaanno laga soo xigtay warbaahinta iyo hay’adaha hoos ku qoran. SGTVX24 si madax-bannaan uma xaqiijin dhammaan wararkan. Fadlan fur isha asalka ah.</p><div id="auto-news-list" class="auto-news-list" aria-live="polite"><p>Wararka cusub waa la soo rarayaa…</p></div></section>\n<form class="news-search" role="search" onsubmit="return false"><label for="news-search-input">Raadi wararka</label><input id="news-search-input" type="search" placeholder="Ku raadi cinwaan ama eray..." autocomplete="off"><p id="search-status" class="search-status" aria-live="polite">Dhammaan wararka ayaa muuqda.</p></form>
+<section class="auto-news section" id="automated-news" aria-labelledby="auto-news-title"><div class="section-heading"><div><span class="eyebrow dark">LIVE SOURCE FEED</span><h2 id="auto-news-title">Warar cusub oo si otomaatig ah loo cusboonaysiiyo</h2><p id="auto-news-updated">Cinwaannada iyo xiriirrada waxaa si toos ah looga soo qaadaa ilaha wararka.</p></div></div><p class="auto-news-notice">Ogeysiis: Kuwani waa cinwaanno laga soo xigtay warbaahinta iyo hay’adaha hoos ku qoran. SGTVX24 si madax-bannaan uma xaqiijin dhammaan wararkan. Fadlan fur isha asalka ah.</p><div class="auto-news-group"><h3>Wararka maalinlaha ah</h3><p class="editor-note">Wararka cusub ee Soomaaliya, Geeska Afrika, Afrika iyo dunida.</p><div id="daily-news-list" class="auto-news-list" aria-live="polite"><p>Wararka maalinlaha ah waa la soo rarayaa…</p></div></div>
+<div class="auto-news-group" id="automated-research"><h3>Cilmi-baaris iyo daraasado cusub</h3><p class="editor-note">Daraasado iyo warbixinno saynis, caafimaad, deegaan iyo tiknoolaji. Cinwaannadu waxay tilmaamayaan warbixinta isha; akhri daraasadda asalka ah si aad u aragto habka iyo xaddidaadaha.</p><div id="research-news-list" class="auto-news-list" aria-live="polite"><p>Cilmi-baarista cusub waa la soo rarayaa…</p></div></div></section>\n<form class="news-search" role="search" onsubmit="return false"><label for="news-search-input">Raadi wararka</label><input id="news-search-input" type="search" placeholder="Ku raadi cinwaan ama eray..." autocomplete="off"><p id="search-status" class="search-status" aria-live="polite">Dhammaan wararka ayaa muuqda.</p></form>
 <div class="story-list" id="news-story-list">
 <article class="story" id="india-coal-mine-16dec">
 <div class="story-meta"><span class="story-tag">ASIA · SHAQO IYO BADBAADO</span><span>16 Diseembar 2026</span><span>AP / Reuters</span></div>
@@ -472,21 +473,27 @@
 (()=>{const input=document.getElementById("news-search-input");const list=document.getElementById("news-story-list");const status=document.getElementById("search-status");if(!input||!list||!status)return;const stories=[...list.querySelectorAll(".story")];input.addEventListener("input",()=>{const q=input.value.trim().toLocaleLowerCase();let shown=0;stories.forEach(story=>{const match=story.textContent.toLocaleLowerCase().includes(q);story.hidden=!match;if(match)shown++;});status.textContent=q?`${shown} natiijo ayaa la helay.`:"Dhammaan wararka ayaa muuqda.";});})();
 </script>
 
+
 <script>
 (async()=>{
- const host=document.getElementById("auto-news-list");
+ const daily=document.getElementById("daily-news-list");
+ const research=document.getElementById("research-news-list");
  const updated=document.getElementById("auto-news-updated");
- if(!host)return;
+ if(!daily||!research)return;
  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const date=value=>{try{return new Intl.DateTimeFormat("so-ET",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Addis_Ababa"}).format(new Date(value));}catch(e){return value;}};
+ const render=(host,items,empty)=>{if(!Array.isArray(items)||!items.length){host.innerHTML='<p class="auto-news-loading">'+empty+'</p>';return;}host.innerHTML=items.map(item=>'<a class="auto-news-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><div class="auto-news-meta"><span>'+esc(item.source)+'</span><span>'+esc(item.category)+'</span><span>'+esc(date(item.published))+'</span></div><h3>'+esc(item.title)+'</h3><span class="open-source">Akhri isha asalka ah ↗</span></a>').join("");};
  try{
   const response=await fetch("latest-news.json?updated="+Date.now(),{cache:"no-store"});
   if(!response.ok)throw new Error("feed unavailable");
   const data=await response.json();
   if(updated&&data.updated_at)updated.textContent="Cusboonaysiintii ugu dambaysay: "+date(data.updated_at)+" · Saacadda Itoobiya.";
-  if(!Array.isArray(data.items)||!data.items.length){host.innerHTML='<p class="auto-news-loading">Ma jiraan cinwaanno cusub oo laga helay ilaha hadda la xiray.</p>';return;}
-  host.innerHTML=data.items.map(item=>'<a class="auto-news-item" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><div class="auto-news-meta"><span>'+esc(item.source)+'</span><span>'+esc(item.category)+'</span><span>'+esc(date(item.published))+'</span></div><h3>'+esc(item.title)+'</h3><span class="open-source">Akhri isha asalka ah ↗</span></a>').join("");
- }catch(error){host.innerHTML='<p class="auto-news-loading">Wararka otomaatiga ah hadda lama heli karo. Fadlan mar kale isku day.</p>';}
+  render(daily,data.daily_items,"Ma jiraan cinwaanno maalinle ah oo cusub hadda.");
+  render(research,data.research_items,"Ma jiraan cusboonaysiin cilmi-baaris oo cusub hadda.");
+ }catch(error){
+  daily.innerHTML='<p class="auto-news-loading">Wararka maalinlaha ah hadda lama heli karo.</p>';
+  research.innerHTML='<p class="auto-news-loading">Cilmi-baarista otomaatiga ah hadda lama heli karo.</p>';
+ }
 })();
 </script>
 \n</body>
