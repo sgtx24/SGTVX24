@@ -88,7 +88,8 @@ create policy "Users view own submissions" on public.news_submissions for select
 create policy "Users submit news for review" on public.news_submissions for insert to authenticated with check (auth.uid() = user_id and status = 'pending');
 
 create policy "Users view own correction suggestions" on public.correction_suggestions for select to authenticated using (auth.uid() = user_id);
-create policy "Anyone may submit a correction" on public.correction_suggestions for insert with check (user_id is null or auth.uid() = user_id);
+drop policy if exists "Anyone may submit a correction" on public.correction_suggestions;
+create policy "Anyone may submit a correction" on public.correction_suggestions for insert with check (status = 'pending' and (user_id is null or auth.uid() = user_id));
 
 create policy "Users view own reports" on public.user_reports for select to authenticated using (auth.uid() = reporter_id);
 create policy "Signed-in users submit reports" on public.user_reports for insert to authenticated with check (auth.uid() = reporter_id and status = 'open');
