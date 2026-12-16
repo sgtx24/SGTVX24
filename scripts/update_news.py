@@ -21,6 +21,8 @@ FEEDS = [
     ("BBC Technology", "Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
     ("Al Jazeera", "World", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("UN News", "World", "https://news.un.org/feed/subscribe/en/news/all/rss.xml"),
+    ("Shabelle Media", "Regional", "https://shabellemedia.com/feed/"),
+    ("Somali Dispatch", "Regional", "https://somalidispatch.com/feed/"),
 ]
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW.timestamp() - 72 * 60 * 60
