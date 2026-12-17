@@ -1,0 +1,21 @@
+{
+  "id": "/SGTVX24/",
+  "name": "SGTVX24 — News, Research & Analysis",
+  "short_name": "SGTVX24",
+  "description": "Warar madax-bannaan, cilmi-baaris iyo falanqayn.",
+  "lang": "so",
+  "start_url": "/SGTVX24/",
+  "scope": "/SGTVX24/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07182f",
+  "theme_color": "#07182f",
+  "icons": [
+    {
+      "src": "/SGTVX24/assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
