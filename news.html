@@ -786,5 +786,52 @@
 
 
 
-\n</body>
+\n
+<script>
+(function(){
+  function initSGTVX24Search(){
+    var input=document.getElementById("news-search-input");
+    var root=document.getElementById("news-story-list");
+    var status=document.getElementById("search-status");
+    if(!input||!root||!status)return;
+    var normalize=function(value){
+      return String(value||"").toLocaleLowerCase("so")
+        .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+        .replace(/[\\s\\u00a0]+/g," ").trim();
+    };
+    var stories=Array.prototype.slice.call(root.querySelectorAll("article.story"));
+    var sections=Array.prototype.slice.call(root.querySelectorAll(".news-category-section"));
+    function filter(){
+      var query=normalize(input.value);
+      var count=0;
+      stories.forEach(function(story){
+        var match=!query||normalize(story.innerText||story.textContent).includes(query);
+        story.hidden=!match;
+        if(match)count++;
+      });
+      sections.forEach(function(section){
+        var visible=section.querySelector("article.story:not([hidden])");
+        section.hidden=!!query&&!visible;
+      });
+      if(!query){
+        status.textContent="Dhammaan "+count+" war ayaa muuqda.";
+      }else if(count){
+        status.textContent=count+" war ayaa la helay.";
+      }else{
+        status.textContent="Wax war ah lagama helin eraygaas. Isku day eray kale.";
+      }
+      status.setAttribute("role","status");
+    }
+    input.addEventListener("input",filter);
+    input.addEventListener("search",filter);
+    var form=input.closest("form");
+    if(form)form.addEventListener("submit",function(event){event.preventDefault();filter();});
+    filter();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initSGTVX24Search);
+  else initSGTVX24Search();
+})();
+</script>
+
+</body>
 </html>
