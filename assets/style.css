@@ -205,3 +205,126 @@ button{font:inherit}
   outline:3px solid #e6bd62;
   outline-offset:3px;
 }
+
+
+/* SGTVX24 BRAND SYSTEM — aligned with the official blue, gold and silver logo */
+:root{
+  --navy:#061b55;
+  --navy2:#082b78;
+  --gold:#f5bd18;
+  --paper:#f3f7ff;
+  --ink:#101f3b;
+  --muted:#60718f;
+  --line:#d7e2f4;
+  --white:#ffffff;
+  --brand-blue:#0755d9;
+  --electric:#16a9ff;
+  --silver:#dce5f2;
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f4f8ff 0%,#edf3ff 100%);color:var(--ink)}
+.topline{
+  background:#03123b;color:#dbe8ff;
+  border-bottom:1px solid rgba(245,189,24,.35);
+}
+.topline span:last-child{color:var(--gold)}
+.site-header{
+  background:
+    radial-gradient(ellipse at 78% 10%,rgba(22,169,255,.22),transparent 34%),
+    linear-gradient(112deg,#041747 0%,#073b9d 58%,#061b55 100%);
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 8px 24px rgba(3,24,77,.2);
+}
+.header-inner{min-height:108px}
+.brand{gap:15px}
+.brand img{width:62px;height:62px;filter:drop-shadow(0 5px 13px rgba(0,0,0,.28))}
+.brand b{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.2)}
+.brand small{color:#d8e7ff}
+.edition{color:#d6e5ff}
+.main-nav{
+  background:linear-gradient(90deg,#061b55,#083a9a 58%,#061b55);
+  border-bottom:1px solid rgba(245,189,24,.55);
+  box-shadow:0 5px 16px rgba(4,28,86,.12)
+}
+.nav-inner a{color:#f5f8ff}
+.nav-inner a:hover,.nav-inner a:focus-visible{color:#ffd34d}
+.lang{border-color:#6d91d2}
+.lang.active{background:linear-gradient(135deg,#ffe27a,#f2b900);color:#061b55;border-color:#f5bd18}
+main{max-width:1220px}
+.hero{
+  background:
+    radial-gradient(circle at 76% 22%,rgba(22,169,255,.35),transparent 25%),
+    radial-gradient(circle at 92% 80%,rgba(245,189,24,.15),transparent 24%),
+    linear-gradient(118deg,#041747 0%,#063a9c 55%,#0756c9 100%);
+  border:1px solid rgba(245,189,24,.45);
+  border-left:6px solid var(--gold);
+  border-radius:12px;
+  box-shadow:0 20px 45px rgba(4,28,86,.18);
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+  background-image:radial-gradient(rgba(255,255,255,.9) .8px,transparent .8px);
+  background-size:13px 13px;
+  mask-image:linear-gradient(90deg,transparent 15%,#000 100%);
+}
+.hero-copy{z-index:1}
+.hero h1{color:#fff}
+.hero p{color:#e0ebff}
+.hero-mark{z-index:1}
+.hero-mark img{filter:drop-shadow(0 12px 22px rgba(0,0,0,.28))}
+.eyebrow{color:#ffd34d}
+.eyebrow.dark{color:#9b7100}
+.button-gold{
+  background:linear-gradient(135deg,#ffe27a 0%,#f5bd18 55%,#d99a00 100%);
+  color:#061b55;border:1px solid #ffe38a;
+  box-shadow:0 6px 18px rgba(245,189,24,.24)
+}
+.button-outline{border-color:#8bbdff;color:#fff}
+.button-outline:hover{background:rgba(255,255,255,.1)}
+.text-link,.latest-more{color:#0755bd}
+.coverage-card,.latest-card{
+  background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);
+  border-color:#d8e4f6;
+  box-shadow:0 7px 22px rgba(8,43,120,.055);
+}
+.coverage-card{border-top:3px solid var(--gold);border-radius:9px}
+.coverage-card:hover,.latest-card:hover{border-color:#e7b51b;box-shadow:0 14px 30px rgba(8,43,120,.12)}
+.category{color:#9a7100}
+.number{color:#e2eaf7}
+.card-arrow{background:#fff5d6;color:#805d00}
+.latest-card{border-top:3px solid var(--gold);border-radius:8px}
+.latest-meta{color:#617392}
+.verification-banner{
+  background:linear-gradient(110deg,#fff8df,#fffdf5);
+  border-left:5px solid #e5b51e;border-radius:8px
+}
+.about-section{background:transparent}
+.principles-list a:hover,.principles-list a:focus-visible{background:#edf4ff}
+.principles-list a>b{color:#b18300}
+.principles-list a strong{color:#082b78}
+.principles-list a em{color:#936900}
+.story,.auto-news-item{
+  border-color:#d8e4f6;
+  border-left-color:var(--gold);
+  border-radius:8px;
+  box-shadow:0 6px 20px rgba(8,43,120,.045)
+}
+.story h3{color:#082b78}
+.story-tag{color:#8c6800;background:#fff4cf}
+.story .source a{color:#0755bd}
+.site-footer{
+  background:
+    radial-gradient(circle at 85% 0%,rgba(22,169,255,.18),transparent 28%),
+    linear-gradient(115deg,#03123b,#082b78 65%,#041747);
+  border-top:4px solid var(--gold)
+}
+.footer-links a:hover{color:#ffd34d}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid #16a9ff;outline-offset:3px
+}
+@media(max-width:620px){
+  .header-inner{min-height:86px}
+  .brand img{width:49px;height:49px}
+  .site-header{border-bottom-width:3px}
+  .hero{border-left-width:4px;border-radius:9px}
+}
