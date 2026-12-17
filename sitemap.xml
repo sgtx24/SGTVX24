@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://sgtx24.github.io/SGTVX24/</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/news.html</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/research.html</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/analysis.html</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/editorial-policy.html</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/corrections.html</loc></url>
-<url><loc>https://sgtx24.github.io/SGTVX24/privacy.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/news.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/research.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/analysis.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/exchange-rates.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/community.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/editorial-policy.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/corrections.html</loc></url>
+  <url><loc>https://sgtx24.github.io/SGTVX24/privacy.html</loc></url>
 </urlset>
