@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-17",
+  "instructions": "Set an article to verified only after editorial review. Each verified record must include verified_by, verified_at, and at least one HTTPS evidence URL. The page then removes HOLD styling and moves that story into its normal category.",
+  "articles": {}
+}
