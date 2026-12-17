@@ -328,3 +328,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .site-header{border-bottom-width:3px}
   .hero{border-left-width:4px;border-radius:9px}
 }
+
+
+/* Performance-first layout: simpler paint, fewer effects, faster mobile rendering */
+html{scroll-behavior:auto}
+body{background:#f5f7fa}
+.site-header,.site-footer,.hero,.main-nav{background:#071b4b;box-shadow:none}
+.hero{background:#082b78;border-radius:6px;min-height:300px}
+.hero:after{display:none}
+.hero-mark img,.brand img{filter:none}
+.coverage-card,.latest-card,.management-note,.principles-list,.verification-banner{
+  box-shadow:none!important;
+  transition:none!important;
+}
+.coverage-card:hover,.latest-card:hover,.button:hover{transform:none;box-shadow:none}
+.coverage-grid,.latest-grid{gap:12px}
+.coverage-card{min-height:170px;padding:18px}
+.latest-card{padding:17px}
+.section{margin-top:38px}
+main{margin-top:20px}
+.nav-inner{gap:18px}
+.nav-inner a{padding-top:11px;padding-bottom:11px}
+.nav-inner a:after{display:none}
+@media(max-width:620px){
+  main{padding-left:14px;padding-right:14px}
+  .hero{padding:23px 18px}
+  .hero h1{font-size:29px}
+  .coverage-grid,.latest-grid{grid-template-columns:1fr}
+  .coverage-card{min-height:145px}
+  .section{margin-top:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
