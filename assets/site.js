@@ -10,7 +10,7 @@
       var saved = localStorage.getItem("sgtvx24-language");
       if (supported.indexOf(saved) !== -1) return saved;
     } catch (e) {}
-    var match = document.cookie.match(/(?:^|;\\s*)googtrans=([^;]+)/);
+    var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
     if (match) {
       var parts = decodeURIComponent(match[1]).split("/");
       if (parts.length > 2 && supported.indexOf(parts[2]) !== -1) return parts[2];
