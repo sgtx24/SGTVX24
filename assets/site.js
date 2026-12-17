@@ -1,34 +1,74 @@
-const translations={
-so:{navHome:"Bogga hore",navNews:"Wararka",navResearch:"Cilmi-baaris",navAnalysis:"Falanqayn",navStandards:"Heerarka tifaftirka",navAbout:"Nagu saabsan",eyebrow:"WARBAAHIN MADAX-BANNAAN",heroTitle:"Xog sugan. Falanqayn qoto dheer. Aragti madax-bannaan.",heroText:"SGTVX24 waa madal warbaahineed oo diiradda saarta wararka, cilmi-baarista iyo falanqaynta Geeska Afrika iyo dunida.",readNews:"Akhri wararka",ourStandards:"Mabaadi'deenna",coverageTitle:"Waxa aan daboolno",allCoverage:"Dhammaan qaybaha →",newsTitle:"Warar iyo dhacdooyin",newsText:"Warbixinno la hubiyey iyo xog si cad loo soo bandhigay.",researchTitle:"Cilmi-baaris",researchText:"Daraasado, dukumentiyo iyo xog ku salaysan ilo la hubin karo.",analysisTitle:"Falanqayn",analysisText:"Falanqayn kala saaraysa xaqiiqooyinka, aragtida iyo macnaha guud.",latestTitle:"Wararkii ugu dambeeyay",viewArchive:"Eeg kaydka →",noStories:"Weli ma jiraan warar la daabacay.",noStoriesText:"Warbixinnada cusub halkan ayay ka soo muuqan doonaan marka la hubiyo oo la ansixiyo.",readPolicy:"Akhri siyaasadda tifaftirka →",verificationText:"Xog aan weli la xaqiijin looma soo bandhigo xaqiiqo sugan. Waxaan kala saarannaa war la xaqiijiyey, war la sugayo iyo falanqayn.",learnMore:"Faahfaahin dheeraad ah",aboutTitle:"Warbaahin u adeegta xogta iyo danta guud.",aboutText:"Himiladeennu waa in bulshada la gaarsiiyo xog sax ah, dhexdhexaad ah oo si masuuliyad leh loo baahiyo; lana kobciyo cilmi-baaris iyo faham qoto dheer.",aboutDetail:"Waxaan daboolnaa arrimaha Geeska Afrika, Afrika iyo dunida, annagoo mudnaanta siinayna danta guud, xaqiiqooyinka la hubiyey iyo codadka bulshada. Waxaan kala caddeynaa wararka la xaqiijiyey, xogta weli la baarayo iyo aragtida falanqaynta.",aboutCommitment:"SGTVX24 waxay ku dadaashaa madax-bannaani tifaftireed, ilaalinta ilaha xogta, sixidda khaladaadka iyo in aan la faafin war aan caddayn loo hayn. Ujeeddadeennu waa in akhristuhu helo xog uu fahmi karo oo uu si masuuliyad leh ugu qiimayn karo dhacdooyinka.",principlesLink:"Akhri mabaadi'da tifaftirka →",p1:"Xaqiijinta xogta",p2:"Madax-bannaani tifaftireed",p3:"Daahfurnaan iyo ilo cad",p4:"Sixitaan iyo isla-xisaabtan",corrections:"Sixitaanno",privacy:"Asturnaanta",rights:"Xuquuqda way dhowran tahay.",disclaimer:"Madal warbaahineed madax-bannaan."},
-en:{navHome:"Home",navNews:"News",navResearch:"Research",navAnalysis:"Analysis",navStandards:"Editorial standards",navAbout:"About",eyebrow:"INDEPENDENT MEDIA",heroTitle:"Verified information. Deeper analysis. Independent perspective.",heroText:"SGTVX24 is an independent media platform focused on news, research and analysis from the Horn of Africa and the wider world.",readNews:"Read the news",ourStandards:"Our standards",coverageTitle:"What we cover",allCoverage:"All sections →",newsTitle:"News & current affairs",newsText:"Reviewed reporting and information presented clearly.",researchTitle:"Research",researchText:"Studies, documents and data grounded in checkable sources.",analysisTitle:"Analysis",analysisText:"Analysis that separates facts, opinion and context.",latestTitle:"Latest updates",viewArchive:"View archive →",noStories:"No stories have been published yet.",noStoriesText:"New reports will appear here after verification and editorial approval.",readPolicy:"Read the editorial policy →",verificationText:"Unverified information is never presented as established fact. We distinguish confirmed reporting, pending claims and analysis.",learnMore:"Learn more",aboutTitle:"A media platform serving information and the public interest.",aboutText:"Our mission is to provide accurate, balanced and responsibly published information while supporting research and deeper public understanding.",aboutDetail:"We cover the Horn of Africa, Africa and the wider world, prioritising the public interest, verifiable facts and community perspectives. We distinguish confirmed reporting, information still under review and analysis.",aboutCommitment:"SGTVX24 is committed to editorial independence, responsible source handling, correcting errors and avoiding unsupported claims. Our aim is to help readers understand events and assess information responsibly.",principlesLink:"Read our editorial principles →",p1:"Fact verification",p2:"Editorial independence",p3:"Transparency and clear sourcing",p4:"Corrections and accountability",corrections:"Corrections",privacy:"Privacy",rights:"All rights reserved.",disclaimer:"An independent media platform."},
-am:{navHome:"መነሻ",navNews:"ዜና",navResearch:"ምርምር",navAnalysis:"ትንተና",navStandards:"የአርትዖት መርሆዎች",navAbout:"ስለ እኛ",eyebrow:"ገለልተኛ ሚዲያ",heroTitle:"የተረጋገጠ መረጃ። ጥልቅ ትንተና። ገለልተኛ አመለካከት።",heroText:"SGTVX24 በቀንድ አፍሪካና በዓለም ዙሪያ በዜና፣ በምርምር እና በትንተና ላይ የሚያተኩር ገለልተኛ የሚዲያ መድረክ ነው።",readNews:"ዜናውን ያንብቡ",ourStandards:"መርሆዎቻችን",coverageTitle:"የምንዘግባቸው ዘርፎች",allCoverage:"ሁሉም ክፍሎች →",newsTitle:"ዜናና ወቅታዊ ጉዳዮች",newsText:"የተገመገሙ ዘገባዎችና በግልጽ የቀረበ መረጃ።",researchTitle:"ምርምር",researchText:"በሚፈተሹ ምንጮች ላይ የተመሠረቱ ጥናቶችና ሰነዶች።",analysisTitle:"ትንተና",analysisText:"እውነታን፣ አስተያየትንና አውድን የሚለይ ትንተና።",latestTitle:"የቅርብ ጊዜ ዝመናዎች",viewArchive:"ማህደሩን ይመልከቱ →",noStories:"ገና የታተመ ዜና የለም።",noStoriesText:"አዲስ ዘገባዎች ከተረጋገጡና ከጸደቁ በኋላ እዚህ ይታያሉ።",readPolicy:"የአርትዖት ፖሊሲውን ያንብቡ →",verificationText:"ያልተረጋገጠ መረጃ እንደ እውነት አይቀርብም። የተረጋገጠ ዘገባን፣ በምርመራ ላይ ያለ ጥያቄንና ትንተናን እንለያለን።",learnMore:"ተጨማሪ ይወቁ",aboutTitle:"መረጃንና የህዝብ ጥቅምን የሚያገለግል ሚዲያ።",aboutText:"ተልዕኮአችን ትክክለኛ፣ ሚዛናዊና በኃላፊነት የታተመ መረጃ ማቅረብ ነው።",aboutDetail:"በቀንድ አፍሪካ፣ በአፍሪካና በዓለም ዙሪያ ያሉ ጉዳዮችን እንዘግባለን። የተረጋገጠ ዜናን፣ ገና በማጣራት ላይ ያለ መረጃንና ትንተናን እንለያለን።",aboutCommitment:"SGTVX24 የአርትዖት ነፃነትን፣ የመረጃ ምንጮችን በኃላፊነት መያዝን፣ ስህተቶችን ማረምንና ያልተደገፉ ይገባኛል ጥያቄዎችን አለማቅረብን ይከተላል።",principlesLink:"የአርትዖት መርሆዎቻችንን ያንብቡ →",p1:"የመረጃ ማረጋገጫ",p2:"የአርትዖት ነፃነት",p3:"ግልጽነትና ግልጽ ምንጮች",p4:"ማስተካከያና ተጠያቂነት",corrections:"ማስተካከያዎች",privacy:"ግላዊነት",rights:"መብቱ የተጠበቀ ነው።",disclaimer:"ገለልተኛ የሚዲያ መድረክ።"}
- ,ar:{navHome:"الرئيسية",navNews:"الأخبار",navResearch:"البحث",navAnalysis:"التحليل",navStandards:"المعايير التحريرية",navAbout:"من نحن",eyebrow:"إعلام مستقل",heroTitle:"معلومات موثوقة. تحليل معمّق. رؤية مستقلة.",heroText:"SGTVX24 منصة إعلامية مستقلة تركز على الأخبار والبحوث والتحليلات من القرن الأفريقي والعالم.",readNews:"اقرأ الأخبار",ourStandards:"معاييرنا",coverageTitle:"مجالات تغطيتنا",allCoverage:"جميع الأقسام ←",newsTitle:"الأخبار والشؤون الجارية",newsText:"تقارير مراجعة ومعلومات تُعرض بوضوح.",researchTitle:"البحوث",researchText:"دراسات ووثائق وبيانات تستند إلى مصادر قابلة للتحقق.",analysisTitle:"التحليل",analysisText:"تحليل يميز بين الحقائق والآراء والسياق.",latestTitle:"آخر المستجدات",viewArchive:"عرض الأرشيف ←",noStories:"لم تُنشر أي أخبار بعد.",noStoriesText:"ستظهر التقارير الجديدة هنا بعد التحقق منها والحصول على الموافقة التحريرية.",readPolicy:"اقرأ السياسة التحريرية ←",verificationText:"لا تُعرض المعلومات غير المؤكدة على أنها حقائق ثابتة. ونميز بين الأخبار المؤكدة والادعاءات قيد المراجعة والتحليل.",learnMore:"اعرف المزيد",aboutTitle:"منصة إعلامية تخدم المعلومات والمصلحة العامة.",aboutText:"مهمتنا تقديم معلومات دقيقة ومتوازنة ومسؤولة، مع دعم البحث وتعزيز الفهم العميق لدى الجمهور.",aboutDetail:"نغطي قضايا القرن الأفريقي وأفريقيا والعالم، مع إعطاء الأولوية للمصلحة العامة والحقائق القابلة للتحقق وأصوات المجتمع. ونميز بين الأخبار المؤكدة والمعلومات قيد المراجعة والتحليل.",aboutCommitment:"تلتزم SGTVX24 بالاستقلال التحريري والتعامل المسؤول مع المصادر وتصحيح الأخطاء وتجنب نشر الادعاءات غير المدعومة. ونسعى إلى مساعدة القراء على فهم الأحداث وتقييم المعلومات بمسؤولية.",principlesLink:"اقرأ مبادئنا التحريرية ←",p1:"التحقق من المعلومات",p2:"الاستقلال التحريري",p3:"الشفافية ووضوح المصادر",p4:"التصحيحات والمساءلة",corrections:"التصحيحات",privacy:"الخصوصية",rights:"جميع الحقوق محفوظة.",disclaimer:"منصة إعلامية مستقلة."}
-};
-const languageButtons=[...document.querySelectorAll("[data-lang]")];
-function setSiteLanguage(lang){
-  if(!Object.prototype.hasOwnProperty.call(translations,lang)) return;
-  languageButtons.forEach(button=>{
-    const active=button.dataset.lang===lang;
-    button.classList.toggle("active",active);
-    button.setAttribute("aria-pressed",String(active));
-  });
-  document.querySelectorAll("[data-i18n]").forEach(element=>{
-    const key=element.dataset.i18n;
-    if(Object.prototype.hasOwnProperty.call(translations[lang],key)){
-      element.textContent=translations[lang][key];
+/* SGTVX24 multilingual page translation.
+   Somali is the source language; Google Translate renders the selected language
+   across all visible page content, including articles, forms and navigation. */
+(function(){
+  "use strict";
+  var supported=["so","en","am","ar"];
+  var labels={so:"SO",en:"EN",am:"አማ",ar:"ع"};
+  function readLanguage(){
+    try{
+      var saved=localStorage.getItem("sgtvx24-language");
+      if(supported.indexOf(saved)!==-1)return saved;
+    }catch(e){}
+    var match=document.cookie.match(/(?:^|;\\s*)googtrans=\\/so\\/(so|en|am|ar)/);
+    return match?match[1]:"so";
+  }
+  function setCookie(lang){
+    var value="/so/"+lang;
+    document.cookie="googtrans="+value+";path=/;max-age=31536000;SameSite=Lax";
+    document.cookie="googtrans="+value+";path=/;domain="+location.hostname+";max-age=31536000;SameSite=Lax";
+  }
+  function updateButtons(lang){
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      var active=button.getAttribute("data-lang")===lang;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+      button.setAttribute("aria-label",({so:"Somali",en:"English",am:"Amharic",ar:"Arabic"})[button.getAttribute("data-lang")]);
+    });
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  }
+  function chooseLanguage(lang){
+    if(supported.indexOf(lang)===-1)return;
+    try{localStorage.setItem("sgtvx24-language",lang);}catch(e){}
+    setCookie(lang);
+    updateButtons(lang);
+    location.reload();
+  }
+  function installWidget(){
+    if(!document.getElementById("google_translate_element")){
+      var holder=document.createElement("div");
+      holder.id="google_translate_element";
+      holder.setAttribute("aria-hidden","true");
+      document.body.appendChild(holder);
     }
+    if(!document.getElementById("sgtvx24-translate-style")){
+      var style=document.createElement("style");
+      style.id="sgtvx24-translate-style";
+      style.textContent=".goog-te-banner-frame,.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}body{top:0!important}.goog-te-gadget{height:0!important;overflow:hidden!important}#google_translate_element{display:none!important}html[dir=rtl] body{text-align:inherit}";
+      document.head.appendChild(style);
+    }
+    window.googleTranslateElementInit=function(){
+      if(!window.google||!google.translate||!google.translate.TranslateElement)return;
+      new google.translate.TranslateElement({pageLanguage:"so",includedLanguages:"en,am,ar",autoDisplay:false}, "google_translate_element");
+    };
+    if(!document.getElementById("sgtvx24-google-translate")){
+      var script=document.createElement("script");
+      script.id="sgtvx24-google-translate";
+      script.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      script.async=true;
+      script.onerror=function(){
+        document.documentElement.setAttribute("data-translation-status","unavailable");
+      };
+      document.head.appendChild(script);
+    }
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    var lang=readLanguage();
+    updateButtons(lang);
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      button.addEventListener("click",function(){chooseLanguage(button.getAttribute("data-lang"));});
+    });
+    installWidget();
   });
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  try{localStorage.setItem("sgtvx24-language",lang);}catch(error){}
-}
-languageButtons.forEach(button=>{
-  button.addEventListener("click",()=>setSiteLanguage(button.dataset.lang));
-});
-try{
-  const savedLanguage=localStorage.getItem("sgtvx24-language");
-  if(savedLanguage) setSiteLanguage(savedLanguage);
-  else languageButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.classList.contains("active"))));
-}catch(error){
-  languageButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.classList.contains("active"))));
-}
+})();
