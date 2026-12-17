@@ -1,4 +1,13 @@
 (() => {
+  const OFFLINE_PAGE = "/SGTVX24/offline.html";
+  const isOfflinePage = location.pathname.endsWith("/offline.html");
+  function enforceConnection() {
+    if (!navigator.onLine && !isOfflinePage) location.replace(OFFLINE_PAGE);
+  }
+  enforceConnection();
+  window.addEventListener("offline", enforceConnection);
+  window.addEventListener("online", () => { if (isOfflinePage) location.replace("/SGTVX24/"); });
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("/SGTVX24/sw.js", { scope: "/SGTVX24/" })
