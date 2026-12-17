@@ -881,8 +881,6 @@
   const map=[["cilmi","research-food-security"],["warbixin maalinle","daily-briefing"],["ganacsi","business-economy"],["saynis","science-technology"],["cimilo","climate-environment"],["hubinta","fact-check-sudan"],["waxbarasho","education-youth"],["caafimaad","health-public"],["beeraha","agriculture-livestock"],["tamar","energy-infrastructure"],["duulimaad","aviation-transport"],["xiriirka","international-relations"],["dhaqan","culture-history"],["bani","humanitarian-affairs"]];
   const match=map.find(([word])=>label.includes(word));if(match)card.href="#"+match[1];
  });
- const all=[...root.querySelectorAll(".story")];
- input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();let shown=0;all.forEach(story=>{const ok=story.textContent.toLowerCase().includes(q);story.hidden=!ok;if(ok)shown++;});status.textContent=q?shown+" natiijo ayaa la helay.":"Wararka waxaa loo kala saaray qaybahooda.";});
 })();
 </script>
 
@@ -896,25 +894,34 @@
     var root=document.getElementById("news-story-list");
     var status=document.getElementById("search-status");
     if(!input||!root||!status)return;
-    var normalize=function(value){
-      return String(value||"").toLocaleLowerCase("so")
-        .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
-        .replace(/[\\s\\u00a0]+/g," ").trim();
-    };
-    var stories=Array.prototype.slice.call(root.querySelectorAll("article.story"));
-    var sections=Array.prototype.slice.call(root.querySelectorAll(".news-category-section"));
+
+    function normalize(value){
+      return String(value||"")
+        .toLocaleLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .replace(/[\s\u00a0]+/g," ")
+        .trim();
+    }
+
     function filter(){
       var query=normalize(input.value);
+      var stories=Array.prototype.slice.call(root.querySelectorAll("article.story"));
       var count=0;
+
       stories.forEach(function(story){
-        var match=!query||normalize(story.innerText||story.textContent).includes(query);
-        story.hidden=!match;
-        if(match)count++;
+        var haystack=normalize(story.innerText||story.textContent);
+        var matches=!query||haystack.indexOf(query)!==-1;
+        story.hidden=!matches;
+        if(matches)count++;
       });
+
+      var sections=Array.prototype.slice.call(root.querySelectorAll(".news-category-section"));
       sections.forEach(function(section){
-        var visible=section.querySelector("article.story:not([hidden])");
-        section.hidden=!!query&&!visible;
+        var hasVisible=!!section.querySelector("article.story:not([hidden])");
+        section.hidden=!!query&&!hasVisible;
       });
+
       if(!query){
         status.textContent="Dhammaan "+count+" war ayaa muuqda.";
       }else if(count){
@@ -924,14 +931,22 @@
       }
       status.setAttribute("role","status");
     }
+
     input.addEventListener("input",filter);
     input.addEventListener("search",filter);
     var form=input.closest("form");
-    if(form)form.addEventListener("submit",function(event){event.preventDefault();filter();});
+    if(form)form.addEventListener("submit",function(event){
+      event.preventDefault();
+      filter();
+    });
     filter();
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initSGTVX24Search);
-  else initSGTVX24Search();
+
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",initSGTVX24Search);
+  }else{
+    initSGTVX24Search();
+  }
 })();
 </script>
 
