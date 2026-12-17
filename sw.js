@@ -39,9 +39,12 @@ self.addEventListener("fetch", event => {
       }
       return response;
     }).catch(async () => {
-      return (await caches.match(request)) ||
-             (await caches.match(BASE + "offline.html")) ||
-             (await caches.match(BASE + "index.html"));
+      // Do not open cached app pages without an internet connection.
+      return (await caches.match(BASE + "offline.html")) ||
+             new Response("Internet connection required to use SGTVX24.", {
+               status: 503,
+               headers: { "Content-Type": "text/plain; charset=utf-8" }
+             });
     }));
     return;
   }
