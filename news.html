@@ -17,7 +17,7 @@
 .story p{font-size:14px;color:#40516a;margin:8px 0}
 .story .source{font-size:11px;color:#69788b;border-top:1px solid var(--line);padding-top:10px;margin-top:13px}
 .story-hold{border-left-color:#b98226;background:#fffaf0}
-.story-hold .story-tag{color:#805b16;background:#f7e9c5}
+.story-hold .story-tag{color:#805b16;background:#f7e9c5}.story-verified{border-left-color:#16845b;background:#f7fffb}.story-verified .story-tag{color:#126344;background:#e4f5ec}.verification-evidence{font-size:12px;padding:9px 11px;background:#eef8f2;border-left:3px solid #16845b}.verification-evidence a{color:#0755bd;font-weight:700}
 .editor-note{font-size:12px;color:var(--muted);margin-top:12px}.story-byline{font-size:11px;color:var(--muted);margin:7px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.reporter-profile{display:flex;gap:14px;align-items:center;background:#f5f7fa;border:1px solid var(--line);padding:16px;margin:18px 0}.reporter-profile strong{display:block;color:var(--navy);font-size:15px}.reporter-profile span{font-size:12px;color:var(--muted)}
  .auto-news{padding-top:10px}.auto-news-notice{font-size:12px;color:#6b5a35;background:#fff8e8;border:1px solid #ead9ad;padding:12px 14px;margin:12px 0 18px}.auto-news-list{display:grid;gap:10px}.auto-news-item{display:block;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 17px;color:var(--navy);text-decoration:none}.auto-news-item:hover{border-color:var(--gold);transform:translateY(-1px)}.auto-news-item h3{font-size:16px;line-height:1.4;margin:6px 0}.auto-news-meta{display:flex;flex-wrap:wrap;gap:9px;color:var(--muted);font-size:11px}.auto-news-item .open-source{font-size:11px;color:#8b671c;font-weight:800}.auto-news-loading{font-size:13px;color:var(--muted)}\n.news-category-section{margin:30px 0 42px;scroll-margin-top:90px}.news-category-section>.section-heading{margin-bottom:15px}.news-category-section .story-list{display:grid;gap:16px}
 .fx-rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:16px 0}.fx-rate-grid>div{display:flex;flex-direction:column;gap:5px;padding:12px;background:#f3f6fa;border:1px solid var(--line);border-radius:8px}.fx-rate-grid b{font-size:12px;color:#40516a}.fx-rate-grid strong{font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums}
@@ -628,9 +628,43 @@
 </main>
 <footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links">Facebook<a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a><a href="privacy.html">Asturnaanta</a><a href="feed.xml">RSS Feed</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
 <script>
-(()=>{
+(async()=>{
  const input=document.getElementById("news-search-input"),root=document.getElementById("news-story-list"),status=document.getElementById("search-status");
  if(!input||!root||!status)return;
+ // Apply only editor-approved verification records that include dated evidence.
+ try{
+  const response=await fetch("verification-status.json?updated="+Date.now(),{cache:"no-store"});
+  if(response.ok){
+   const registry=await response.json();
+   const records=registry.articles||{};
+   for(const [articleId,record] of Object.entries(records)){
+    if(!record||record.status!=="verified"||!record.verified_by||!record.verified_at||!Array.isArray(record.evidence_urls)||!record.evidence_urls.some(url=>typeof url==="string"&&/^https:\/\//.test(url)))continue;
+    const article=document.getElementById(articleId);
+    if(!article||!article.classList.contains("story-hold"))continue;
+    article.classList.remove("story-hold");
+    article.classList.add("story-verified");
+    const tag=article.querySelector(".story-tag");
+    if(tag)tag.textContent="VERIFIED · XAQIIJIYEY";
+    const meta=article.querySelector(".story-meta");
+    if(meta){
+      const stamp=document.createElement("span");
+      stamp.textContent="La xaqiijiyey: "+record.verified_at;
+      meta.appendChild(stamp);
+    }
+    const evidence=document.createElement("p");
+    evidence.className="verification-evidence";
+    const label=document.createElement("b");label.textContent="Xaqiijin: ";
+    evidence.appendChild(label);
+    evidence.appendChild(document.createTextNode("Waxaa dib loo hubiyey "+record.verified_by+". Ilo caddeyn: "));
+    record.evidence_urls.filter(url=>typeof url==="string"&&/^https:\/\//.test(url)).forEach((url,index)=>{
+      if(index)evidence.appendChild(document.createTextNode(" · "));
+      const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Isha "+(index+1);evidence.appendChild(link);
+    });
+    article.appendChild(evidence);
+    root.appendChild(article);
+   }
+  }
+ }catch(error){console.warn("SGTVX24 verification registry unavailable; existing labels remain unchanged.",error);}
  const stories=[...root.querySelectorAll(".story")];
  const groups=[
   ["research-food-security","Cilmi-baaris","RESEARCH"],
