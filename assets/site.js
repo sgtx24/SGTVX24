@@ -10,8 +10,12 @@
       var saved=localStorage.getItem("sgtvx24-language");
       if(supported.indexOf(saved)!==-1)return saved;
     }catch(e){}
-    var match=document.cookie.match(/(?:^|;\\s*)googtrans=\\/so\\/(so|en|am|ar)/);
-    return match?match[1]:"so";
+    var cookie=document.cookie.split(";").map(function(part){return part.trim();}).filter(function(part){return part.indexOf("googtrans=")===0;})[0];
+    if(cookie){
+      var pieces=cookie.substring("googtrans=".length).split("/");
+      if(pieces.length>2&&supported.indexOf(pieces[2])!==-1)return pieces[2];
+    }
+    return "so";
   }
   function setCookie(lang){
     var value="/so/"+lang;
