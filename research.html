@@ -26,6 +26,22 @@
 .research-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 .research-open{font-size:11px;font-weight:800;color:#8b671c}
 .research-state{background:#fff;border:1px solid var(--line);padding:18px;color:var(--muted);font-size:13px}
+.research-data-panel{margin:24px 0 30px;padding:22px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px}
+.research-data-panel h2{margin:5px 0 8px;color:var(--navy);font-size:23px}
+.data-scope,.data-interpretation{color:#536276;font-size:13px;line-height:1.7}
+.data-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.data-metric{background:#fff;border:1px solid var(--line);padding:14px;border-radius:6px;min-width:0}
+.data-metric strong{display:block;color:var(--navy);font-size:22px;margin:7px 0;overflow-wrap:anywhere}
+.data-metric span{font-size:12px;font-weight:800;color:#526176}
+.data-metric small{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+.data-source{font-size:11px;color:var(--muted)}
+.research-brief{background:#fff;border:1px solid var(--line);padding:18px 19px;border-radius:6px}
+.research-brief h3{margin:7px 0;color:var(--navy);font-size:18px;line-height:1.4}
+.research-brief p{font-size:13px;line-height:1.75;color:#42536a}
+.research-brief ul{padding-left:20px;color:#42536a;font-size:13px;line-height:1.7}
+.research-brief .reading-note{padding:10px 12px;background:#f7f9fc;border-left:3px solid var(--gold);font-size:12px}
+@media(max-width:760px){.data-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.data-metrics{grid-template-columns:1fr}}
 .research-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 12px;align-items:center;margin-top:18px;padding:16px;background:#f7f9fc;border:1px solid var(--line);border-radius:7px}
 .research-search-label{font-size:11px;font-weight:800;color:var(--navy)}
 .research-tools input,.research-tools select{width:100%;min-width:0;padding:12px;border:1px solid #cbd4df;border-radius:5px;background:#fff;color:var(--navy);font:inherit;font-size:13px}
@@ -53,6 +69,7 @@
 <button class="priority-button" type="button" data-filter="policy" aria-pressed="false"><span class="category">PUBLIC POLICY</span><h3>Dowladnimada iyo adeegyada</h3><p>Siyaasadaha dadweynaha, adeegyada aasaasiga ah iyo isla-xisaabtanka.</p></button>
 <button class="priority-button" type="button" data-filter="science" aria-pressed="false"><span class="category">SCIENCE & TECHNOLOGY</span><h3>Saynis, caafimaad iyo tiknoolaji</h3><p>Daraasadaha sayniska, caafimaadka, teknoolajiyada iyo joornaallada cilmiyeed.</p></button>
 </div>
+<section class="research-data-panel" aria-labelledby="data-panel-title"><span class="eyebrow dark">DATA INSIDE SGTVX24</span><h2 id="data-panel-title">Xog iyo tirokoob gudaha bogga</h2><p class="data-scope" id="data-scope">Tirokoobka iyo baaxaddiisa waa la soo rarayaa…</p><div class="data-metrics" id="data-metrics"><p class="research-state">Xogta waa la soo rarayaa…</p></div><p class="data-interpretation" id="data-interpretation"></p><p class="data-source" id="data-source"></p></section>
 <div class="research-results" aria-live="polite">
 <div class="research-results-head"><div><span class="eyebrow dark">RESEARCH LIBRARY</span><h2 id="research-list-title">Dhammaan cilmi-baarista</h2><p>Ka raadi cinwaan, hay’ad, mawduuc ama eray muhiim ah.</p></div><span class="research-count" id="research-count" aria-live="polite">Xogta waa la soo rarayaa…</span></div>
 <div class="research-tools"><label class="research-search-label" for="research-search">Raadi cilmi-baaris</label><input id="research-search" type="search" placeholder="Tusaale: Soomaaliya, abaar, AI, WHO…" autocomplete="off"><label class="research-search-label" for="research-sort">Kala hormari</label><select id="research-sort"><option value="newest">Ugu cusub marka hore</option><option value="oldest">Ugu da’ weyn marka hore</option><option value="title">Cinwaan ahaan (A–Z)</option></select></div>
@@ -69,6 +86,10 @@
  const list=document.getElementById("research-list");
  const count=document.getElementById("research-count");
  const heading=document.getElementById("research-list-title");
+ const metrics=document.getElementById("data-metrics");
+ const dataScope=document.getElementById("data-scope");
+ const dataInterpretation=document.getElementById("data-interpretation");
+ const dataSource=document.getElementById("data-source");
  const search=document.getElementById("research-search");
  const sort=document.getElementById("research-sort");
  const titles={all:"Dhammaan cilmi-baarista",horn:"Geeska Afrika",climate:"Cimilada iyo deegaanka",policy:"Dowladnimada iyo adeegyada",science:"Saynis, caafimaad iyo tiknoolaji"};
@@ -104,7 +125,10 @@
  sort.addEventListener("change",render);
  const loadJSON=url=>fetch(url+"?updated="+Date.now(),{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Could not load "+url);return response.json();});
  Promise.allSettled([loadJSON("research-library.json"),loadJSON("latest-news.json")]).then(results=>{
-  const curated=results[0].status==="fulfilled"&&Array.isArray(results[0].value.items)?results[0].value.items:[];
+  const library=results[0].status==="fulfilled"?results[0].value:{};
+  const snapshot=library.data_snapshot;
+  if(snapshot){dataScope.textContent=snapshot.scope+" · Isha: "+snapshot.source+" · Xogta bogga: "+snapshot.updated;metrics.innerHTML=(snapshot.metrics||[]).map(metric=>'<article class="data-metric"><span>'+escapeHTML(metric.label)+'</span><strong>'+escapeHTML(metric.value)+'</strong><small>Sannad: '+escapeHTML(metric.year)+' · '+escapeHTML(metric.note)+'</small></article>').join("");dataInterpretation.textContent=snapshot.interpretation||"";dataSource.textContent="Isha tirokoobka: "+snapshot.source+" · Xiriirka xogta: "+snapshot.source_url;}
+  const curated=Array.isArray(library.items)?library.items:[];
   const live=results[1].status==="fulfilled"&&Array.isArray(results[1].value.research_items)?results[1].value.research_items:[];
   const seen=new Set();
   items=[...curated,...live].filter(item=>item&&item.title&&item.url&&/^https?:\/\//i.test(item.url)).filter(item=>{
