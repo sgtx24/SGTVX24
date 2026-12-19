@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16",
-  "notice": "Kuwani waa daraasado iyo warbixinno laga soo xigtay hay'ado iyo joornaallo la aqoonsan yahay. Akhri dukumentiga asalka ah; soo koobistu ma beddelayso daraasadda.",
+  "updated_at": "2026-12-19",
+  "notice": "Qoraallada iyo xogta hoose waxaa lagu soo bandhigayaa gudaha SGTVX24. Tirokoobyada waxaa lagu calaamadeeyay sannadka iyo baaxadda juqraafiyeed; soo koobistu ma beddelayso dukumentiga asalka ah.",
   "items": [
     {
       "topic": "horn",
@@ -145,6 +145,112 @@
       "published": "2025-08-02",
       "url": "https://www.nature.com/articles/s41746-025-01907-5",
       "summary": "Dib-u-eegis nidaamsan oo baaraysa sida tiknoolajiyada dijitaalku uga caawin karto wacyigelinta caafimaadka iyo yaraynta khataraha cimilada."
+    }
+  ],
+  "data_snapshot": {
+    "title": "Tirokoob kooban: Itoobiya iyo Geeska Afrika",
+    "scope": "Tirooyinkani waa heer qaran (dal dhan), mana aha tirokoob gaar u ah DDS ama Qabridahare.",
+    "source": "World Bank — World Development Indicators",
+    "updated": "2026-12-19",
+    "metrics": [
+      {
+        "label": "Tirada dadka Itoobiya",
+        "value": "135.47 milyan",
+        "year": "2025",
+        "note": "Qiyaasta tirada guud ee dadka dalka."
+      },
+      {
+        "label": "Kororka dadka Itoobiya",
+        "value": "2.551%",
+        "year": "2025",
+        "note": "Heerka kororka dadweynaha sannadlaha ah."
+      },
+      {
+        "label": "Cimriga la filayo marka la dhasho",
+        "value": "68 sano",
+        "year": "2024",
+        "note": "Celceliska cimriga la filayo ee Itoobiya."
+      },
+      {
+        "label": "Saboolnimada $3.00 maalintii",
+        "value": "38.6%",
+        "year": "2021",
+        "note": "Qiyaasta saboolnimada iyadoo la adeegsanayo 2021 PPP; ma aha xogta sannadka 2026."
+      },
+      {
+        "label": "Tirada dadka Soomaaliya",
+        "value": "19.65 milyan",
+        "year": "2025",
+        "note": "Qiyaasta World Bank ee Jamhuuriyadda Federaalka Soomaaliya."
+      },
+      {
+        "label": "Cimriga la filayo Soomaaliya",
+        "value": "59 sano",
+        "year": "2024",
+        "note": "Celceliska cimriga la filayo marka la dhasho."
+      },
+      {
+        "label": "Tirada dadka Kenya",
+        "value": "57.53 milyan",
+        "year": "2025",
+        "note": "Qiyaasta guud ee dadka Kenya."
+      },
+      {
+        "label": "Cimriga la filayo Kenya",
+        "value": "64 sano",
+        "year": "2024",
+        "note": "Celceliska cimriga la filayo marka la dhasho."
+      }
+    ],
+    "interpretation": "Xogtu waxay muujinaysaa in Itoobiya ay leedahay dadweyne aad u badan marka loo eego deriskeeda la barbar dhigay. Tirooyinka dadweynaha iyo cimriga la filayo waa tilmaamayaal heer qaran ah; kaligood ma sharxayaan farqiga u dhexeeya gobollada, magaalooyinka iyo miyiga. Xogta saboolnimada Itoobiya ee halkan ku jirta waxay ku salaysan tahay 2021, sidaas darteed looma fasiri karo cabbir cusub oo 2026 ah.",
+    "source_url": "https://data.worldbank.org/?locations=ET-KE-SO"
+  },
+  "research_briefs": [
+    {
+      "id": "brief-horn-integration",
+      "topic": "horn",
+      "title": "Warbixin cilmiyeed: Isdhexgalka Geeska Afrika iyo horumarka aadanaha",
+      "source": "UNDP · Horn of Africa Human Development Report 2024",
+      "published": "2024-12-12",
+      "body": "Warbixinta UNDP waxay daraasaysaa siddeed dal: Jabuuti, Eritrea, Itoobiya, Kenya, Soomaaliya, Koonfurta Suudaan, Suudaan iyo Uganda. Fikradda dhexe waa in dhibaatooyinka biyaha, tamarta, cuntada, ganacsiga iyo nabadgelyadu ka gudbaan xuduudaha, sidaas darteed xalalkoodu u baahan yihiin iskaashi goboleed. Warbixintu waxay soo jeedinaysaa in ganacsiga gobolka la fududeeyo, kheyraadka dabiiciga ah si wadajir ah loo maareeyo, lana xoojiyo maamulka iyo nabadda.",
+      "key_points": [
+        "Ganacsiga gudaha gobolka oo la ballaariyo wuxuu kordhin karaa fursadaha dhaqaale.",
+        "Biyaha, tamarta iyo cuntadu waa isku xiran yihiin; qorsheyaashooda waa in la isku waafajiyaa.",
+        "Maamul wanaag iyo nabad waarta ayaa muhiim u ah in iskaashigu miro dhalo."
+      ],
+      "reading_note": "Tani waa soo koobid tifaftireed oo ku salaysan dulmarka UNDP; ma aha tarjumaad buuxda ama natiijo cilmi-baaris cusub oo SGTVX24 samaysay.",
+      "url": "https://hdr.undp.org/content/enhancing-prospects-human-development-through-regional-integration"
+    },
+    {
+      "id": "brief-horn-2040",
+      "topic": "horn",
+      "title": "Falanqayn xogeed: Horumarka Geeska Afrika ilaa 2040",
+      "source": "Institute for Security Studies · African Futures",
+      "published": "2025-01-01",
+      "body": "Daraasadda ISS waxay adeegsanaysaa qaabka International Futures si ay u eegto waddooyinka horumarineed ee Jabuuti, Eritrea, Itoobiya, Soomaaliya, Suudaan iyo Koonfurta Suudaan ilaa 2040. Dulmarku wuxuu tilmaamayaa caqabado ay ka mid yihiin amni-darro, abaaro soo noqnoqda, fursado nololeed oo kooban, kaabayaal daciif ah iyo adeegyada caafimaad iyo waxbarasho oo aan ku filnayn. Waa saadaal ku dhisan qaabayn, mana aha saadaal hubaal ah.",
+      "key_points": [
+        "Daraasaddu waxay isbarbardhigtaa waddooyin horumarineed oo kala duwan ilaa 2040.",
+        "Amniga, maamulka iyo kaabayaasha ayaa saameeya horumarka dhaqaalaha iyo nolosha bulshada.",
+        "Natiijooyinka mustaqbalka waa xaalado la qaabeeyey, mana aha dhacdooyin la hubo."
+      ],
+      "reading_note": "Tirooyinka iyo saadaalaha gaarka ah waa in lagu hubiyaa cutubyada iyo lifaaqyada daraasadda asalka ah ka hor inta aan warbixin kale laga soo xigan.",
+      "url": "https://futures.issafrica.org/special-reports/region/horn-of-africa/"
+    },
+    {
+      "id": "brief-ethiopia-indicators",
+      "topic": "policy",
+      "title": "Xogta horumarka Itoobiya: dadweyne, cimri iyo saboolnimo",
+      "source": "World Bank · World Development Indicators",
+      "published": "2026-12-19",
+      "body": "Tirokoobka World Bank ee la heli karo wuxuu muujinayaa in tirada dadka Itoobiya lagu qiyaasay 135,472,051 sannadka 2025, kororka dadweynuhuna ahaa 2.551%. Cimriga la filayo marka la dhasho wuxuu ahaa 68 sano sannadka 2024. Qiyaasta saboolnimada ee heerka $3.00 maalintii (2021 PPP) waxay ahayd 38.6% sannadka 2021. Sannadaha cabbirku way kala duwan yihiin, waana in aan loo soo bandhigin sidii hal xilli oo xog ah.",
+      "key_points": [
+        "Dadweynaha: 135,472,051 (2025).",
+        "Kororka dadweynaha: 2.551% (2025).",
+        "Cimriga la filayo: 68 sano (2024).",
+        "Saboolnimada $3.00 maalintii: 38.6% (2021; 2021 PPP)."
+      ],
+      "reading_note": "Kuwani waa tirokoob heer qaran ah oo Itoobiya oo dhan ah; ma matalaan DDS, Qabridahare ama degmo gaar ah. Sannadka xogta waa la muujiyey si looga fogaado isku qasid.",
+      "url": "https://data.worldbank.org/country/ethiopia"
     }
   ]
 }
