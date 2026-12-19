@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07182f">
+<meta name="description" content="SGTVX24 newsroom editorial workspace prototype.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<title>Newsroom Workspace | SGTVX24</title>
+<style>
+.workspace{max-width:1180px;margin:30px auto 70px;padding:0 18px}
+.workspace-hero{background:linear-gradient(125deg,#07182f,#173b60);color:#fff;padding:30px;border-radius:12px;border-left:5px solid #d4ad55}
+.workspace-hero h1{color:#fff;margin:8px 0;font-size:clamp(27px,4vw,40px)}
+.workspace-hero p{color:#e1e9f2;max-width:780px;line-height:1.7}
+.notice{margin:20px 0;padding:17px 19px;border:1px solid #e8d39c;background:#fff8e8;color:#59471f;border-radius:8px;line-height:1.65;font-size:14px}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:20px;margin-top:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 6px 20px rgba(10,30,55,.045);min-width:0}
+.panel h2{font-size:20px;color:var(--navy);margin:0 0 15px}
+.field{margin:13px 0}.field label{display:block;font-weight:750;font-size:13px;color:#26364d;margin-bottom:6px}
+.field input,.field select,.field textarea{box-sizing:border-box;width:100%;padding:11px 12px;border:1px solid #d5deea;border-radius:7px;background:#fbfcfe;color:#17263c;font:inherit;font-size:14px}
+.field textarea{min-height:115px;resize:vertical;line-height:1.6}
+.field small{display:block;color:#68778c;font-size:11px;line-height:1.5;margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.actions button,.draft-actions button{border:0;border-radius:6px;padding:11px 15px;font-weight:750;cursor:pointer;background:#d4ad55;color:#14243b}
+.actions button.secondary,.draft-actions button.secondary{background:#edf1f6;color:#26364d}
+.actions button.danger,.draft-actions button.danger{background:#fff0ef;color:#9a3029}
+.checkline{display:flex;gap:9px;align-items:flex-start;margin:12px 0;font-size:13px;line-height:1.5;color:#35445a}
+.checkline input{margin-top:3px}
+.status{font-size:12px;color:#53647b;margin-top:12px;min-height:18px}
+.draft-item{border-top:1px solid var(--line);padding:13px 0}
+.draft-item strong{display:block;color:var(--navy);font-size:14px;line-height:1.45}
+.draft-meta{font-size:11px;color:#6b788b;margin:5px 0}
+.draft-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.draft-actions button{font-size:11px;padding:7px 10px}
+.preview{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:16px;background:#fbfcfe}
+.preview img{width:100%;max-height:190px;object-fit:cover;border-radius:5px}
+.preview h3{color:var(--navy);margin:10px 0 6px}
+.preview p{font-size:13px;line-height:1.6;color:#42516a;white-space:pre-wrap}
+.empty{font-size:13px;color:#718096;padding:12px 0}
+@media(max-width:800px){.workspace-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.workspace-hero{padding:23px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">U gudub nuxurka</a>
+<div class="topline"><span>SGTVX24 · EDITORIAL WORKSPACE</span><span>PRIVATE DRAFTS · REVIEW FIRST</span></div>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a>
+<a class="button button-outline" href="index.html">Ku noqo website-ka</a>
+</div></header>
+<main id="main-content" class="workspace">
+<section class="workspace-hero">
+<span class="eyebrow">NEWSROOM TOOLS · FIRST RELEASE</span>
+<h1>Xarunta diyaarinta wararka</h1>
+<p>Ku diyaari maqaal, ku dar sawir iyo ilo, dib u eeg qoraalka, kadibna u dhoofi HTML si loogu geliyo newsroom-ka SGTVX24.</p>
+</section>
+<div class="notice"><strong>Ogeysiis muhiim ah:</strong> Tani waa qalab diyaarinta qoraallada oo tijaabo ah, mana aha login ammaan ah ama CMS si toos ah website-ka wax ugu daabaca. Qoraallada waxaa lagu kaydiyaa browser-kan oo keliya. Ha gelin furaha sirta ah ama xog gaar ah. Daabacaaddu weli waxay u baahan tahay dib-u-eegis iyo gelin gacanta ah.</div>
+<div class="workspace-grid">
+<section class="panel">
+<h2>Diyaari maqaal cusub</h2>
+<form id="story-form">
+<div class="field"><label for="title">Cinwaanka maqaalka *</label><input id="title" maxlength="160" required placeholder="Geli cinwaan sax ah oo dhexdhexaad ah"></div>
+<div class="two">
+<div class="field"><label for="category">Qaybta *</label><select id="category" required>
+<option value="">Dooro qaybta</option>
+<option>World / Dunida</option><option>Africa / Afrika</option><option>Horn of Africa / Geeska Afrika</option><option>Somalia / Soomaaliya</option><option>Ethiopia / Itoobiya</option><option>Politics / Siyaasad</option><option>Business & Economy / Dhaqaale</option><option>Technology / Tiknoolaji</option><option>Science / Saynis</option><option>Climate & Environment / Cimilo iyo deegaan</option><option>Education / Waxbarasho</option><option>Health / Caafimaad</option><option>Research / Cilmi-baaris</option>
+</select></div>
+<div class="field"><label for="status">Xaaladda tifaftirka *</label><select id="status"><option value="draft">Draft — Qabyo</option><option value="hold">UNVERIFIED — HOLD FOR REVIEW</option><option value="review">Ready for editorial review</option><option value="verified">Verified — la xaqiijiyey</option></select></div>
+</div>
+<div class="field"><label for="summary">Soo koobid *</label><textarea id="summary" maxlength="500" required placeholder="Soo koob warbixinta, adigoo kala saaraya xaqiiqo iyo eedeyn."></textarea></div>
+<div class="field"><label for="body">Qoraalka maqaalka *</label><textarea id="body" required style="min-height:220px" placeholder="Qoraalka oo faahfaahsan..."></textarea></div>
+<div class="field"><label for="image">URL-ka sawirka *</label><input id="image" type="url" required placeholder="https://..."><small>Maqaal kasta waa inuu yeeshaa sawir ku habboon. Isticmaal sawir aad xaq u leedahay inaad daabacdo.</small></div>
+<div class="field"><label for="alt">Sharaxaadda sawirka (alt text) *</label><input id="alt" maxlength="180" required placeholder="Sharax waxa sawirku muujinayo"></div>
+<div class="two">
+<div class="field"><label for="sourceName">Magaca isha *</label><input id="sourceName" required placeholder="Tusaale: Reuters"></div>
+<div class="field"><label for="sourceUrl">Link-ga caddeynta *</label><input id="sourceUrl" type="url" required placeholder="https://..."></div>
+</div>
+<div class="field"><label for="author">Qoraaga / Desk</label><input id="author" maxlength="100" placeholder="SGTVX24 News Desk"></div>
+<label class="checkline"><input id="factCheck" type="checkbox"> Waxaan hubiyey in sheegashooyinka loo nisbeeyey ilahooda, taariikhda iyo macnaha guudna la eegay.</label>
+<label class="checkline"><input id="imageRights" type="checkbox"> Waxaan xaqiijiyey in sawirka loo isticmaali karo daabacaad, isla markaana alt text-ku sax yahay.</label>
+<label class="checkline"><input id="editorReview" type="checkbox"> Tifaftire ayaa dib u eegay qoraalka iyo caddeymaha.</label>
+<div class="actions"><button type="submit">Kaydi qabyo-qoraalka</button><button class="secondary" type="button" id="preview-btn">Eeg preview</button><button class="secondary" type="reset">Nadiifi</button></div>
+<p class="status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+<div class="preview" id="preview" hidden></div>
+</section>
+<aside class="panel">
+<h2>Qoraallada browser-kan</h2>
+<p class="draft-meta">Qoraallada halkan lagu kaydiyo adiga oo keliya ayay browser-kan uga muuqanayaan. Kuma wadaagaan qalab kale.</p>
+<div id="draft-list"><p class="empty">Weli qabyo-qoraal lama kaydin.</p></div>
+<div class="notice" style="margin-top:18px"><strong>Heerka daabacaadda:</strong><br>Qoraal “Verified” ah wuxuu u baahan yahay il caddeyn ah iyo dib-u-eegis tifaftire. Haddii xaqiijin buuxda aan la hayn, dooro “UNVERIFIED — HOLD FOR REVIEW”.</div>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p>© SGTVX24 · Editorial workspace prototype</p><a href="editorial-policy.html">Heerarka tifaftirka</a></div></footer>
+<script>
+(function(){
+'use strict';
+const KEY='sgtvx24_newsroom_drafts_v1';
+const $=id=>document.getElementById(id);
+const fields=['title','category','status','summary','body','image','alt','sourceName','sourceUrl','author'];
+let drafts=[];
+try{drafts=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(drafts))drafts=[];}catch(e){drafts=[];}
+function safeUrl(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+function readForm(){const d={};fields.forEach(k=>d[k]=$(k).value.trim());d.factCheck=$('factCheck').checked;d.imageRights=$('imageRights').checked;d.editorReview=$('editorReview').checked;return d;}
+function valid(d){return d.title&&d.category&&d.summary&&d.body&&safeUrl(d.image)&&d.alt&&d.sourceName&&safeUrl(d.sourceUrl);}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(drafts));return true;}catch(e){$('form-status').textContent='Kaydintu way fashilantay. Hubi booska browser-ka.';return false;}}
+function render(){const root=$('draft-list');root.textContent='';if(!drafts.length){const p=document.createElement('p');p.className='empty';p.textContent='Weli qabyo-qoraal lama kaydin.';root.append(p);return;}
+drafts.forEach((d,i)=>{const item=document.createElement('div');item.className='draft-item';const title=document.createElement('strong');title.textContent=d.title;const meta=document.createElement('div');meta.className='draft-meta';meta.textContent=d.category+' · '+d.status+' · '+(d.updated||'');const actions=document.createElement('div');actions.className='draft-actions';
+[['Fur',()=>load(i),'secondary'],['Dhoofso HTML',()=>exportHtml(d),'secondary'],['Tirtir',()=>{if(confirm('Ma tirtiraysaa qabyo-qoraalkan?')){drafts.splice(i,1);save();render();}},'danger']].forEach(([label,fn,cls])=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);actions.append(b);});
+item.append(title,meta,actions);root.append(item);});}
+function load(i){const d=drafts[i];fields.forEach(k=>$(k).value=d[k]||'');['factCheck','imageRights','editorReview'].forEach(k=>$(k).checked=!!d[k]);$('form-status').textContent='Qoraalka waxaa lagu furay tifaftirka.';window.scrollTo({top:0,behavior:'smooth'});}
+function exportHtml(d){const verified=d.status==='verified'&&d.factCheck&&d.imageRights&&d.editorReview;const status=verified?'VERIFIED':(d.status==='hold'?'UNVERIFIED — HOLD FOR REVIEW':'DRAFT — EDITORIAL REVIEW REQUIRED');const html='<article class="news-article">\n  <p class="article-status">'+escapeHtml(status)+'</p>\n  <h2>'+escapeHtml(d.title)+'</h2>\n  <p class="article-summary">'+escapeHtml(d.summary)+'</p>\n  <figure><img src="'+escapeHtml(safeUrl(d.image))+'" alt="'+escapeHtml(d.alt)+'"><figcaption>'+escapeHtml(d.alt)+'</figcaption></figure>\n  <div class="article-body"><p>'+escapeHtml(d.body).replace(/\n/g,'</p>\n<p>')+'</p></div>\n  <p class="article-source">Isha: <a href="'+escapeHtml(safeUrl(d.sourceUrl))+'" rel="noopener">'+escapeHtml(d.sourceName)+'</a></p>\n</article>\n';const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='sgtvx24-article-draft.html';a.click();URL.revokeObjectURL(url);}
+$('story-form').addEventListener('submit',e=>{e.preventDefault();const d=readForm();if(!valid(d)){$('form-status').textContent='Fadlan buuxi meelaha khasabka ah, kuna isticmaal link-yo HTTPS sax ah.';return;}d.updated=new Date().toISOString().slice(0,16).replace('T',' ');if(d.status==='verified'&&!(d.factCheck&&d.imageRights&&d.editorReview)){d.status='review';$('form-status').textContent='Qoraalka looma calaamadin Verified: saddexda hubin waa in la dhammaystiraa.';}else $('form-status').textContent='Qabyo-qoraalka waa lagu kaydiyey browser-kan.';drafts.unshift(d);if(save())render();});
+$('preview-btn').addEventListener('click',()=>{const d=readForm();const p=$('preview');p.hidden=false;p.textContent='';if(!valid(d)){p.textContent='Buuxi cinwaanka, qaybta, soo koobidda, qoraalka, sawirka, alt text iyo isha si preview loo arko.';return;}const img=document.createElement('img');img.src=safeUrl(d.image);img.alt=d.alt;const h=document.createElement('h3');h.textContent=d.title;const meta=document.createElement('small');meta.textContent=d.category+' · '+d.status;const summary=document.createElement('p');summary.textContent=d.summary;const body=document.createElement('p');body.textContent=d.body;p.append(img,meta,h,summary,body);});
+render();
+})();
+</script>
+</body>
+</html>
