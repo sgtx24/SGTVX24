@@ -26,6 +26,13 @@
 .research-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:11px}
 .research-open{font-size:11px;font-weight:800;color:#8b671c}
 .research-state{background:#fff;border:1px solid var(--line);padding:18px;color:var(--muted);font-size:13px}
+.research-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 12px;align-items:center;margin-top:18px;padding:16px;background:#f7f9fc;border:1px solid var(--line);border-radius:7px}
+.research-search-label{font-size:11px;font-weight:800;color:var(--navy)}
+.research-tools input,.research-tools select{width:100%;min-width:0;padding:12px;border:1px solid #cbd4df;border-radius:5px;background:#fff;color:var(--navy);font:inherit;font-size:13px}
+.research-tools input:focus,.research-tools select:focus{outline:3px solid #d9b45d66;border-color:#a27a23}
+.research-item p{font-size:13px;line-height:1.65;color:#526176;margin:8px 0}
+.research-source-note{font-size:11px;color:var(--muted);margin-top:7px}
+@media(max-width:520px){.research-tools{grid-template-columns:1fr}.research-tools input,.research-tools select{margin-bottom:7px}}
 @media(max-width:760px){.research-priorities{grid-template-columns:1fr}.priority-button{padding:19px}.research-results-head{align-items:start;flex-direction:column}}
 </style>
 <link rel="canonical" href="https://sgtx24.github.io/SGTVX24/research.html">
@@ -47,7 +54,8 @@
 <button class="priority-button" type="button" data-filter="science" aria-pressed="false"><span class="category">SCIENCE & TECHNOLOGY</span><h3>Saynis, caafimaad iyo tiknoolaji</h3><p>Daraasadaha sayniska, caafimaadka, teknoolajiyada iyo joornaallada cilmiyeed.</p></button>
 </div>
 <div class="research-results" aria-live="polite">
-<div class="research-results-head"><div><span class="eyebrow dark">RESEARCH LIBRARY</span><h2 id="research-list-title">Dhammaan cilmi-baarista</h2></div><span class="research-count" id="research-count">Xogta waa la soo rarayaa…</span></div>
+<div class="research-results-head"><div><span class="eyebrow dark">RESEARCH LIBRARY</span><h2 id="research-list-title">Dhammaan cilmi-baarista</h2><p>Ka raadi cinwaan, hay’ad, mawduuc ama eray muhiim ah.</p></div><span class="research-count" id="research-count" aria-live="polite">Xogta waa la soo rarayaa…</span></div>
+<div class="research-tools"><label class="research-search-label" for="research-search">Raadi cilmi-baaris</label><input id="research-search" type="search" placeholder="Tusaale: Soomaaliya, abaar, AI, WHO…" autocomplete="off"><label class="research-search-label" for="research-sort">Kala hormari</label><select id="research-sort"><option value="newest">Ugu cusub marka hore</option><option value="oldest">Ugu da’ weyn marka hore</option><option value="title">Cinwaan ahaan (A–Z)</option></select></div>
 <div class="research-list" id="research-list"><p class="research-state">Cilmi-baarista cusub waa la soo rarayaa…</p></div>
 </div>
 </section>
@@ -61,6 +69,8 @@
  const list=document.getElementById("research-list");
  const count=document.getElementById("research-count");
  const heading=document.getElementById("research-list-title");
+ const search=document.getElementById("research-search");
+ const sort=document.getElementById("research-sort");
  const titles={all:"Dhammaan cilmi-baarista",horn:"Geeska Afrika",climate:"Cimilada iyo deegaanka",policy:"Dowladnimada iyo adeegyada",science:"Saynis, caafimaad iyo tiknoolaji"};
  let items=[];
  let active="all";
@@ -78,15 +88,20 @@
  const render=()=>{
   heading.textContent=titles[active];
   buttons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.filter===active)));
-  const selected=items.filter(item=>matches(item,active));
-  count.textContent=selected.length+" daraasado / warbixinno";
+  const term=(search.value||"").trim().toLocaleLowerCase();
+  const selected=items.filter(item=>matches(item,active)).filter(item=>!term||[item.title,item.source,item.category,item.summary].join(" ").toLocaleLowerCase().includes(term));
+  const mode=sort.value;
+  selected.sort((a,b)=>mode==="oldest"?new Date(a.published||0)-new Date(b.published||0):mode==="title"?String(a.title).localeCompare(String(b.title),"so"):new Date(b.published||0)-new Date(a.published||0));
+  count.textContent=selected.length+" natiijo · "+items.length+" guud ahaan";
   if(!selected.length){
-   list.innerHTML='<p class="research-state">Qaybtan hadda wax daraasad ah lagama helin. Dib u eeg marka xogta cusub la cusboonaysiiyo.</p>';
+   list.innerHTML='<p class="research-state">Wax natiijo ah lama helin. Beddel erayga raadinta ama dooro qayb kale.</p>';
    return;
   }
-  list.innerHTML=selected.map(item=>'<article class="research-item"><div class="research-meta"><span>'+escapeHTML(item.source)+'</span><span>'+escapeHTML(item.category)+'</span><span>'+escapeHTML(formatDate(item.published))+'</span></div><h3>'+escapeHTML(item.title)+'</h3>'+(item.summary?'<p>'+escapeHTML(item.summary)+'</p>':'')+'<a class="research-open" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">Akhri daraasadda / isha asalka ah ↗</a></article>').join("");
+  list.innerHTML=selected.map(item=>'<article class="research-item"><div class="research-meta"><span>ILO: '+escapeHTML(item.source||"Lama sheegin") +'</span><span>'+escapeHTML(item.category||"Cilmi-baaris") +'</span><span>'+escapeHTML(formatDate(item.published))+'</span></div><h3>'+escapeHTML(item.title)+'</h3>'+(item.summary?'<p>'+escapeHTML(item.summary)+'</p>':'')+'<a class="research-open" href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">Fur dukumentiga asalka ah ↗</a><div class="research-source-note">Xigasho dibadeed · Fadlan ka eeg habka, xogta iyo xaddidaadaha dukumentiga asalka ah.</div></article>').join("");
  };
  buttons.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;render();}));
+ search.addEventListener("input",render);
+ sort.addEventListener("change",render);
  const loadJSON=url=>fetch(url+"?updated="+Date.now(),{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("Could not load "+url);return response.json();});
  Promise.allSettled([loadJSON("research-library.json"),loadJSON("latest-news.json")]).then(results=>{
   const curated=results[0].status==="fulfilled"&&Array.isArray(results[0].value.items)?results[0].value.items:[];
@@ -96,7 +111,8 @@
    const key=item.url.split("?")[0];if(seen.has(key))return false;seen.add(key);return true;
   }).sort((a,b)=>new Date(b.published||0)-new Date(a.published||0));
   render();
- });
+  if(!items.length)list.innerHTML='<p class="research-state">Maktabadda cilmi-baarista hadda lama soo rari karin. Hubi in research-library.json iyo latest-news.json ay jiraan, dabadeed dib u cusboonaysii bogga.</p>';
+ }).catch(()=>{count.textContent="Xogta lama heli karin";list.innerHTML='<p class="research-state">Cilmi-baarista lama soo rari karin. Fadlan isku day mar kale goor dambe.</p>';});
 })();
 </script>
 <div id="google_translate_element" aria-hidden="true"></div>
