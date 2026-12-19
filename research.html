@@ -129,6 +129,9 @@
   const snapshot=library.data_snapshot;
   if(snapshot){dataScope.textContent=snapshot.scope+" · Isha: "+snapshot.source+" · Xogta bogga: "+snapshot.updated;metrics.innerHTML=(snapshot.metrics||[]).map(metric=>'<article class="data-metric"><span>'+escapeHTML(metric.label)+'</span><strong>'+escapeHTML(metric.value)+'</strong><small>Sannad: '+escapeHTML(metric.year)+' · '+escapeHTML(metric.note)+'</small></article>').join("");dataInterpretation.textContent=snapshot.interpretation||"";dataSource.textContent="Isha tirokoobka: "+snapshot.source+" · Xiriirka xogta: "+snapshot.source_url;}
   const curated=Array.isArray(library.items)?library.items:[];
+  const briefs=Array.isArray(library.research_briefs)?library.research_briefs:[];
+  const briefHTML=briefs.map(brief=>'<article class="research-brief"><div class="research-meta"><span>'+escapeHTML(brief.source)+'</span><span>'+escapeHTML(brief.published)+'</span></div><h3>'+escapeHTML(brief.title)+'</h3><p>'+escapeHTML(brief.body)+'</p><b>Qodobbada muhiimka ah</b><ul>'+(brief.key_points||[]).map(point=>'<li>'+escapeHTML(point)+'</li>').join("")+'</ul><p class="reading-note">'+escapeHTML(brief.reading_note||"")+'</p><a class="research-open" href="'+escapeHTML(brief.url)+'" target="_blank" rel="noopener noreferrer">Isha asalka ah (ikhtiyaari) ↗</a></article>').join("");
+  if(briefHTML){const briefSection=document.createElement("section");briefSection.className="research-list";briefSection.innerHTML=briefHTML;list.parentNode.insertBefore(briefSection,list);}
   const live=results[1].status==="fulfilled"&&Array.isArray(results[1].value.research_items)?results[1].value.research_items:[];
   const seen=new Set();
   items=[...curated,...live].filter(item=>item&&item.title&&item.url&&/^https?:\/\//i.test(item.url)).filter(item=>{
