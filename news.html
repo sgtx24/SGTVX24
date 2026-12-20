@@ -1688,8 +1688,15 @@
     const caption = document.createElement("figcaption");
     caption.textContent = match.label + ". Sawir tusaale ah; ma aha sawir laga qaaday dhacdada gaarka ah.";
     figure.append(img, caption);
-    const heading = article.querySelector("h3");
-    if (heading) heading.insertAdjacentElement("afterend", figure);
+    const readLink = article.querySelector(".story-read-more");
+    const description = readLink?.previousElementSibling;
+    if (readLink) {
+      readLink.insertAdjacentElement("beforebegin", figure);
+    } else if (description) {
+      description.insertAdjacentElement("afterend", figure);
+    } else {
+      article.appendChild(figure);
+    }
   });
 })();
 </script>
