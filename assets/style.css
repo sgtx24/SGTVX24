@@ -371,3 +371,21 @@ body:has(.article-wrap) .site-header .container>a[href="../index.html"]::before{
 .share-tools a,.share-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:7px 11px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:var(--navy);font:700 11px Arial,sans-serif;cursor:pointer;text-decoration:none}
 .share-tools a:hover,.share-tools button:hover{border-color:var(--gold);background:#fffaf0}
 @media(max-width:480px){.share-tools{gap:6px}.share-tools a,.share-tools button{padding:7px 9px}}
+
+
+/* SGTVX24 AdSense reserved placements — no ads load until approved code is added. */
+.ad-slot{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;min-height:112px;margin:28px 0;padding:18px 16px;
+  border:1px dashed #c6a65e;border-radius:7px;
+  background:linear-gradient(135deg,#fffdf8,#f8f6ef);
+  text-align:center;color:var(--muted);
+}
+.ad-slot-label{
+  display:inline-block;padding:3px 9px;border-radius:3px;
+  background:#f2e8cf;color:#795b1d;font-size:9px;font-weight:900;
+  letter-spacing:1.5px;
+}
+.ad-slot-title{font-size:13px;font-weight:800;color:var(--navy)}
+.ad-slot-note{font-size:11px;line-height:1.5;color:#68778b}
+@media(min-width:760px){.ad-slot{min-height:128px;margin:34px 0}}
