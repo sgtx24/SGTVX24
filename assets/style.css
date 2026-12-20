@@ -361,3 +361,13 @@ main{margin-top:20px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* SGTVX24 individual story identity: show the official logo on standalone article pages */
+.article-wrap~*{ }
+body:has(.article-wrap) .site-header .container>a[href="../index.html"]{display:inline-flex;align-items:center;gap:12px;min-height:78px;color:#fff;font-size:0;font-weight:800;letter-spacing:1.4px}
+body:has(.article-wrap) .site-header .container>a[href="../index.html"]::before{content:"";display:inline-block;width:54px;height:54px;background:url("../assets/logo.svg") center/contain no-repeat;filter:drop-shadow(0 4px 10px #0005)}
+.share-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding-top:13px;border-top:1px solid var(--line)}
+.share-tools strong{font-size:11px;color:var(--muted);margin-right:3px}
+.share-tools a,.share-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:7px 11px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:var(--navy);font:700 11px Arial,sans-serif;cursor:pointer;text-decoration:none}
+.share-tools a:hover,.share-tools button:hover{border-color:var(--gold);background:#fffaf0}
+@media(max-width:480px){.share-tools{gap:6px}.share-tools a,.share-tools button{padding:7px 9px}}
