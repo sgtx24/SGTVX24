@@ -1656,5 +1656,43 @@
 <div id="google_translate_element" aria-hidden="true"></div>
 <script src="assets/site.js"></script>
 <script src="assets/share.js" defer></script>
+
+<script>
+/* SGTVX24: add clearly labelled illustrative images to stories that have none. */
+(function () {
+  const imageSets = [
+    { test: /climat|roob|abaar|fatahaad|deegaan|kaarboon|daaq/i, url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal dabiici ah oo tusaale u ah deegaanka iyo cimilada" },
+    { test: /beer|xool|fao|cunto|gaajo|daaq|abuur/i, url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal beeraha iyo dhulka miyiga ah oo tusaale ah" },
+    { test: /caafimaad|dawo|who|ebola|anthrax|duumo|tallaal/i, url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal xarun caafimaad oo tusaale ah" },
+    { test: /ganacsi|dhaqaale|bang|lacag|sarif|suuq|maalgelin|deyn/i, url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal xog iyo dhaqaale oo tusaale ah" },
+    { test: /tiknool|teknool|AI|internet|chips|nvidia|sirdoon macmal/i, url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal tiknoolaji ah oo tusaale ah" },
+    { test: /duulimaad|diyaarad|gaadiid|deked|markab|badda|shidaal/i, url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal gaadiid iyo isu-socod oo tusaale ah" },
+    { test: /waxbarasho|dugsi|jaamacad|dhalinyaro|UNESCO/i, url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal waxbarasho oo tusaale ah" },
+    { test: /qaxooti|gargaar|bani.?aad|UNICEF|barakac|muhaajiriin/i, url: "https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal gargaar iyo bulsho oo tusaale ah" },
+    { test: /siyaasad|dowlad|baarlamaan|golaha|doorasho|diblomaas|xiriir|Qaramada Midoobay|G7|EU|Israel|Ukraine|Ruush|Suudaan|Itoobiya|Soomaaliya|Kenya/i, url: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80", label: "Muuqaal hay'adaha iyo arrimaha caalamka oo tusaale ah" }
+  ];
+  document.querySelectorAll("#news-story-list article.story").forEach(function (article) {
+    if (article.querySelector(".story-visual img")) return;
+    const title = article.querySelector("h3")?.textContent || "Warbixinta SGTVX24";
+    const match = imageSets.find(function (item) { return item.test.test(title); }) || {
+      url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
+      label: "Muuqaal guud oo wararka ah oo tusaale ah"
+    };
+    const figure = document.createElement("figure");
+    figure.className = "story-visual";
+    const img = document.createElement("img");
+    img.src = match.url;
+    img.alt = match.label + " — " + title;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    const caption = document.createElement("figcaption");
+    caption.textContent = match.label + ". Sawir tusaale ah; ma aha sawir laga qaaday dhacdada gaarka ah.";
+    figure.append(img, caption);
+    const heading = article.querySelector("h3");
+    if (heading) heading.insertAdjacentElement("afterend", figure);
+  });
+})();
+</script>
+
 </body>
 </html>
