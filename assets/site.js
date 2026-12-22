@@ -90,7 +90,25 @@
     }
   }
 
+  function addCurrentDateStamp() {
+    var footer = document.querySelector(".site-footer");
+    if (!footer || footer.querySelector(".site-current-date")) return;
+    var dateText = new Intl.DateTimeFormat("so-ET", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Africa/Addis_Ababa"
+    }).format(new Date());
+    var stamp = document.createElement("p");
+    stamp.className = "site-current-date";
+    stamp.textContent = "Taariikhda maanta: " + dateText;
+    stamp.style.cssText = "margin:12px 0 0;font-size:12px;line-height:1.5;color:inherit;opacity:.82";
+    var target = footer.querySelector(".copyright") || footer.querySelector(".footer-inner") || footer;
+    target.appendChild(stamp);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    addCurrentDateStamp();
     var current = readLanguage();
     paintLanguage(current);
     document.querySelectorAll("[data-lang]").forEach(function (button) {
