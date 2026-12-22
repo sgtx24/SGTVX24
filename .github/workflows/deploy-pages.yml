@@ -36,7 +36,9 @@ jobs:
           tar -xzf /tmp/sgtvx24-source.tar.gz --strip-components=1 -C "$GITHUB_WORKSPACE"
       - name: Fetch and prepare fresh source headlines
         run: python3 scripts/update_news.py
-      - name: Fetch latest official NBE exchange rates\n        run: python3 scripts/update_exchange_rates.py\n      - name: Configure GitHub Pages
+      - name: Fetch latest official NBE exchange rates
+        run: python3 scripts/update_exchange_rates.py
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
