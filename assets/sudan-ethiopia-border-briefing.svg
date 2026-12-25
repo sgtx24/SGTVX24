@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Xaaladda xadka Suudaan iyo Itoobiya</title>
+<desc id="d">Sawir xogeed astaan ah oo muujinaya Suudaan iyo Itoobiya iyo baaqyada diblomaasiyadeed ee la xiriira xiisadda xadka. Ma aha khariidad sax ah.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07182f"/><stop offset="1" stop-color="#183b58"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<circle cx="1050" cy="80" r="210" fill="#d4ad58" opacity=".08"/>
+<path d="M0 560 Q300 480 560 575 T1200 540 V675 H0Z" fill="#d4ad58" opacity=".10"/>
+<text x="72" y="95" fill="#e4c77f" font-family="Arial,sans-serif" font-size="25" letter-spacing="5">SGTVX24 · WARARKA MAANTA</text>
+<text x="72" y="170" fill="#fff" font-family="Arial,sans-serif" font-size="50" font-weight="700">Xaaladda xadka</text>
+<text x="72" y="230" fill="#fff" font-family="Arial,sans-serif" font-size="50" font-weight="700">Suudaan iyo Itoobiya</text>
+<rect x="72" y="300" width="450" height="150" rx="18" fill="#fff" opacity=".10" stroke="#d4ad58" stroke-width="2"/>
+<rect x="678" y="300" width="450" height="150" rx="18" fill="#fff" opacity=".10" stroke="#d4ad58" stroke-width="2"/>
+<text x="297" y="385" fill="#fff" font-family="Arial,sans-serif" font-size="43" text-anchor="middle" font-weight="700">SUUDAAN</text>
+<text x="903" y="385" fill="#fff" font-family="Arial,sans-serif" font-size="43" text-anchor="middle" font-weight="700">ITOOBIYA</text>
+<path d="M545 375 H655" stroke="#e4c77f" stroke-width="5" stroke-dasharray="12 12"/>
+<circle cx="600" cy="375" r="13" fill="#e4c77f"/>
+<text x="600" y="510" fill="#e7edf5" font-family="Arial,sans-serif" font-size="24" text-anchor="middle">Sheegashooyin ciidan iyo baaqyo diblomaasiyadeed</text>
+<text x="600" y="575" fill="#c8d4e2" font-family="Arial,sans-serif" font-size="18" text-anchor="middle">Sawir xogeed astaan ah · Ma aha khariidad sax ah ama sawir dhacdo</text>
+<text x="1128" y="635" fill="#e4c77f" font-family="Arial,sans-serif" font-size="19" text-anchor="end">25 DISEMBAR 2026</text>
+</svg>
