@@ -389,3 +389,12 @@ body:has(.article-wrap) .site-header .container>a[href="../index.html"]::before{
 .ad-slot-title{font-size:13px;font-weight:800;color:var(--navy)}
 .ad-slot-note{font-size:11px;line-height:1.5;color:#68778b}
 @media(min-width:760px){.ad-slot{min-height:128px;margin:34px 0}}
+
+
+/* Version 2.1 — homepage quick news search */
+.news-search-section{margin-top:38px}
+.news-search-section .news-search{border-radius:7px;box-shadow:0 5px 18px rgba(12,31,55,.04)}
+.news-search-section .news-search input{max-width:none;border-radius:5px;padding:14px 15px}
+.news-search-section .news-search input:focus{outline:3px solid rgba(217,173,80,.25);border-color:#9a741f}
+.latest-card[hidden]{display:none!important}
+.search-status{min-height:20px}
