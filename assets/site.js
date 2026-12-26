@@ -1,132 +1,90 @@
-/* SGTVX24 language selector — Somali, English, Amharic and Arabic.
-   Full-page translation uses Google Translate; wording is machine-translated. */
+/* SGTVX24 manual language system — no machine translation services. */
 (function () {
   "use strict";
-  var supported = ["so", "en", "am", "ar"];
-  var names = {so:"Somali", en:"English", am:"Amharic", ar:"Arabic"};
-
-  function readLanguage() {
-    try {
-      var saved = localStorage.getItem("sgtvx24-language");
-      if (supported.indexOf(saved) !== -1) return saved;
-    } catch (e) {}
-    var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
-    if (match) {
-      var parts = decodeURIComponent(match[1]).split("/");
-      if (parts.length > 2 && supported.indexOf(parts[2]) !== -1) return parts[2];
+  var supported = ["so", "en", "ar", "am"];
+  var names = {so:"Af-Soomaali", en:"English", ar:"العربية", am:"አማርኛ"};
+  var translations = {
+    en: {
+      navHome:"Home",navNews:"News",navResearch:"Research",navAnalysis:"Analysis",navStandards:"Editorial Standards",navAbout:"About Us",
+      eyebrow:"INDEPENDENT MEDIA",heroTitle:"Reliable information. In-depth analysis. Independent perspectives.",
+      heroText:"SGTVX24 is an independent media platform focused on news, research and analysis from the Horn of Africa and around the world.",
+      readNews:"Read the News",ourStandards:"Our Standards",coverageTitle:"What We Cover",allCoverage:"All Sections →",
+      newsTitle:"News and Events",newsText:"Verified reports and clearly presented information.",
+      researchTitle:"Research",researchText:"Studies, documents and information based on verifiable sources.",
+      analysisTitle:"Analysis",analysisText:"Analysis that distinguishes facts, perspectives and context.",
+      latestTitle:"Latest News",viewArchive:"View Archive →",
+      verificationText:"Information that has not yet been verified is not presented as established fact. We distinguish confirmed reporting, pending verification and analysis.",
+      learnMore:"Learn More",aboutTitle:"Media serving information and the public interest.",
+      aboutText:"Our mission is to provide the public with accurate, impartial and responsibly reported information, while promoting research and deeper understanding.",
+      aboutDetail:"We cover the Horn of Africa, Africa and the world, prioritising the public interest, verified facts and community voices. We clearly distinguish confirmed reporting, information still under review and analysis.",
+      aboutCommitment:"SGTVX24 is committed to editorial independence, protecting sources, correcting errors and avoiding the publication of unsupported claims. Our aim is to give readers understandable information to assess events responsibly.",
+      principlesLink:"Read our editorial principles →",corrections:"Corrections",privacy:"Privacy",rights:"All rights reserved.",disclaimer:"Independent media platform."
+    },
+    ar: {
+      navHome:"الرئيسية",navNews:"الأخبار",navResearch:"البحوث",navAnalysis:"تحليلات",navStandards:"المعايير التحريرية",navAbout:"من نحن",
+      eyebrow:"وسيلة إعلام مستقلة",heroTitle:"معلومات موثوقة. تحليل معمّق. وجهات نظر مستقلة.",
+      heroText:"SGTVX24 منصة إعلامية مستقلة تركز على الأخبار والبحوث والتحليلات من القرن الأفريقي ومن أنحاء العالم.",
+      readNews:"اقرأ الأخبار",ourStandards:"معاييرنا",coverageTitle:"مجالات التغطية",allCoverage:"جميع الأقسام ←",
+      newsTitle:"الأخبار والأحداث",newsText:"تقارير متحقَّق منها ومعلومات معروضة بوضوح.",
+      researchTitle:"البحوث",researchText:"دراسات ووثائق ومعلومات تستند إلى مصادر يمكن التحقق منها.",
+      analysisTitle:"التحليلات",analysisText:"تحليل يميّز بين الحقائق ووجهات النظر والسياق العام.",
+      latestTitle:"أحدث الأخبار",viewArchive:"عرض الأرشيف ←",
+      verificationText:"لا نعرض المعلومات التي لم يتم التحقق منها على أنها حقائق مؤكدة. ونميّز بين الأخبار المؤكدة والمعلومات قيد التحقق والتحليل.",
+      learnMore:"اعرف المزيد",aboutTitle:"إعلام يخدم المعرفة والمصلحة العامة.",
+      aboutText:"تتمثل رسالتنا في إيصال معلومات دقيقة ومحايدة ومسؤولة إلى الجمهور، وتعزيز البحث والفهم المتعمق.",
+      aboutDetail:"نغطي القرن الأفريقي وأفريقيا والعالم، مع إعطاء الأولوية للمصلحة العامة والحقائق المتحقق منها وأصوات المجتمع. ونوضح الفرق بين الأخبار المؤكدة والمعلومات قيد المراجعة والتحليل.",
+      aboutCommitment:"تلتزم SGTVX24 بالاستقلال التحريري وحماية المصادر وتصحيح الأخطاء وعدم نشر ادعاءات بلا أدلة كافية. وهدفنا تزويد القراء بمعلومات واضحة تساعدهم على تقييم الأحداث بمسؤولية.",
+      principlesLink:"اقرأ مبادئنا التحريرية ←",corrections:"التصحيحات",privacy:"الخصوصية",rights:"جميع الحقوق محفوظة.",disclaimer:"منصة إعلامية مستقلة."
+    },
+    am: {
+      navHome:"መነሻ ገጽ",navNews:"ዜና",navResearch:"ምርምር",navAnalysis:"ትንታኔ",navStandards:"የአርትዖት መስፈርቶች",navAbout:"ስለ እኛ",
+      eyebrow:"ገለልተኛ ሚዲያ",heroTitle:"የታመነ መረጃ። ጥልቅ ትንታኔ። ገለልተኛ አመለካከት።",
+      heroText:"SGTVX24 በአፍሪካ ቀንድና በዓለም ዙሪያ ባሉ ዜናዎች፣ ምርምርና ትንታኔዎች ላይ የሚያተኩር ገለልተኛ የሚዲያ መድረክ ነው።",
+      readNews:"ዜናዎችን ያንብቡ",ourStandards:"የእኛ መርሆዎች",coverageTitle:"የምንዘግባቸው ዘርፎች",allCoverage:"ሁሉም ዘርፎች →",
+      newsTitle:"ዜናዎችና ክስተቶች",newsText:"የተረጋገጡ ዘገባዎችና በግልጽ የቀረቡ መረጃዎች።",
+      researchTitle:"ምርምር",researchText:"በሚረጋገጡ ምንጮች ላይ የተመሰረቱ ጥናቶች፣ ሰነዶችና መረጃዎች።",
+      analysisTitle:"ትንታኔ",analysisText:"እውነታዎችን፣ አመለካከቶችንና አውድን የሚለይ ትንታኔ።",
+      latestTitle:"የቅርብ ጊዜ ዜናዎች",viewArchive:"ማህደሩን ይመልከቱ →",
+      verificationText:"ገና ያልተረጋገጠ መረጃ እንደ የተረጋገጠ እውነታ አናቀርብም። የተረጋገጡ ዘገባዎችን፣ ማረጋገጫ ላይ ያሉ መረጃዎችንና ትንታኔን እንለያለን።",
+      learnMore:"ተጨማሪ ይወቁ",aboutTitle:"ለመረጃና ለሕዝብ ጥቅም የሚሰራ ሚዲያ።",
+      aboutText:"ተልዕኳችን ትክክለኛ፣ ገለልተኛና በኃላፊነት የተዘጋጀ መረጃ ለሕዝብ ማቅረብ እና ምርምርንና ጥልቅ ግንዛቤን ማበረታታት ነው።",
+      aboutDetail:"የሕዝብ ጥቅምን፣ የተረጋገጡ እውነታዎችንና የማኅበረሰቡን ድምፅ በማስቀደም ስለ አፍሪካ ቀንድ፣ አፍሪካና ዓለም እንዘግባለን። የተረጋገጡ ዜናዎችን፣ በምርመራ ላይ ያሉ መረጃዎችንና ትንታኔን በግልጽ እንለያለን።",
+      aboutCommitment:"SGTVX24 የአርትዖት ነፃነትን ለመጠበቅ፣ የመረጃ ምንጮችን ለመጠበቅ፣ ስህተቶችን ለማረምና በቂ ማስረጃ የሌላቸውን ክሶች ከማተም ለመቆጠብ ቁርጠኛ ነው።",
+      principlesLink:"የአርትዖት መርሆዎቻችንን ያንብቡ →",corrections:"ማስተካከያዎች",privacy:"ግላዊነት",rights:"መብቱ በሕግ የተጠበቀ ነው።",disclaimer:"ገለልተኛ የሚዲያ መድረክ።"
     }
+  };
+  function currentLanguage() {
+    try { var v=localStorage.getItem("sgtvx24-language"); if(supported.indexOf(v)!==-1)return v; } catch(e){}
     return "so";
   }
-
-  function setLanguageCookie(lang) {
-    var value = "/so/" + lang;
-    document.cookie = "googtrans=" + value + "; path=/; max-age=31536000; SameSite=Lax";
-  }
-
-  function paintLanguage(lang) {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-lang]").forEach(function (button) {
-      var selected = button.getAttribute("data-lang") === lang;
-      button.classList.toggle("active", selected);
-      button.setAttribute("aria-pressed", String(selected));
-      button.setAttribute("aria-label", names[button.getAttribute("data-lang")] || "Language");
+  function apply(lang) {
+    var dict=translations[lang]||{};
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key=el.getAttribute("data-i18n");
+      if(dict[key]) el.textContent=dict[key];
     });
-    document.querySelectorAll(".languages").forEach(function (el) {
-      el.setAttribute("translate", "no");
-      el.classList.add("notranslate");
+    document.querySelectorAll("[data-lang]").forEach(function(btn){
+      var chosen=btn.getAttribute("data-lang")===lang;
+      btn.classList.toggle("active",chosen);
+      btn.setAttribute("aria-pressed",String(chosen));
+      btn.setAttribute("aria-label",names[btn.getAttribute("data-lang")]||"Language");
     });
+    document.querySelectorAll(".languages").forEach(function(el){el.setAttribute("translate","no");});
   }
-
-  function selectGoogleLanguage(lang) {
-    var select = document.querySelector("#google_translate_element select");
-    if (!select) return;
-    var wanted = lang === "so" ? "" : lang;
-    for (var i = 0; i < select.options.length; i++) {
-      if (select.options[i].value === wanted) {
-        select.selectedIndex = i;
-        select.dispatchEvent(new Event("change", {bubbles:true}));
-        return;
-      }
-    }
-  }
-
-  function ensureWidget() {
-    var holder = document.getElementById("google_translate_element");
-    if (!holder) {
-      holder = document.createElement("div");
-      holder.id = "google_translate_element";
-      document.body.appendChild(holder);
-    }
-    holder.setAttribute("aria-hidden", "true");
-    if (!document.getElementById("sgtvx24-translate-style")) {
-      var style = document.createElement("style");
-      style.id = "sgtvx24-translate-style";
-      style.textContent =
-        ".goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt{display:none!important}" +
-        "body{top:0!important}.goog-te-gadget{font-size:0!important}" +
-        "#google_translate_element{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important}" +
-        ".languages{translate:no}";
-      document.head.appendChild(style);
-    }
-    window.googleTranslateElementInit = function () {
-      if (!window.google || !window.google.translate || !window.google.translate.TranslateElement) return;
-      new window.google.translate.TranslateElement({
-        pageLanguage:"so",
-        includedLanguages:"en,am,ar",
-        autoDisplay:false
-      }, "google_translate_element");
-      window.setTimeout(function () { selectGoogleLanguage(readLanguage()); }, 500);
-    };
-    if (!document.getElementById("sgtvx24-google-translate")) {
-      var script = document.createElement("script");
-      script.id = "sgtvx24-google-translate";
-      script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      script.async = true;
-      script.onerror = function () {
-        document.documentElement.setAttribute("data-translation-status", "unavailable");
-      };
-      document.head.appendChild(script);
-    }
-  }
-
-  function addCurrentDateStamp() {
-    var footer = document.querySelector(".site-footer");
-    if (!footer || footer.querySelector(".site-current-date")) return;
-    var dateText = new Intl.DateTimeFormat("so-ET", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Africa/Addis_Ababa"
-    }).format(new Date());
-    var stamp = document.createElement("p");
-    stamp.className = "site-current-date";
-    stamp.textContent = "Taariikhda maanta: " + dateText;
-    stamp.style.cssText = "margin:12px 0 0;font-size:12px;line-height:1.5;color:inherit;opacity:.82";
-    var target = footer.querySelector(".copyright") || footer.querySelector(".footer-inner") || footer;
-    target.appendChild(stamp);
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    addCurrentDateStamp();
-    var current = readLanguage();
-    paintLanguage(current);
-    document.querySelectorAll("[data-lang]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var next = button.getAttribute("data-lang");
-        if (supported.indexOf(next) === -1) return;
-        try { localStorage.setItem("sgtvx24-language", next); } catch (e) {}
-        setLanguageCookie(next);
-        paintLanguage(next);
-        if (next === "so") {
-          window.location.reload();
-        } else {
-          ensureWidget();
-          selectGoogleLanguage(next);
-          window.location.reload();
-        }
+  document.addEventListener("DOMContentLoaded",function(){
+    /* Remove the old Google Translate preference cookie. */
+    document.cookie="googtrans=; path=/; max-age=0; SameSite=Lax";
+    var lang=currentLanguage();
+    apply(lang);
+    document.querySelectorAll("[data-lang]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var next=btn.getAttribute("data-lang");
+        if(supported.indexOf(next)===-1)return;
+        try{localStorage.setItem("sgtvx24-language",next);}catch(e){}
+        apply(next);
       });
     });
-    ensureWidget();
   });
 })();
