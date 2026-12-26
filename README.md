@@ -1,5 +1,12 @@
 # SGTVX24 — Official Website
 
+## Version 2.1.0 — PWA reliability update
+- Versioned the service-worker cache so updated site assets replace older cached files.
+- Added the homepage search script and PWA install script to the cached application shell.
+- Kept newsroom pages network-first, with a dedicated offline fallback page.
+- Static same-origin assets can be served from cache while a fresh copy is requested.
+
+
 Independent, responsive newsroom website for SGTVX24. Built as a lightweight static site for GitHub Pages.
 
 ## Website sections
@@ -14,6 +21,7 @@ Independent, responsive newsroom website for SGTVX24. Built as a lightweight sta
 - `assets/style.css` — responsive visual system
 - `assets/site.js` — homepage language selector: Somali, English, Amharic and Arabic
 - `assets/logo.svg` — SGTVX24 brand mark
+- `sw.js` — versioned service worker and offline fallback
 - `robots.txt`, `sitemap.xml`, `.nojekyll`
 
 ## GitHub Pages
