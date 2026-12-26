@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t d">
+<title id="t">SGX24 temporary mark</title><desc id="d">Temporary navy and gold SGX24 emblem</desc>
+<rect width="240" height="240" rx="34" fill="#07182f"/>
+<rect x="10" y="10" width="220" height="220" rx="27" fill="none" stroke="#c9a34a" stroke-width="5"/>
+<path d="M35 56h170M35 184h170" stroke="#c9a34a" stroke-width="3" opacity=".8"/>
+<text x="120" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="57" font-weight="800" letter-spacing="-3" fill="#fff">SGX24</text>
+<text x="120" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#e1bd69">TEMP MARK</text>
+</svg>
