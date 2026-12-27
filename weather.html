@@ -2,87 +2,72 @@
 <html lang="so">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Warbixinta cimilada Kebri Dehar: heerkulka, roobabka, dabaysha, saadaasha toddobaadka iyo xogta cimilada muddada dheer.">
+<meta name="description" content="Cimilada Kebri Dahar: heerkulka maalintii iyo habeenkii, saadaasha toddobaadka iyo digniinaha cimilada ee SGTVX24.">
 <link rel="canonical" href="https://sgtx24.github.io/SGTVX24/weather.html">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
-<title>Cimilada Kebri Dehar | SGTVX24</title>
+<meta name="theme-color" content="#0b2540">
+<title>Cimilada Kebri Dahar | SGTVX24</title>
 <style>
-.weather-hero{background:linear-gradient(135deg,#102d4c,#1c5470);color:#fff;padding:34px;border-radius:8px}.weather-hero h1{font-size:clamp(27px,4vw,38px);margin:8px 0}.weather-hero p{max-width:760px;color:#e4edf5}.weather-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.weather-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:18px}.weather-card strong{display:block;font-size:26px;color:var(--navy);margin:7px 0}.weather-card small,.muted{color:var(--muted)}.weather-table{width:100%;border-collapse:collapse;background:#fff}.weather-table th,.weather-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}.source-list li{margin:9px 0;overflow-wrap:anywhere}.weather-note{background:#fff8e8;border-left:4px solid #c49a43;padding:16px;margin:18px 0}.section p{line-height:1.75}@media(max-width:680px){.weather-grid{grid-template-columns:1fr}.weather-hero{padding:23px}.weather-table th,.weather-table td{padding:9px 6px;font-size:12px}}
+:root{--wx-ink:#102b46;--wx-muted:#60758b;--wx-blue:#176da8;--wx-line:#dce7ef}
+.weather-page{max-width:1120px;margin:auto;padding:28px 18px 64px}
+.wx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:var(--wx-muted);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.wx-live{display:inline-flex;align-items:center;gap:7px;font-weight:700}.wx-dot{width:8px;height:8px;border-radius:50%;background:#d39a37;display:inline-block}
+.wx-hero{position:relative;overflow:hidden;border-radius:25px;padding:clamp(24px,5vw,48px);color:white;background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.24),transparent 24%),linear-gradient(125deg,#123c67 0%,#1976ad 54%,#52a9c2 100%);box-shadow:0 18px 45px #173f6026}
+.wx-hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff20;border-radius:50%;right:-80px;bottom:-180px;box-shadow:0 0 0 28px #ffffff0b,0 0 0 58px #ffffff08}
+.wx-kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:#d5eafa}.wx-hero h1{font-size:clamp(27px,5vw,44px);line-height:1.08;margin:12px 0 7px;color:white}.wx-sub{color:#e1f1fb;max-width:620px;margin:0;line-height:1.6}
+.wx-mainrow{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;position:relative;z-index:1}.wx-temp{font-size:clamp(64px,12vw,100px);font-weight:750;letter-spacing:-.07em;line-height:1}.wx-temp small{font-size:25px;vertical-align:top;letter-spacing:0}.wx-condition{font-size:18px;font-weight:650;margin-top:7px}.wx-range{font-size:14px;color:#e1f1fb;margin-top:7px}.wx-sun{font-size:76px;filter:drop-shadow(0 5px 12px #102b4630)}
+.wx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 28px}.wx-stat{background:#fff;border:1px solid var(--wx-line);border-radius:17px;padding:17px;min-width:0}.wx-stat span{display:block;color:var(--wx-muted);font-size:12px}.wx-stat b{display:block;color:var(--wx-ink);font-size:21px;margin-top:8px}
+.wx-section{margin-top:28px}.wx-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}.wx-heading h2{font-size:21px;color:var(--wx-ink);margin:0}.wx-heading p{font-size:12px;color:var(--wx-muted);margin:4px 0 0}
+.wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}.wx-day{background:#fff;border:1px solid var(--wx-line);border-radius:16px;padding:15px 9px;text-align:center}.wx-day strong{display:block;color:var(--wx-ink);font-size:13px}.wx-icon{font-size:27px;margin:12px 0}.wx-rain{font-size:11px;color:var(--wx-muted);min-height:17px}.wx-temps{display:flex;justify-content:center;gap:8px;margin-top:8px;font-size:13px}.wx-temps b{color:var(--wx-ink)}.wx-temps span{color:#8293a3}
+.wx-note{background:#f2f7fb;border:1px solid #dce9f2;border-radius:16px;padding:17px 19px;color:#435b70;font-size:13px;line-height:1.65;margin-top:20px}.wx-note b{color:var(--wx-ink)}
+.wx-alert{display:flex;gap:13px;align-items:flex-start;background:#fff8e9;border:1px solid #f0dfb8;border-radius:16px;padding:17px;margin-top:14px}.wx-alert-icon{font-size:23px}.wx-alert b{display:block;color:#76531a;margin-bottom:4px}.wx-alert p{margin:0;color:#725f3d;font-size:13px;line-height:1.55}
+.wx-footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--wx-line);font-size:12px;color:var(--wx-muted);line-height:1.7}
+@media(max-width:760px){.wx-stats{grid-template-columns:repeat(2,1fr)}.wx-days{grid-template-columns:repeat(4,minmax(0,1fr))}.wx-day{padding:13px 6px}}
+@media(max-width:430px){.weather-page{padding:17px 12px 42px}.wx-mainrow{align-items:flex-start}.wx-sun{font-size:55px}.wx-days{grid-template-columns:repeat(2,minmax(0,1fr))}.wx-day{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:13px}.wx-icon{grid-column:2;grid-row:1/3;margin:0 8px}.wx-rain{grid-column:1}.wx-temps{grid-column:1;justify-content:flex-start}.wx-heading h2{font-size:19px}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">U gudub nuxurka</a>
-<div class="topline"><span>SGTVX24 · WEATHER DESK</span><span>LOCAL WEATHER · KEBRI DEHAR</span></div>
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a><a class="button button-outline" href="index.html">Bogga hore</a><div class="languages" aria-label="Choose language"><button class="lang active" type="button" data-lang="so" aria-pressed="true">SO</button><button class="lang" type="button" data-lang="en">EN</button><button class="lang" type="button" data-lang="am">አማ</button><button class="lang" type="button" data-lang="ar" aria-label="العربية">ع</button></div></div></header>
-<nav class="main-nav"><div class="nav-inner"><a href="index.html">Bogga hore</a><a href="news.html">Wararka</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="weather.html" aria-current="page">Cimilada Kebri Dehar</a></div></nav>
-<main id="main-content">
-<section class="section">
-<div class="weather-hero"><span class="eyebrow">WEATHER DESK · CUSBOONAYSIIN 26 DISEMBAR 2026 · 08:24 EAT</span><h1>Cimilada Qabridahar (Kebri Dehar)</h1><p>Hubinta maanta waxay mudnaan siinaysaa Ethiopian Meteorological Institute (EMI) iyo digniinaha rasmiga ah. Xogta la heli karo waa saadaal heer gobol iyo warbixin maalinle; ma aha cabbir toos ah oo laga qaaday xarun Qabridahar ku taal.</p></div>
-<div class="weather-note"><b>HEERKA HUBINTA:</b> Waxaa la hubiyey 26 Diseembar 2026, 08:24 EAT: saadaasha EMI ee 26–28 Diseembar, warbixinta maalinlaha ah ee 25 Diseembar iyo bogga digniinaha. Warbixinta EMI ee 25 Diseembar waxay sheegtay in bariga dalka laga filayo cimilo qalalan, qorrax leh oo dabayl leh 26 Diseembar; roobka 1–29 mm ee la taxay wuxuu khuseeyaa Dawa Zone ee Somali Region iyo aagag kale oo la magacaabay, mana aha Korahe. Bogga digniinaha EMI wuxuu muujiyey “No active alerts currently”.</div>
-<div class="weather-grid">
-<div class="weather-card"><span class="muted">Heerkulka — Qabridahar maanta</span><strong>Xog tiro gaar ah lama helin</strong><small>Khariidadaha heerkulka EMI waa la daabacay, balse qoraalka la heli karo ma xaqiijin tiro gaar u ah Kebri Dehar/Korahe. Lama qiyaasin.</small></div>
-<div class="weather-card"><span class="muted">Roobka — saadaasha maanta</span><strong>Qabridahar lama magacaabin</strong><small>EMI waxay roob 1–29 mm ku sheegtay Dawa Zone ee Somali Region iyo aagag kale. Korahe/Qabridahar kuma jiraan liiska saadaasha roobka.</small></div>
-<div class="weather-card"><span class="muted">Digniino rasmi ah oo firfircoon</span><strong>Ma jiraan</strong><small>Bogga digniinaha EMI wuxuu sheegay “No active alerts currently” markii la hubiyey 26 Diseembar 2026, 08:24 EAT.</small></div>
+<div class="topline"><span>SGTVX24 · WEATHER DESK</span><span>LOCAL WEATHER · KEBRI DAHAR</span></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="SGTVX24"><span><b>SGTVX24</b><small>NEWS · RESEARCH · ANALYSIS</small></span></a><a class="button button-outline" href="index.html">Bogga hore</a></div></header>
+<nav class="main-nav"><div class="nav-inner"><a href="index.html">Bogga hore</a><a href="news.html">Wararka</a><a href="research.html">Cilmi-baaris</a><a href="analysis.html">Falanqayn</a><a href="weather.html" aria-current="page">Cimilada Kebri Dahar</a></div></nav>
+<main id="main-content" class="weather-page">
+<div class="wx-top"><span>WEATHER CENTER / DDS, ETHIOPIA</span><span class="wx-live"><i class="wx-dot"></i> Xogtii ugu dambaysay ee la helay</span></div>
+<section class="wx-hero">
+<div class="wx-kicker">SGTVX24 WEATHER · KEBRI DAHAR</div>
+<h1>Cimilada Kebri Dahar</h1>
+<p class="wx-sub">La soco heerkulka maalintii iyo habeenkii, saadaasha toddobaadka iyo xaaladaha cimilada deegaanka.</p>
+<div class="wx-mainrow"><div><div class="wx-temp">20<small>°C</small></div><div class="wx-condition">Qorrax iyo daruuro kala go'an</div><div class="wx-range">Maanta: ugu sarreeya 34° · ugu hooseeya 20°</div></div><div class="wx-sun" aria-hidden="true">🌤️</div></div>
+</section>
+<section class="wx-stats" aria-label="Xogta cimilada">
+<div class="wx-stat"><span>Heerkulka ugu sarreeya</span><b>34°C</b></div>
+<div class="wx-stat"><span>Heerkulka ugu hooseeya</span><b>20°C</b></div>
+<div class="wx-stat"><span>Fursadda roobka</span><b>0%</b></div>
+<div class="wx-stat"><span>Xaaladda habeenkii</span><b>20°C · 🌙</b></div>
+</section>
+<section class="wx-section">
+<div class="wx-heading"><div><h2>Saadaasha 7-da maalmood</h2><p>Heerkulka ugu sarreeya iyo kan ugu hooseeya</p></div></div>
+<div class="wx-days">
+<div class="wx-day"><strong>Maanta</strong><div class="wx-icon">🌤️</div><div class="wx-rain">Roob 0%</div><div class="wx-temps"><b>34°</b><span>20°</span></div></div>
+<div class="wx-day"><strong>Isniin</strong><div class="wx-icon">☀️</div><div class="wx-rain">Roob 0%</div><div class="wx-temps"><b>35°</b><span>21°</span></div></div>
+<div class="wx-day"><strong>Talaado</strong><div class="wx-icon">☀️</div><div class="wx-rain">Roob 1%</div><div class="wx-temps"><b>35°</b><span>22°</span></div></div>
+<div class="wx-day"><strong Arbaco</strong><div class="wx-icon">🌤️</div><div class="wx-rain">Roob 4%</div><div class="wx-temps"><b>35°</b><span>23°</span></div></div>
+<div class="wx-day"><strong>Khamiis</strong><div class="wx-icon">🌤️</div><div class="wx-rain">Roob 7%</div><div class="wx-temps"><b>35°</b><span>23°</span></div></div>
+<div class="wx-day"><strong>Jimce</strong><div class="wx-icon">🌤️</div><div class="wx-rain">Roob 7%</div><div class="wx-temps"><b>36°</b><span>23°</span></div></div>
+<div class="wx-day"><strong>Sabti</strong><div class="wx-icon">🌤️</div><div class="wx-rain">Roob 3%</div><div class="wx-temps"><b>36°</b><span>23°</span></div></div>
 </div>
-<div class="weather-note"><b>Dabayl iyo kulayl:</b> Warbixinta EMI ee 25 Diseembar waxay bariga dalka u saadaalisay cimilo qalalan, qorrax leh oo dabayl leh 26 Diseembar. Tani waa saadaal guud oo goboleed, mana aha cabbir dabayleed ama digniin gaar u ah Qabridahar. Lama helin xad heerkul oo qoraal ahaan loogu nisbeeyey magaalada ama digniin kulayl daran oo Qabridahar u gaar ah.</div>
 </section>
-<section class="section">
-<div class="section-heading"><div><span class="eyebrow dark">SAADAASHA MAANTA</span><h2>26 Diseembar 2026</h2><p>Saadaasha EMI ee 26 Diseembar iyo aragtida 26–28 Diseembar; la hubiyey 26 Diseembar 2026, 08:24 EAT. Saadaashu waa heer gobol.</p></div></div>
-<ul>
-<li><b>Roob:</b> EMI waxay roob fudud ilaa dhexdhexaad (1–29 mm) u saadaalisay Dawa Zone ee Somali Region iyo aagag kale oo koonfurta iyo galbeedka dalka ah. Qabridahar/Korahe kuma jiraan liiska meelaha roobka loo saadaaliyey.</li>
-<li><b>Xaaladda bariga:</b> Warbixinta maalinlaha ah ee EMI ee 25 Diseembar waxay sheegtay in bariga dalka laga filayo cimilo qalalan, qorrax leh oo dabayl leh 26 Diseembar. Tani waa saadaal goboleed; looma soo bandhigayo cabbir gaar ah oo Qabridahar laga qaaday.</li>
-<li><b>Kulayl:</b> Bogga saadaasha 26–28 Diseembar wuxuu leeyahay khariidado heerkul ugu sarreeya/ugu hooseeya, balse qoraalka la heli karo ma magacaabin tiro gaar u ah Qabridahar/Korahe. Sidaas darteed tiro maxalli ah lama daabicin.</li>
-<li><b>Dabayl:</b> EMI waxay saadaalisay cimilo dabayl leh guud ahaan bariga dalka; xawaare ama jihada dabaysha oo gaar u ah Qabridahar lama helin.</li>
-<li><b>Hubanti:</b> Saadaasha heer gobol ma beddelayso cabbir maxalli ah. Xaaladda saxda ah ee magaalada si toos ah looma xaqiijin.</li>
-</ul>
-</section><h2>26 Diseembar 2026</h2><p>Saadaasha EMI ee 26–28 Diseembar 2026; la hubiyey 26 Diseembar 2026, 08:24 EAT. Saadaashu waa heer gobol, mana aha cabbir toos ah oo Qabridahar laga qaaday.</p></div></div>
-<ul>
-<li><b>Roob:</b> Saadaasha cusub ee EMI ee 26–28 Diseembar waxay roob fudud ilaa dhexdhexaad ka filaysaa Southwest Ethiopia, South Ethiopia, Sidama iyo Central Ethiopia muddada 25–26 Diseembar. Qabridahar/Korahe kuma jiraan liiska meelaha la magacaabay.</li>
-<li><b>Roob culus ilaa aad u culus:</b> Saadaasha EMI ee 26–28 Diseembar ee la helay ma sheegin roob culus oo gaar u ah Qabridahar/Korahe. Roobka fudud ilaa dhexdhexaadka ah ee gobollada kale looma nisbayn karo magaalada.</li>
-<li><b>Kulayl:</b> Saadaasha cusub ee 26–28 Diseembar ee la helay ma bixinin tiro heerkul oo qoraal ahaan loogu nisbeeyey Kebri Dehar ama Korahe. Sidaas darteed saadaal tiro leh oo magaalada ah lama sheegin.</li>
-<li><b>Dabayl:</b> EMI waxay NWP ku bixisaa khariidado dabayleed, balse hubintan lagama helin tiro dabayl oo gaar u ah Qabridahar. Xogta adeegyada gaarka loo leeyahay looma adeegsan digniin rasmi ah.</li>
-<li><b>Hubanti:</b> Saadaasha gobolku ma beddelayso cabbir maxalli ah; xaaladda magaalada si toos ah looma xaqiijin.</li>
-</ul>
-</section>
-<section class="section">
-<div class="section-heading"><div><span class="eyebrow dark">CLIMATE PROFILE</span><h2>Qaabka cimilada Qabridahar</h2><p>Xog taariikheed oo laga soo xigtay qiimeyn saameyn deegaan oo Mashruuca Khadka Korontada Degehabur–Kebridehar ah.</p></div></div>
-<div class="weather-grid">
-<div class="weather-card"><span class="muted">Heerkulka ugu sarreeya ee taariikhda xarunta</span><strong>33.1–38.8°C</strong><small>Heerkulkii ugu sarreeyey ee kala duwanaanshaha xogta la soo bandhigay.</small></div>
-<div class="weather-card"><span class="muted">Heerkulka ugu hooseeya</span><strong>14.6–22.2°C</strong><small>Heerkulkii ugu hooseeyey ee kala duwanaanshaha xogta la soo bandhigay.</small></div>
-<div class="weather-card"><span class="muted">Xilliyada roobka</span><strong>Abriil–May</strong><small>Xilli kale: Oktoobar–Nofeembar.</small></div>
+<div class="wx-alert"><div class="wx-alert-icon">☀️</div><div><b>Ogeysiis: UV aad u sarreeya</b><p>Saadaasha app-ka cimilada ee sawirka tixraaca waxay muujisay digniin UV oo aad u sarreeya. Raac talooyinka ilaalinta qorraxda ee hay'adaha caafimaadka iyo saadaasha rasmiga ah.</p></div></div>
+<div class="wx-note"><b>Ogeysiis muhiim ah:</b> Tirooyinka maanta iyo saadaasha toddobaadka ee boggan waxaa laga soo guuriyey sawirka cimilada ee uu isticmaaluhu soo diray. Waa xog saadaal ah oo app gaar ahi muujiyey, mana aha cabbir toos ah oo xarun rasmi ah laga helay. Boggan weli kuma xirna adeeg xog cimilo oo toos u cusboonaysiiya; hubi saadaasha rasmiga ah ka hor go'aan ku xiran cimilada.</div>
+<section class="wx-section">
+<div class="wx-heading"><div><h2>Xogta habeenkii</h2><p>Isbarbardhigga sawirka saadaasha la soo gudbiyey</p></div></div>
+<div class="wx-stats">
+<div class="wx-stat"><span>Xalay — ugu hooseeyay</span><b>19°C</b></div>
+<div class="wx-stat"><span>Maanta — ugu hooseeya</span><b>20°C</b></div>
 </div>
-<p>Daraasadda qiimeynta deegaanka waxay Qabridahar ku tilmaantay dhul-hoose diirran oo oomane ah. Jaantuska celceliska roobka ee xarunta Kebridehar wuxuu muujiyey roobab badan Abriil (qiyaastii 80 mm) iyo Oktoobar (qiyaastii 72 mm), iyadoo May iyo Nofeembar ay ka hooseeyeen. Tirooyinkani waa xog jaantus taariikheed oo daraasadda ku jirta, mana aha saadaal sannadkan.</p>
-<p>Qaabkani wuxuu ka dhigan yahay in roobku si aan sinnayn u qaybsamo, xilliyada qalalanna ay muhiim u yihiin qorshaynta biyaha, daaqa iyo wax-soo-saarka beeraha. Xogta sannad keliya lagama soo saari karo isbeddel cimilo oo muddo dheer ah; taas waxay u baahan tahay taxane cabbirro badan oo sannado badan ah.</p>
 </section>
-<section class="section">
-<div class="section-heading"><div><span class="eyebrow dark">SAAMAYNTA DEEGAANKA</span><h2>Waxyaabaha ay tahay in lala socdo</h2></div></div>
-<ul>
-<li><b>Kulayl iyo caafimaadka bulshada:</b> Maalmaha aadka u kulul waxay kordhin karaan halista daal kulayl. Warbixinnada digniinta waa in lagu saleeyaa hay’adaha rasmiga ah.</li>
-<li><b>Biyo iyo xoolo:</b> Roob yaraanta ama dib-u-dhaca roobku wuxuu saamayn karaa balliyada, ceelasha, daaqa iyo helitaanka biyaha xoolaha.</li>
-<li><b>Roob xooggan:</b> Haddii roobku ku da’o muddo gaaban, meelaha hoose iyo waddooyinka qaarkood waxaa ka dhalan kara biyo-fadhiisin; lama sheegi karo daad jira haddii aan la xaqiijin.</li>
-<li><b>Beeraha:</b> Bilowga iyo muddada roobka ayaa muhiim u ah jadwalka beerista iyo goosashada.</li>
-</ul>
-</section>
-<section class="section">
-<div class="section-heading"><div><span class="eyebrow dark">DIGNIINO IYO HABRAAC</span><h2>Sidee SGTVX24 u calaamadaynaysaa xaaladaha halista ah?</h2></div></div>
-<p><b>Xaaladda 26 Diseembar 2026, 08:24 EAT:</b> Bogga digniinaha EMI wuxuu muujiyey “No active alerts currently”. Sidaas darteed digniin rasmi ah oo firfircoon oo Qabridahar/Korahe ku wajahan lama helin waqtiga hubinta. Tani ma caddaynayso inaysan jirin khatar maxalli ah.</p>
-<p><b>Abaar iyo biyo:</b> Qiimeynta hydrometeorological ee EMI ee 21–31 Diseembar waxay Ogaden basin ku dartay aagagga leh socodka biyaha dusha sare oo yar ilaa qalalan; EMI waxay sidoo kale xustay uumi-bax iyo baahida in biyaha si habboon loo isticmaalo lana kaydiyo. Tani waa aragti basin oo guud, mana aha digniin abaar oo gaar u ah Qabridahar ama xaqiijin xaalad biyo-yaraan maxalli ah.</p>
-<p><b>Fatahaad:</b> EMI waxay saadaalisay xaalad socod biyo oo yar ilaa qalalan oo Ogaden basin ah muddada 21–31 Diseembar. Digniin fatahaad oo firfircoon oo Qabridahar/Korahe ah lama helin. Ma jiro sabab xogtan loogu fasirto digniin fatahaad.</p>
-<p>Haddii hay’ad rasmi ahi soo saarto digniin kulayl daran, roobab culus, daad, dabayl xooggan ama abaar, boggan waxaa lagu muujin doonaa digniin muuqata oo leh aagga, muddada, waqtiga la soo saaray iyo isha rasmiga ah.</p>
-<p><b>Ogeysiis:</b> Boggan si toos ah uma cusboonaysiiyo saacad kasta. Xogta maalinlaha ah waa in dib looga hubiyaa ilaha rasmiga ah; digniinaha degdegga ahna laguma beddeli karo bog warbaahineed.</p>
-</section>
-<section class="section">
-<div class="section-heading"><div><span class="eyebrow dark">SOURCES & METHOD</span><h2>Ilaha xogta</h2></div></div>
-<ol class="source-list">
-<li><a href="https://www.ethiomet.gov.et/products/numerical-weather-prediction/daily-rainfall-exceptional-rainfall-and-temperature-forecast-for-26-28-dec2026/" target="_blank" rel="noopener noreferrer">EMI — Daily Rainfall, Exceptional Rainfall and Temperature Forecast, 26–28 Diseembar 2026; saadaasha roobka iyo khariidadaha heerkulka.</a></li>
-<li><a href="https://www.ethiomet.gov.et/weather/daily-weather-reports/daily-weather-report-december-25/" target="_blank" rel="noopener noreferrer">EMI — Daily Weather Report 26 Diseembar 2026; saadaasha 26 Diseembar, oo sheegaysa in bariga dalka laga filayo cimilo qalalan, qorrax leh oo dabayl leh, iyo roob 1–29 mm ah oo Dawa Zone ku jira.</a></li>
-<li><a href="https://www.ethiomet.gov.et/weather-warnings/" target="_blank" rel="noopener noreferrer">EMI — Weather Warnings; boggu wuxuu muujiyey “No active alerts currently” markii la hubiyey 26 Diseembar 2026, 08:24 EAT.</a></li>
-<li><a href="https://www.ethiomet.gov.et/products/ten-day-hydromet-bulletin/december-2nd-assessment-and-3rd-outlook-2026/" target="_blank" rel="noopener noreferrer">EMI — December 2nd Assessment and 3rd Outlook 2026; aragtida hydrometeorological ee 21–31 Diseembar, oo Ogaden basin ku tilmaamaysa socod biyo dusha sare oo yar ilaa qalalan.</a></li>
-<li><a href="https://www.ethiomet.gov.et/wp-content/uploads/2024/03/FINAL_ESIA-Report_for-DK-132kV-TL-Project-17042023.pdf#page=96" target="_blank" rel="noopener noreferrer">Ethiopian Electric Power — Environmental and Social Impact Assessment, Degehabur–Kebridehar 132kV project; xogta taariikhiga ah ee cimilada iyo jaantusyada xarunta.</a></li>
-</ol>
-<p class="muted">Habka tifaftirka: saadaasha maanta, xogta taariikhiga ah iyo digniinaha waa la kala saaray. Xogta heer gobol looma nisbaynayo magaalada. Xogta la hubiyey: 26 Diseembar 2026, 08:24 EAT. Heerka hubinta: saadaasha EMI 26–28 Diseembar, warbixinta maalinlaha ah ee 25 Diseembar, digniinaha rasmiga ah iyo aragtida hydrometeorological ee 21–31 Diseembar waa la eegay. Roobka Dawa Zone looma nisbayn Qabridahar. Heerkul iyo dabayl tiro leh oo magaalada gaar u ah lama helin. Xogta taariikhiga ah ee ESIA waa la kala saaray oo lama beddelin.</p>
-</section>
+<footer class="wx-footer">SGTVX24 Weather Desk · Kebri Dahar, Somali Region, Ethiopia.<br>Ilaha: sawirka saadaasha cimilada ee uu isticmaaluhu soo gudbiyey. Xogta waa in lagu xaqiijiyaa Ethiopian Meteorological Institute (EMI) ama adeeg cimilo oo la isku halayn karo. © 2026 SGTVX24.</footer>
 </main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="https://www.facebook.com/sgtvx24" target="_blank" rel="noopener noreferrer">Facebook</a><a href="news.html">Wararka</a><a href="research.html">Cilmi-baaris</a><a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
+<footer class="site-footer"><div class="footer-inner"><div><a class="footer-brand" href="index.html">SGTVX24</a><p>Independent News · Research · Analysis</p></div><div class="footer-links"><a href="https://www.facebook.com/sgtvx24" target="_blank" rel="noopener noreferrer">Facebook</a><a href="news.html">Wararka</a><a href="editorial-policy.html">Heerarka tifaftirka</a></div><div class="copyright">© 2026 SGTVX24.</div></div></footer>
 <script src="assets/site.js"></script>
 </body></html>
