@@ -31,6 +31,11 @@ body{background:#f4f7fb}
 .community-card button.secondary{background:#edf2f8;color:#243650}
 .community-card hr{border:0;border-top:1px solid var(--comm-line);margin:22px 0}
 .community-card form+form{margin-top:18px}
+.google-signin{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 16px!important;background:#fff!important;color:#263238!important;border:1px solid #d7dfeb!important;border-radius:10px!important;font-weight:750;box-shadow:0 1px 3px rgba(0,0,0,.06);margin:8px 0 14px!important}
+.google-signin:hover{background:#f8fafc!important;box-shadow:0 5px 14px rgba(20,40,70,.10)!important}
+.google-mark{font-size:1.15rem;font-weight:900;color:#4285f4;line-height:1}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#8290a3;font-size:.82rem;margin:12px 0}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--comm-line);flex:1}
 .community-card .muted,.muted{color:var(--comm-muted);font-size:.9rem;line-height:1.55}
 #members{grid-column:1/-1}
 .members-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
@@ -64,6 +69,8 @@ body{background:#f4f7fb}
 <section class="community-card" id="account">
 <h2>Akoon iyo profile</h2>
 <div id="auth-forms">
+<button type="button" id="google-signin" class="google-signin"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</button>
+<div class="auth-divider">ama email isticmaal</div>
 <form id="signup-form"><h3>Samee akoon</h3>
 <label for="signup-name">Magaca muuqanaya</label><input id="signup-name" maxlength="60" required>
 <label for="signup-user">Username (3–24 xaraf)</label><input id="signup-user" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" required>
@@ -126,6 +133,14 @@ body{background:#f4f7fb}
   const cleanEmail = value => clean(value).toLowerCase();
   const redirectUrl = window.location.origin + window.location.pathname;
   const validUrl = value => !value || /^https:\/\//i.test(value);
+  $("google-signin").addEventListener("click", async () => {
+    status("Waxaa laguugu wareejinayaa Google...");
+    const {error} = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {redirectTo: redirectUrl, queryParams: {prompt: "select_account"}}
+    });
+    if (error) { status("Gelitaanka Google wuu fashilmay: " + error.message); notify("Google login: " + error.message); }
+  });
   async function refreshAuth() {
     const {data, error} = await db.auth.getUser();
     if (error) { status("Xaaladda akoonka lama hubin: " + error.message); return; }
