@@ -113,3 +113,88 @@
     scanFailedImages();
   }
 })();
+
+
+/* SGTVX24 2.2 — lightweight accessibility and reading utilities */
+(function(){
+  "use strict";
+  function ready(fn){
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fn,{once:true});
+    else fn();
+  }
+  ready(function(){
+    /* Improve keyboard state for language controls. */
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      if(!button.hasAttribute("type")) button.type="button";
+      if(!button.hasAttribute("aria-pressed")) button.setAttribute("aria-pressed",String(button.classList.contains("active")));
+    });
+
+    /* Add lazy loading to editorial images without changing their source URLs. */
+    document.querySelectorAll("img").forEach(function(img){
+      if(!img.hasAttribute("loading") && !img.closest(".hero")) img.loading="lazy";
+      if(!img.hasAttribute("decoding")) img.decoding="async";
+    });
+
+    /* External links open safely in a new tab only when the author requested it. */
+    document.querySelectorAll('a[target="_blank"]').forEach(function(link){
+      var rel=(link.getAttribute("rel")||"").split(/\s+/).filter(Boolean);
+      ["noopener","noreferrer"].forEach(function(value){if(rel.indexOf(value)===-1)rel.push(value);});
+      link.setAttribute("rel",rel.join(" "));
+    });
+
+    /* Current year in any footer element explicitly marked for it. */
+    document.querySelectorAll("[data-current-year]").forEach(function(node){
+      node.textContent=String(new Date().getFullYear());
+    });
+
+    /* Reading progress for long articles; inserted only on article pages. */
+    var article=document.querySelector(".article-wrap,article.story,main article");
+    if(article){
+      var progress=document.createElement("div");
+      progress.className="reading-progress";
+      progress.setAttribute("role","progressbar");
+      progress.setAttribute("aria-label","Reading progress");
+      progress.setAttribute("aria-valuemin","0");
+      progress.setAttribute("aria-valuemax","100");
+      progress.setAttribute("aria-valuenow","0");
+      progress.innerHTML='<span></span>';
+      document.body.appendChild(progress);
+      var fill=progress.firstElementChild;
+      var ticking=false;
+      function updateProgress(){
+        var rect=article.getBoundingClientRect();
+        var total=Math.max(1,article.offsetHeight-window.innerHeight);
+        var amount=Math.max(0,Math.min(100,(-rect.top/total)*100));
+        fill.style.width=amount.toFixed(1)+"%";
+        progress.setAttribute("aria-valuenow",String(Math.round(amount)));
+        ticking=false;
+      }
+      window.addEventListener("scroll",function(){
+        if(!ticking){window.requestAnimationFrame(updateProgress);ticking=true;}
+      },{passive:true});
+      window.addEventListener("resize",updateProgress,{passive:true});
+      updateProgress();
+    }
+
+    /* Back-to-top control appears after the reader scrolls down. */
+    var topButton=document.createElement("button");
+    topButton.type="button";
+    topButton.className="back-to-top";
+    topButton.textContent="↑";
+    topButton.setAttribute("aria-label","Back to top");
+    topButton.hidden=true;
+    document.body.appendChild(topButton);
+    topButton.addEventListener("click",function(){
+      window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    });
+    var scrollTick=false;
+    function toggleTopButton(){
+      topButton.hidden=window.scrollY<500;
+      scrollTick=false;
+    }
+    window.addEventListener("scroll",function(){
+      if(!scrollTick){window.requestAnimationFrame(toggleTopButton);scrollTick=true;}
+    },{passive:true});
+    toggleTopButton();
+  });
+})();
