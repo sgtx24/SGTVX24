@@ -149,9 +149,25 @@ body{background:#f4f7fb}
     $("profile-panel").classList.toggle("hidden", !currentUser);
     if (currentUser) {
       $("signed-in-as").textContent = "Waxaad ku gashay: " + currentUser.email;
-      const {data: profile} = await db.from("profiles").select("username,display_name,bio").eq("id", currentUser.id).maybeSingle();
-      if (profile) { $("signed-in-as").textContent = "@" + profile.username + " · " + currentUser.email; $("profile-display").value = profile.display_name || ""; $("profile-avatar").value = profile.avatar_url || ""; $("profile-bio").value = profile.bio || ""; }
-      status("Waad ku xiran tahay Supabase.");
+      const {data: profile, error: profileError} = await db.from("profiles").select("username,display_name,avatar_url,bio").eq("id", currentUser.id).maybeSingle();
+      if (profileError) { status("Akoonka waa shaqaynayaa, balse profile-ka lama akhrin karin: " + profileError.message); return; }
+      if (profile) {
+        $("signed-in-as").textContent = "@" + profile.username + " · " + currentUser.email;
+        $("profile-display").value = profile.display_name || "";
+        $("profile-avatar").value = profile.avatar_url || "";
+        $("profile-bio").value = profile.bio || "";
+      } else {
+        const meta = currentUser.user_metadata || {};
+        const username = String(meta.username || ("user_" + currentUser.id.replace(/-/g,"").slice(0,10))).slice(0,24);
+        const displayName = String(meta.display_name || meta.full_name || meta.name || (currentUser.email || "Xubin").split("@")[0]).slice(0,60);
+        const {error: createError} = await db.from("profiles").insert({id:currentUser.id,username,display_name:displayName,bio:""});
+        if (createError) { status("Akoonka waa la sameeyey, laakiin profile-ka lama abuuri karin. Hubi Supabase RLS/trigger: " + createError.message); return; }
+        $("signed-in-as").textContent = "@" + username + " · " + currentUser.email;
+        $("profile-display").value = displayName;
+        $("profile-avatar").value = "";
+        $("profile-bio").value = "";
+      }
+      status("Akoonka iyo profile-ka waa diyaar.");
     } else status("Supabase waa la xiriiriyey. Gal ama samee akoon.");
   }
   $("signup-form").addEventListener("submit", async e => {
@@ -195,7 +211,9 @@ body{background:#f4f7fb}
   $("profile-form").addEventListener("submit", async e => {
     e.preventDefault(); if (!currentUser) return notify("Marka hore gal.");
     const avatar=clean($("profile-avatar").value); if (avatar && !/^https:\/\//i.test(avatar)) return notify("Link-ga sawirku waa inuu ku bilaabmaa https://");
-    const {error} = await db.from("profiles").update({display_name:clean($("profile-display").value),avatar_url:avatar||null,bio:clean($("profile-bio").value)}).eq("id",currentUser.id);
+    const meta = currentUser.user_metadata || {};
+    const username = String(meta.username || ("user_" + currentUser.id.replace(/-/g,"").slice(0,10))).slice(0,24);
+    const {error} = await db.from("profiles").upsert({id:currentUser.id,username,display_name:clean($("profile-display").value),avatar_url:avatar||null,bio:clean($("profile-bio").value)},{onConflict:"id"});
     if (error) return notify("Profile-ka lama kaydin: " + error.message);
     notify("Profile-ka waa la kaydiyey."); await refreshAuth();
   });
