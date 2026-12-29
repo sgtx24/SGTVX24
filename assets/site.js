@@ -198,3 +198,54 @@
     toggleTopButton();
   });
 })();
+
+
+/* SGTVX24 2.3 — reader preferences and locally saved stories */
+(function(){
+ "use strict";
+ var KEY="sgtvx24-saved-stories",THEME="sgtvx24-reader-theme";
+ function readSaved(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+ function writeSaved(items){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+ function ready(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn,{once:true});else fn()}
+ ready(function(){
+  var root=document.documentElement,tools=document.querySelector(".header-tools"),theme="light";
+  try{theme=localStorage.getItem(THEME)||"light"}catch(e){}
+  if(theme!=="dark")theme="light";
+  root.setAttribute("data-reader-theme",theme);
+  var themeBtn=null,savedBtn=null;
+  function refresh(){if(themeBtn)themeBtn.textContent=root.getAttribute("data-reader-theme")==="dark"?"☀ Iftiinka":"◐ Muuqaal madow";if(savedBtn)savedBtn.textContent="Kaydsan ("+readSaved().length+")"}
+  function showSaved(){
+   var old=document.querySelector(".saved-stories-panel");if(old){old.remove();return}
+   var panel=document.createElement("section");panel.className="saved-stories-panel";panel.setAttribute("aria-label","Wararka kaydsan");
+   var heading=document.createElement("h2");heading.textContent="Wararka aan kaydsaday";panel.appendChild(heading);
+   var items=readSaved();
+   if(!items.length){var empty=document.createElement("p");empty.textContent="Weli ma kaydsan warar.";panel.appendChild(empty)}
+   items.forEach(function(item){
+    var row=document.createElement("div"),link=document.createElement("a"),remove=document.createElement("button");
+    link.href=item.href;link.textContent=item.title||"War la kaydiyey";row.appendChild(link);
+    remove.type="button";remove.className="reader-tool";remove.textContent="Ka saar";
+    remove.addEventListener("click",function(){writeSaved(readSaved().filter(function(x){return x.href!==item.href}));panel.remove();showSaved();refresh()});
+    row.appendChild(remove);panel.appendChild(row);
+   });
+   var close=document.createElement("button");close.type="button";close.className="reader-tool";close.textContent="Xir";close.addEventListener("click",function(){panel.remove()});panel.appendChild(close);
+   document.body.appendChild(panel);
+  }
+  if(tools){
+   var bar=document.createElement("div");bar.className="reader-tools";
+   themeBtn=document.createElement("button");themeBtn.type="button";themeBtn.className="reader-tool";
+   savedBtn=document.createElement("button");savedBtn.type="button";savedBtn.className="reader-tool";
+   themeBtn.addEventListener("click",function(){var next=root.getAttribute("data-reader-theme")==="dark"?"light":"dark";root.setAttribute("data-reader-theme",next);try{localStorage.setItem(THEME,next)}catch(e){}refresh()});
+   savedBtn.addEventListener("click",showSaved);
+   bar.appendChild(themeBtn);bar.appendChild(savedBtn);tools.appendChild(bar);refresh();
+  }
+  document.querySelectorAll(".latest-card").forEach(function(card){
+   var link=card.matches("a")?card:card.querySelector("a[href]");if(!link)return;
+   var href=link.getAttribute("href");if(!href)return;
+   var title=(card.querySelector("h3")||link).textContent.trim();
+   var button=document.createElement("button");button.type="button";button.className="story-save";
+   function update(){var found=readSaved().some(function(x){return x.href===href});button.textContent=found?"✓ Waa la kaydiyey":"＋ Kaydi warkan";button.setAttribute("aria-pressed",String(found))}
+   button.addEventListener("click",function(){var items=readSaved(),i=items.findIndex(function(x){return x.href===href});if(i>=0)items.splice(i,1);else items.unshift({title:title,href:href});writeSaved(items);update();refresh()});
+   card.appendChild(button);update();
+  });
+ });
+})();
