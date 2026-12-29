@@ -398,3 +398,46 @@ body:has(.article-wrap) .site-header .container>a[href="../index.html"]::before{
 .news-search-section .news-search input:focus{outline:3px solid rgba(217,173,80,.25);border-color:#9a741f}
 .latest-card[hidden]{display:none!important}
 .search-status{min-height:20px}
+
+
+/* SGTVX24 2.2 — accessibility, mobile navigation and reading comfort */
+:root{color-scheme:light}
+html{scroll-padding-top:5rem}
+body{overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+button,a,input,select,textarea{touch-action:manipulation}
+button{font:inherit}
+:focus-visible{outline:3px solid #1677d2;outline-offset:3px}
+::selection{background:#f2d98d;color:#07182f}
+.main-nav{position:relative;z-index:20}
+.nav-inner{display:flex;align-items:center;gap:clamp(10px,2vw,22px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.nav-inner a{white-space:nowrap;flex:0 0 auto}
+.header-inner{gap:14px;flex-wrap:wrap}
+.header-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.languages{display:flex;gap:5px;align-items:center}
+.lang{min-width:38px;min-height:36px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;color:#07182f;font-weight:800;cursor:pointer}
+.lang.active{background:#d9ad50;border-color:#b88b2c;color:#07182f}
+.coverage-card,.latest-card,.story{min-width:0;overflow-wrap:anywhere}
+.coverage-card:focus-visible,.latest-card:focus-visible{outline-offset:4px}
+.news-search input,.news-search textarea{width:100%;max-width:100%;box-sizing:border-box}
+.ad-slot{box-sizing:border-box;max-width:100%}
+.site-footer a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ .header-inner{align-items:flex-start;padding:12px 14px}
+ .header-tools{width:100%;justify-content:space-between}
+ .nav-inner{padding:0 14px}
+ .hero{min-height:0}
+ .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+ .section-heading{gap:12px;align-items:flex-start}
+ .coverage-grid,.latest-grid{grid-template-columns:1fr}
+ .coverage-card{min-height:unset}
+}
+@media(min-width:701px){
+ .coverage-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+ .latest-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
