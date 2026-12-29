@@ -474,3 +474,32 @@ html[data-reader-theme="dark"] .story-save{background:#172a42;color:#f4e4bd}
 html[data-reader-theme="dark"] .saved-stories-panel{background:#142338;color:#e7edf5}
 html[data-reader-theme="dark"] .saved-stories-panel a{color:#f4e4bd;border-color:#33465e}
 @media(max-width:700px){.reader-tools{width:100%}.reader-tool{flex:1}}
+
+
+/* SGTVX24 v2.4 — modern responsive site search */
+.news-search{position:relative;z-index:5}
+.search-input-wrap{position:relative;display:flex;align-items:center;gap:8px}
+.search-input-wrap input{padding-right:48px!important;min-height:52px;font-size:16px!important;border-radius:8px!important;box-shadow:0 3px 12px rgba(10,28,50,.06)}
+.search-input-wrap input:focus{outline:3px solid rgba(194,151,61,.22);border-color:#b58a32;box-shadow:0 0 0 1px #b58a32}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#eef1f5;color:#24364b;font-size:23px;line-height:1;cursor:pointer}
+.search-clear:hover{background:#e2e7ed}
+.search-panel{position:absolute;top:calc(100% - 2px);left:0;right:0;z-index:30;background:#fff;border:1px solid #d8dee7;border-radius:0 0 10px 10px;box-shadow:0 16px 34px rgba(8,24,44,.16);overflow:hidden;max-height:min(65vh,560px);overflow-y:auto}
+.search-panel[hidden]{display:none}
+.search-panel-heading{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:#f5f7fa;color:#657286;font-size:10px;font-weight:800;letter-spacing:.09em}
+.search-count{color:#96701f;letter-spacing:0}
+.search-results-list{list-style:none;margin:0;padding:4px 0}
+.search-results-list li{margin:0;padding:0;border-top:1px solid #edf0f4}
+.search-result-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:13px 16px;text-decoration:none;color:#17283d}
+.search-result-link:hover,.search-result-link:focus{background:#f7f8fa;outline:2px solid #b58a32;outline-offset:-2px}
+.search-result-link strong{font-size:14px;line-height:1.45}
+.search-result-meta{font-size:10px;font-weight:800;letter-spacing:.05em;color:#9a741f;text-align:right}
+.search-result-summary{grid-column:1/-1;color:#657286;font-size:12px;line-height:1.55}
+.search-empty{display:flex;flex-direction:column;gap:5px;padding:20px 16px;color:#26384d;font-size:13px}
+.search-empty span{color:#68778a;font-size:12px}
+html[data-reader-theme="dark"] .search-panel{background:#172333;border-color:#39485a}
+html[data-reader-theme="dark"] .search-panel-heading{background:#202f41;color:#c5d0dd}
+html[data-reader-theme="dark"] .search-result-link{color:#f0f4f8}
+html[data-reader-theme="dark"] .search-result-link:hover,html[data-reader-theme="dark"] .search-result-link:focus{background:#24364a}
+html[data-reader-theme="dark"] .search-result-summary,html[data-reader-theme="dark"] .search-empty span{color:#b7c2d0}
+html[data-reader-theme="dark"] .search-clear{background:#35465a;color:#f4f6f8}
+@media(max-width:600px){.search-panel{max-height:60vh}.search-result-link{grid-template-columns:1fr;gap:4px}.search-result-meta{text-align:left}.news-search-section .section-heading{align-items:flex-start}}
