@@ -449,3 +449,28 @@ button{font:inherit}
 .back-to-top:hover{background:#0b347f}
 .back-to-top:focus-visible{outline:3px solid #16a9ff;outline-offset:3px}
 @media(max-width:480px){.back-to-top{right:12px;bottom:12px;width:42px;height:42px}}
+
+
+/* SGTVX24 2.3 — reader theme and saved-story tools */
+:root{--reader-bg:#ffffff;--reader-text:#17263a;--reader-card:#ffffff}
+html[data-reader-theme="dark"]{color-scheme:dark;--reader-bg:#0c1726;--reader-text:#e7edf5;--reader-card:#142338}
+html[data-reader-theme="dark"] body{background:var(--reader-bg);color:var(--reader-text)}
+html[data-reader-theme="dark"] .section,html[data-reader-theme="dark"] .latest-card,
+html[data-reader-theme="dark"] .coverage-card,html[data-reader-theme="dark"] .news-search,
+html[data-reader-theme="dark"] .site-footer{background:var(--reader-card);color:var(--reader-text);border-color:#2a3b52}
+html[data-reader-theme="dark"] .latest-card h3,html[data-reader-theme="dark"] .coverage-card h3,
+html[data-reader-theme="dark"] .section-heading h2,html[data-reader-theme="dark"] .news-search label{color:var(--reader-text)}
+html[data-reader-theme="dark"] .latest-card p,html[data-reader-theme="dark"] .coverage-card p{color:#b8c5d5}
+.reader-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.reader-tool{min-height:36px;padding:7px 10px;border:1px solid #c6a65e;border-radius:4px;background:#fff;color:#07182f;font-size:11px;font-weight:800;cursor:pointer}
+.reader-tool:hover{background:#fff5dc}
+html[data-reader-theme="dark"] .reader-tool{background:#172a42;color:#f4e4bd;border-color:#8c7138}
+.story-save{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 10px;border:1px solid #c6a65e;border-radius:4px;background:#fff;color:#07182f;font-size:11px;font-weight:800;cursor:pointer}
+html[data-reader-theme="dark"] .story-save{background:#172a42;color:#f4e4bd}
+.saved-stories-panel{position:fixed;z-index:10001;right:14px;top:90px;width:min(360px,calc(100vw - 28px));max-height:70vh;overflow:auto;padding:16px;border:1px solid #c6a65e;border-radius:8px;background:#fff;color:#17263a;box-shadow:0 12px 36px #07182f35}
+.saved-stories-panel h2{margin:0 0 12px;font-size:17px}
+.saved-stories-panel a{display:block;padding:10px 0;border-top:1px solid #e5eaf0;color:#102b50;font-size:13px;font-weight:700;text-decoration:none}
+.saved-stories-panel button{margin-top:10px}
+html[data-reader-theme="dark"] .saved-stories-panel{background:#142338;color:#e7edf5}
+html[data-reader-theme="dark"] .saved-stories-panel a{color:#f4e4bd;border-color:#33465e}
+@media(max-width:700px){.reader-tools{width:100%}.reader-tool{flex:1}}
