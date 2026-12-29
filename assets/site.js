@@ -88,3 +88,28 @@
     });
   });
 })();
+
+/* Hide failed image assets site-wide without leaving broken-image icons or empty image frames. */
+(function () {
+  "use strict";
+  function removeFailedImage(img) {
+    if (!img || img.dataset.imageFailed === "true") return;
+    img.dataset.imageFailed = "true";
+    img.hidden = true;
+    var visual = img.closest("figure.story-visual, figure.story-card-visual, .story-card-image");
+    if (visual) visual.hidden = true;
+  }
+  document.addEventListener("error", function (event) {
+    if (event.target && event.target.tagName === "IMG") removeFailedImage(event.target);
+  }, true);
+  function scanFailedImages() {
+    document.querySelectorAll("img").forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0) removeFailedImage(img);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scanFailedImages, { once: true });
+  } else {
+    scanFailedImages();
+  }
+})();
