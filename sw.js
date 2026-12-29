@@ -1,5 +1,5 @@
-/* SGTVX24 PWA service worker — v2.2.1 */
-const CACHE_NAME = "sgtvx24-shell-v2.2.1";
+/* SGTVX24 PWA service worker — v2.2.2 */
+const CACHE_NAME = "sgtvx24-shell-v2.2.2";
 const BASE = "/SGTVX24/";
 const SHELL = [
   BASE,
