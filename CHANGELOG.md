@@ -1,3 +1,16 @@
+## Version 3.1.1.3 — 30 December 2026
+
+### Updated
+- Expanded the shared language dictionary to include all main coverage categories.
+- Added translated labels for agriculture and livestock, aviation and transport, business and economy, climate and environment, culture and history, daily briefing, education and youth, energy and infrastructure, fact-checking, public health, humanitarian affairs, international relations, science and technology, and tobacco and public health.
+- Extended the language selector to older page headers that use the shared site container.
+- Bumped the service-worker cache to v3.1.1.3.
+
+### Translation integrity
+- Navigation and shared category labels are translated in Somali, English, Amharic and Arabic.
+- This update does not translate all 233 HTML page bodies or every news article. Article translations must be prepared and reviewed individually before being presented as complete translations.
+- The selected language does not alter facts, quotations, names, dates or source references.
+
 ## Version 3.1.1.2 — 30 December 2026
 
 ### Updated
