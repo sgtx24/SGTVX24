@@ -1,6 +1,6 @@
 # SGTVX24 — Official Website
 
-## Version 3.1.1.1 — Global newsroom and knowledge mission
+## Version 3.1.1.2 — Shared multilingual navigation
 
 SGTVX24 is an independent, responsive newsroom website built for GitHub Pages.
 
@@ -63,3 +63,9 @@ Repository: https://github.com/sgtx24/SGTVX24
 To publish, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/(root)**, then save. Confirm the deployment status before announcing changes as live.
 
 Website: https://sgtx24.github.io/SGTVX24/
+
+
+### Language support status
+- Site-wide language selector supports Somali, English, Amharic and Arabic.
+- Shared navigation labels and language notices follow the selected language.
+- Article bodies remain in their verified original publication language unless a reviewed translated edition is published; the selector does not silently machine-translate reporting.
