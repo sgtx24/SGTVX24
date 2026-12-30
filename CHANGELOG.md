@@ -1,3 +1,15 @@
+## Version 3.1.1.2 — 30 December 2026
+
+### Updated
+- Added a shared four-language navigation selector across site pages, including pages that previously lacked a language control.
+- Added Somali, English, Amharic and Arabic navigation labels.
+- Added a clear notice explaining when article text remains in its original publication language.
+- Updated the PWA cache version so visitors receive the latest shared language script.
+
+### Translation integrity
+- The language selector changes shared interface text; it does not claim to translate every article.
+- News and research articles must be translated and reviewed as separate editions before being labelled as translated.
+
 # SGTVX24 Changelog
 
 ## Version 3.1.1.1 — 30 December 2026
