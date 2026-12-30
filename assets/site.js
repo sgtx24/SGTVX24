@@ -255,16 +255,21 @@
 (function () {
   "use strict";
   var labels = {
-    so: {home:"Bogga hore",news:"Wararka",research:"Cilmi-baaris",analysis:"Falanqayn",library:"Raad-Reeb",about:"Nagu saabsan",standards:"Heerarka tifaftirka",independence:"Xeerka madaxbannaanida",community:"Bulshada",weather:"Cimilada Qabridahar",rates:"Sarifka lacagaha",vision:"Himilada",search:"Raadi",contact:"Xiriir",corrections:"Sixitaanno",privacy:"Asturnaanta",notice:"Ogeysiis: qoraalka maqaalka waxaa lagu soo bandhigayaa luuqaddii asalka ahayd haddii aan nuqul turjuman oo la hubiyey jirin."},
-    en: {home:"Home",news:"News",research:"Research",analysis:"Analysis",library:"Archive",about:"About",standards:"Editorial Standards",independence:"Editorial Independence",community:"Community",weather:"Qabridahar Weather",rates:"Exchange Rates",vision:"Our Vision",search:"Search",contact:"Contact",corrections:"Corrections",privacy:"Privacy",notice:"Notice: article text remains in its original publication language unless a reviewed translated edition is available."},
-    am: {home:"መነሻ",news:"ዜና",research:"ምርምር",analysis:"ትንታኔ",library:"ታሪክ ማህደር",about:"ስለ እኛ",standards:"የአርትዖት መስፈርቶች",independence:"የአርትዖት ነፃነት",community:"ማህበረሰብ",weather:"የቀብሪደሃር የአየር ሁኔታ",rates:"የምንዛሬ ተመኖች",vision:"ራዕያችን",search:"ፈልግ",contact:"ያግኙን",corrections:"ማስተካከያዎች",privacy:"ግላዊነት",notice:"ማስታወሻ፦ የተገመገመ ትርጉም ካልተዘጋጀ የጽሑፉ ዋና ቋንቋ ይጠበቃል።"},
-    ar: {home:"الرئيسية",news:"الأخبار",research:"البحوث",analysis:"التحليل",library:"الأرشيف",about:"من نحن",standards:"المعايير التحريرية",independence:"الاستقلال التحريري",community:"المجتمع",weather:"طقس قَبْرِدَهَار",rates:"أسعار الصرف",vision:"رؤيتنا",search:"بحث",contact:"اتصل بنا",corrections:"التصحيحات",privacy:"الخصوصية",notice:"تنبيه: يبقى نص المقال بلغته الأصلية ما لم تتوفر نسخة مترجمة ومراجعة."}
+    so: {home:"Bogga hore",news:"Wararka",research:"Cilmi-baaris",analysis:"Falanqayn",library:"Raad-Reeb",about:"Nagu saabsan",standards:"Heerarka tifaftirka",independence:"Xeerka madaxbannaanida",community:"Bulshada",weather:"Cimilada Qabridahar",rates:"Sarifka lacagaha",vision:"Himilada",search:"Raadi",contact:"Xiriir",corrections:"Sixitaanno",privacy:"Asturnaanta",agriculture:"Beeraha iyo xoolaha",aviation:"Duulimaad iyo gaadiid",economy:"Ganacsi iyo dhaqaale",climate:"Cimilo iyo deegaan",culture:"Dhaqan iyo taariikh",briefing:"Warbixin kooban",education:"Waxbarasho iyo dhalinyaro",energy:"Tamarta iyo kaabayaasha",factcheck:"Xaqiijinta xogta",health:"Caafimaadka dadweynaha",humanitarian:"Arrimaha bani'aadamnimo",relations:"Xiriirka caalamiga",science:"Saynis iyo tiknoolaji",tobacco:"Tubaako iyo caafimaadka",notice:"Ogeysiis: qoraalka maqaalka waxaa lagu soo bandhigayaa luuqaddii asalka ahayd haddii aan nuqul turjuman oo la hubiyey jirin."},
+    en: {home:"Home",news:"News",research:"Research",analysis:"Analysis",library:"Archive",about:"About",standards:"Editorial Standards",independence:"Editorial Independence",community:"Community",weather:"Qabridahar Weather",rates:"Exchange Rates",vision:"Our Vision",search:"Search",contact:"Contact",corrections:"Corrections",privacy:"Privacy",agriculture:"Agriculture & Livestock",aviation:"Aviation & Transport",economy:"Business & Economy",climate:"Climate & Environment",culture:"Culture & History",briefing:"Daily Briefing",education:"Education & Youth",energy:"Energy & Infrastructure",factcheck:"Fact-checking",health:"Public Health",humanitarian:"Humanitarian Affairs",relations:"International Relations",science:"Science & Technology",tobacco:"Tobacco & Public Health",notice:"Notice: article text remains in its original publication language unless a reviewed translated edition is available."},
+    am: {home:"መነሻ",news:"ዜና",research:"ምርምር",analysis:"ትንታኔ",library:"ታሪክ ማህደር",about:"ስለ እኛ",standards:"የአርትዖት መስፈርቶች",independence:"የአርትዖት ነፃነት",community:"ማህበረሰብ",weather:"የቀብሪደሃር የአየር ሁኔታ",rates:"የምንዛሬ ተመኖች",vision:"ራዕያችን",search:"ፈልግ",contact:"ያግኙን",corrections:"ማስተካከያዎች",privacy:"ግላዊነት",agriculture:"ግብርናና እንስሳት",aviation:"አቪዬሽንና ትራንስፖርት",economy:"ንግድና ኢኮኖሚ",climate:"የአየር ንብረትና አካባቢ",culture:"ባህልና ታሪክ",briefing:"ዕለታዊ ማጠቃለያ",education:"ትምህርትና ወጣቶች",energy:"ኃይልና መሠረተ ልማት",factcheck:"የእውነታ ማረጋገጫ",health:"የሕዝብ ጤና",humanitarian:"ሰብአዊ ጉዳዮች",relations:"ዓለም አቀፍ ግንኙነት",science:"ሳይንስና ቴክኖሎጂ",tobacco:"ትምባሆና የሕዝብ ጤና",notice:"ማስታወሻ፦ የተገመገመ ትርጉም ካልተዘጋጀ የጽሑፉ ዋና ቋንቋ ይጠበቃል።"},
+    ar: {home:"الرئيسية",news:"الأخبار",research:"البحوث",analysis:"التحليل",library:"الأرشيف",about:"من نحن",standards:"المعايير التحريرية",independence:"الاستقلال التحريري",community:"المجتمع",weather:"طقس قَبْرِدَهَار",rates:"أسعار الصرف",vision:"رؤيتنا",search:"بحث",contact:"اتصل بنا",corrections:"التصحيحات",privacy:"الخصوصية",agriculture:"الزراعة والثروة الحيوانية",aviation:"الطيران والنقل",economy:"الأعمال والاقتصاد",climate:"المناخ والبيئة",culture:"الثقافة والتاريخ",briefing:"موجز يومي",education:"التعليم والشباب",energy:"الطاقة والبنية التحتية",factcheck:"التحقق من المعلومات",health:"الصحة العامة",humanitarian:"الشؤون الإنسانية",relations:"العلاقات الدولية",science:"العلوم والتكنولوجيا",tobacco:"التبغ والصحة العامة",notice:"تنبيه: يبقى نص المقال بلغته الأصلية ما لم تتوفر نسخة مترجمة ومراجعة."}
   };
   var hrefKeys = {
     "index.html":"home","news.html":"news","research.html":"research","analysis.html":"analysis",
     "raad-reeb.html":"library","about.html":"about","editorial-policy.html":"standards",
     "editorial-independence.html":"independence","community.html":"community","weather.html":"weather",
-    "exchange-rates.html":"rates","vision.html":"vision","corrections.html":"corrections","privacy.html":"privacy"
+    "exchange-rates.html":"rates","vision.html":"vision","corrections.html":"corrections","privacy.html":"privacy",
+    "agriculture-livestock.html":"agriculture","aviation-transport.html":"aviation","business-economy.html":"economy",
+    "climate-environment.html":"climate","culture-history.html":"culture","daily-briefing.html":"briefing",
+    "education-youth.html":"education","energy-infrastructure.html":"energy","fact-check.html":"factcheck",
+    "health-public.html":"health","humanitarian-affairs.html":"humanitarian","international-relations.html":"relations",
+    "science-technology.html":"science","tobacco-public-health.html":"tobacco"
   };
   function selected() {
     try { var value=localStorage.getItem("sgtvx24-language"); if(labels[value]) return value; } catch(e) {}
@@ -296,7 +301,7 @@
   document.addEventListener("DOMContentLoaded",function(){
     var lang=selected();
     if(!document.querySelector(".languages")) {
-      var header=document.querySelector(".header-inner");
+      var header=document.querySelector(".header-inner, .site-header .container");
       if(header) {
         var group=document.createElement("div");
         group.className="languages";
