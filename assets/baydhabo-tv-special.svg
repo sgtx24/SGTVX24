@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">SGTVX24 TV Special: Baydhabo</title><desc id="desc">Sawir xogeed muujinaya Baydhabo, khilaafka siyaasadeed iyo amniga shacabka.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07182f"/><stop offset="1" stop-color="#153c61"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d2a84e"/><stop offset="1" stop-color="#f0d58c"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#bg)"/><path d="M0 490 Q210 420 390 485 T780 470 T1200 430 V675 H0Z" fill="#0a2744" opacity=".8"/><g opacity=".18" fill="#fff"><path d="M780 0h420v675H930z"/><circle cx="1030" cy="150" r="230" fill="none" stroke="#fff" stroke-width="2"/><circle cx="1030" cy="150" r="170" fill="none" stroke="#fff" stroke-width="2"/></g>
+<rect x="72" y="74" width="12" height="90" fill="url(#gold)"/><text x="110" y="112" fill="#f0d58c" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="5">SGTVX24 · TV SPECIAL REPORT</text>
+<text x="105" y="285" fill="#fff" font-family="Arial,sans-serif" font-size="104" font-weight="800">BAYDHABO</text>
+<text x="110" y="350" fill="#f0d58c" font-family="Arial,sans-serif" font-size="37" font-weight="700">DAGAAL SIYAASADEED IYO KHATAR AMNI</text>
+<path d="M110 395h720" stroke="#d2a84e" stroke-width="3"/>
+<g font-family="Arial,sans-serif" font-size="23" fill="#fff"><text x="110" y="450">Khilaafka federaalka</text><text x="430" y="450">Eedeymo shisheeye</text><text x="790" y="450">Amniga shacabka</text></g>
+<g fill="#d2a84e"><circle cx="94" cy="442" r="6"/><circle cx="414" cy="442" r="6"/><circle cx="774" cy="442" r="6"/></g>
+<text x="110" y="600" fill="#c7d5e5" font-family="Arial,sans-serif" font-size="20">30 DISEMBAR 2026  |  FALANQAYN TIFAFTIREED</text>
+<text x="1090" y="600" fill="#f0d58c" font-family="Arial,sans-serif" font-size="18" text-anchor="end">XOG SUgan · FALANQAYN QOTO DHEER</text>
+</svg>
