@@ -249,3 +249,73 @@
   });
  });
 })();
+
+
+/* SGTVX24 multilingual navigation support — shared across every page. */
+(function () {
+  "use strict";
+  var labels = {
+    so: {home:"Bogga hore",news:"Wararka",research:"Cilmi-baaris",analysis:"Falanqayn",library:"Raad-Reeb",about:"Nagu saabsan",standards:"Heerarka tifaftirka",independence:"Xeerka madaxbannaanida",community:"Bulshada",weather:"Cimilada Qabridahar",rates:"Sarifka lacagaha",vision:"Himilada",search:"Raadi",contact:"Xiriir",corrections:"Sixitaanno",privacy:"Asturnaanta",notice:"Ogeysiis: qoraalka maqaalka waxaa lagu soo bandhigayaa luuqaddii asalka ahayd haddii aan nuqul turjuman oo la hubiyey jirin."},
+    en: {home:"Home",news:"News",research:"Research",analysis:"Analysis",library:"Archive",about:"About",standards:"Editorial Standards",independence:"Editorial Independence",community:"Community",weather:"Qabridahar Weather",rates:"Exchange Rates",vision:"Our Vision",search:"Search",contact:"Contact",corrections:"Corrections",privacy:"Privacy",notice:"Notice: article text remains in its original publication language unless a reviewed translated edition is available."},
+    am: {home:"መነሻ",news:"ዜና",research:"ምርምር",analysis:"ትንታኔ",library:"ታሪክ ማህደር",about:"ስለ እኛ",standards:"የአርትዖት መስፈርቶች",independence:"የአርትዖት ነፃነት",community:"ማህበረሰብ",weather:"የቀብሪደሃር የአየር ሁኔታ",rates:"የምንዛሬ ተመኖች",vision:"ራዕያችን",search:"ፈልግ",contact:"ያግኙን",corrections:"ማስተካከያዎች",privacy:"ግላዊነት",notice:"ማስታወሻ፦ የተገመገመ ትርጉም ካልተዘጋጀ የጽሑፉ ዋና ቋንቋ ይጠበቃል።"},
+    ar: {home:"الرئيسية",news:"الأخبار",research:"البحوث",analysis:"التحليل",library:"الأرشيف",about:"من نحن",standards:"المعايير التحريرية",independence:"الاستقلال التحريري",community:"المجتمع",weather:"طقس قَبْرِدَهَار",rates:"أسعار الصرف",vision:"رؤيتنا",search:"بحث",contact:"اتصل بنا",corrections:"التصحيحات",privacy:"الخصوصية",notice:"تنبيه: يبقى نص المقال بلغته الأصلية ما لم تتوفر نسخة مترجمة ومراجعة."}
+  };
+  var hrefKeys = {
+    "index.html":"home","news.html":"news","research.html":"research","analysis.html":"analysis",
+    "raad-reeb.html":"library","about.html":"about","editorial-policy.html":"standards",
+    "editorial-independence.html":"independence","community.html":"community","weather.html":"weather",
+    "exchange-rates.html":"rates","vision.html":"vision","corrections.html":"corrections","privacy.html":"privacy"
+  };
+  function selected() {
+    try { var value=localStorage.getItem("sgtvx24-language"); if(labels[value]) return value; } catch(e) {}
+    return "so";
+  }
+  function applySharedLanguage(lang) {
+    var dict=labels[lang]||labels.so;
+    document.querySelectorAll(".main-nav a, .footer-links a, .mobile-nav a, .bottom-nav a").forEach(function(a) {
+      var href=(a.getAttribute("href")||"").split("#")[0].replace(/^.*\//,"");
+      var key=hrefKeys[href];
+      if (key && dict[key]) a.textContent=dict[key];
+      else if ((a.getAttribute("href")||"").indexOf("#homepage-news-search")===0) a.textContent=dict.search;
+      else if ((a.getAttribute("href")||"").indexOf("#contact")!==-1) a.textContent=dict.contact;
+    });
+    var notice=document.getElementById("sgtvx24-language-notice");
+    if(!notice) {
+      notice=document.createElement("aside");
+      notice.id="sgtvx24-language-notice";
+      notice.setAttribute("role","note");
+      notice.style.cssText="max-width:1180px;margin:10px auto;padding:9px 14px;border:1px solid rgba(180,145,70,.35);border-radius:8px;font-size:13px;line-height:1.5;color:inherit;background:rgba(180,145,70,.07)";
+      var header=document.querySelector(".site-header");
+      if(header && header.parentNode) header.parentNode.insertBefore(notice,header.nextSibling);
+      else document.body.insertBefore(notice,document.body.firstChild);
+    }
+    notice.textContent=dict.notice;
+    notice.lang=lang;
+    notice.dir=lang==="ar"?"rtl":"ltr";
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    var lang=selected();
+    if(!document.querySelector(".languages")) {
+      var header=document.querySelector(".header-inner");
+      if(header) {
+        var group=document.createElement("div");
+        group.className="languages";
+        group.setAttribute("aria-label","Choose language");
+        [["so","SO"],["en","EN"],["am","አማ"],["ar","ع"]].forEach(function(item){
+          var button=document.createElement("button");
+          button.type="button"; button.className="lang"; button.dataset.lang=item[0]; button.textContent=item[1];
+          group.appendChild(button);
+        });
+        header.appendChild(group);
+      }
+    }
+    applySharedLanguage(lang);
+    document.querySelectorAll("[data-lang]").forEach(function(button){
+      button.addEventListener("click",function(){
+        var next=button.getAttribute("data-lang");
+        if(!labels[next]) return;
+        applySharedLanguage(next);
+      });
+    });
+  });
+})();
