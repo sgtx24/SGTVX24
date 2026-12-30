@@ -1,10 +1,10 @@
-/* SGTVX24 PWA service worker — v2.2.2 */
-const CACHE_NAME = "sgtvx24-shell-v2.2.2";
+/* SGTVX24 PWA service worker — v3.1.1.1 */
+const CACHE_NAME = "sgtvx24-shell-v3.1.1.1";
 const BASE = "/SGTVX24/";
 const SHELL = [
   BASE,
   BASE + "index.html",
-  BASE + "news.html",
+  BASE + "news.html",\n  BASE + "vision.html",\n  BASE + "vision-en.html",\n  BASE + "vision-am.html",\n  BASE + "vision-ar.html",
   BASE + "offline.html",
   BASE + "assets/style.css",
   BASE + "assets/site.js",
