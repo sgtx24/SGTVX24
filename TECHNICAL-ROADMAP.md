@@ -1,9 +1,9 @@
 # SGTVX24 Technical Roadmap
 
-Version: 3.0  
+Version: 3.1.1.1  
 Hosting target: GitHub Pages (static website)
 
-## 1. Approved core stack
+## 1. Strategic direction\n\nSGTVX24 is developing toward an independent global newsroom supported by a research centre and public-knowledge platform. Seven pillars: global newsroom, research institute, Raad-Reeb digital library, public knowledge, fact-checking, transparency and four-language publishing (Somali, English, Amharic and Arabic). These are roadmap goals; do not describe planned services as operational until verified.\n\n## 2. Approved core stack
 
 - HTML5: semantic page structure.
 - CSS3: responsive design, design tokens, themes and accessible states.
@@ -16,7 +16,7 @@ Hosting target: GitHub Pages (static website)
 - GitHub Actions: automated validation and quality checks.
 - Schema.org JSON-LD: structured metadata for eligible articles and organization pages.
 
-## 2. Quality requirements
+## 3. Quality requirements
 
 - Mobile-first responsive layout.
 - Keyboard navigation and visible focus.
@@ -30,7 +30,7 @@ Hosting target: GitHub Pages (static website)
 - Illustrative images must never be presented as authentic event photographs.
 - Corrections must be visible and traceable.
 
-## 3. GitHub Pages compatibility
+## 4. GitHub Pages compatibility
 
 The production website is static. HTML, CSS, JavaScript, JSON, XML and static assets run directly on GitHub Pages.
 
@@ -41,7 +41,7 @@ The following are not executed by GitHub Pages itself:
 
 If SGTVX24 later needs secure accounts, a newsroom CMS, moderated comments, private submissions or a database, choose a separately hosted backend. Keep credentials out of the public repository and use least-privilege access.
 
-## 4. Suggested repository structure
+## 5. Suggested repository structure
 
 ```text
 SGTVX24/
@@ -75,7 +75,7 @@ SGTVX24/
 
 This is the target organization; do not move existing files without checking every page reference and service-worker cache entry.
 
-## 5. Implementation order
+## 6. Implementation order
 
 1. Preserve the current working website and official brand assets.
 2. Validate HTML, CSS, JavaScript, JSON and XML.
@@ -85,7 +85,7 @@ This is the target organization; do not move existing files without checking eve
 6. Add automated checks in GitHub Actions.
 7. Consider a hosted backend only when a real feature requires it.
 
-## 6. Release checklist
+## 7. Release checklist
 
 - [ ] Main pages load on mobile and desktop.
 - [ ] No broken internal links or images.
