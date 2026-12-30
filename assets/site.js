@@ -314,6 +314,7 @@
       button.addEventListener("click",function(){
         var next=button.getAttribute("data-lang");
         if(!labels[next]) return;
+        try { localStorage.setItem("sgtvx24-language",next); } catch(e) {}
         applySharedLanguage(next);
       });
     });
