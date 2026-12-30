@@ -43,13 +43,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @media(max-width:420px){.principles-list a{grid-template-columns:25px 1fr}.principles-list a em{grid-column:2}}
 
 
-/* SGTVX24 numbered footer sections */
-.footer-section-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin:24px 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
-.footer-section-nav a{display:flex;align-items:center;gap:11px;padding:11px 5px;color:#dce5f2;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;transition:color .2s,background .2s}
-.footer-section-nav a:hover,.footer-section-nav a:focus-visible{color:#e4bd64;background:rgba(210,169,75,.1);outline:2px solid #d2a94b;outline-offset:1px}
-.footer-section-nav b{color:#d2a94b;font-size:11px;min-width:22px}
-@media(max-width:600px){.footer-section-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
-@media(max-width:360px){.footer-section-nav{grid-template-columns:1fr}}
+/* SGTVX24 v2.3.1.0: compact, accessible blue-and-gold footer */
+.footer-icon-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:24px 0;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-icon-nav a,.footer-social-links a{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 9px;border:1px solid rgba(255,255,255,.13);border-radius:8px;color:#e4eaf3;text-decoration:none;font-size:13px;transition:color .2s,border-color .2s,background .2s}
+.footer-icon-nav a:hover,.footer-icon-nav a:focus-visible,.footer-social-links a:hover,.footer-social-links a:focus-visible{color:#f0cc78;border-color:#d2a94b;background:rgba(210,169,75,.1);outline:2px solid #d2a94b;outline-offset:2px}
+.footer-icon-nav svg,.footer-social-links svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-social-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.footer-social-links a{justify-content:flex-start}
+.site-version{color:#dce5f2}
+@media(max-width:600px){.footer-icon-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.footer-icon-nav a{justify-content:flex-start;padding:11px 10px}}
+@media(max-width:360px){.footer-icon-nav{grid-template-columns:1fr}}
 
 .latest-updated{margin:8px 0 0;color:var(--muted);font-size:11px}
 .latest-updated time{font-weight:700;color:var(--navy)}
@@ -155,25 +158,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="footer-inner">
 <div><a class="footer-brand" href="index.html">SGTVX24 <span class="verified-mark verified-mark-footer" role="img" aria-label="Astaanta aqoonsiga mareegta SGTVX24">✓</span></a><p>Independent News · Research · Analysis</p></div>
 
-<nav class="footer-section-nav" aria-label="Qaybaha SGTVX24">
-<a href="index.html"><b>01</b><span>Bogga hore</span></a>
-<a href="news.html"><b>02</b><span>Wararka</span></a>
-<a href="research.html"><b>03</b><span>Cilmi-baaris</span></a>
-<a href="raad-reeb.html"><b>04</b><span>Raad-Reeb</span></a>
-<a href="analysis.html"><b>05</b><span>Falanqayn</span></a>
-<a href="epstein-case.html"><b>06</b><span>Kiiska Epstein</span></a>
-<a href="exchange-rates.html"><b>07</b><span>Sarifka lacagaha</span></a>
-<a href="weather.html"><b>08</b><span>Cimilada Qabridahar</span></a>
-<a href="community.html"><b>09</b><span>Bulshada</span></a>
-<a href="editorial-policy.html"><b>10</b><span>Heerarka tifaftirka</span></a>
-<a href="editorial-independence.html"><b>11</b><span>Xeerka madaxbannaanida</span></a>
-<a href="about.html"><b>12</b><span>Nagu saabsan</span></a>
-<a href="corrections.html"><b>13</b><span>Sixitaanno</span></a>
-<a href="privacy.html"><b>14</b><span>Asturnaanta</span></a>
-<a href="#homepage-news-search"><b>15</b><span>Raadi</span></a>
+<nav class="footer-icon-nav" aria-label="SGTVX24 quick links">
+<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Bogga hore</span></a>
+<a href="news.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><span>Wararka</span></a>
+<a href="#homepage-news-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Raadi</span></a>
+<a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg><span>Nagu saabsan</span></a>
+<a href="about.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Xiriir</span></a>
 </nav>
-<div class="footer-links"><a href="editorial-policy.html" data-i18n="navStandards">Heerarka tifaftirka</a><a href="corrections.html" data-i18n="corrections">Sixitaanno</a><a href="privacy.html" data-i18n="privacy">Asturnaanta</a></div>
-<div class="copyright">© 2026 SGTVX24. <span data-i18n="rights">Xuquuqda way dhowran tahay.</span><br><span data-i18n="disclaimer">Madal warbaahineed madax-bannaan.</span><br><span class="site-version">Nooca mareegta: <strong>SGTVX24 v2.8</strong> · Navigation & Footer Restored</span></div>
+<div class="footer-social-links" aria-label="Raac SGTVX24">
+<a href="https://www.facebook.com/sgtvx24" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5c-.8-.1-1.8-.2-3-.2-3 0-5 1.8-5 5.2V9H7v4h3v8z"/></svg><span>Facebook</span></a>
+<a href="feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="1"/></svg><span>RSS Feed</span></a>
+<a href="editorial-policy.html">Heerarka tifaftirka</a><a href="corrections.html">Sixitaanno</a><a href="privacy.html">Asturnaanta</a>
+</div>
+<div class="copyright">© 2026 SGTVX24. <span data-i18n="rights">Xuquuqda way dhowran tahay.</span><br><span data-i18n="disclaimer">Madal warbaahineed madax-bannaan.</span><br><span class="site-version">Nooca mareegta: <strong>SGTVX24 v2.3.1.0</strong> · Responsive Blue & Gold Footer</span></div>
 </div></footer>
 <script src="assets/site.js"></script>
 <script src="assets/home-search.js"></script>
