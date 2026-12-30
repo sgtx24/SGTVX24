@@ -1,6 +1,6 @@
 # SGTVX24 — Official Website
 
-## Version 3.0 — Technical foundation and quality roadmap
+## Version 3.1.1.1 — Global newsroom and knowledge mission
 
 SGTVX24 is an independent, responsive newsroom website built for GitHub Pages.
 
@@ -21,8 +21,8 @@ SGTVX24 is an independent, responsive newsroom website built for GitHub Pages.
 - `SECURITY.md` — responsible security reporting and safe development rules.
 - `schemas/article.schema.json` — validation contract for article metadata.
 
-## Website sections
-- `index.html` — homepage and coverage overview
+## Strategic mission\n\nSGTVX24 aims to grow beyond a news website into an independent global newsroom with a research centre and public-knowledge platform. Its seven pillars are global reporting, research, Raad-Reeb digital archive, public knowledge, fact-checking, transparency and four-language publishing (Somali, English, Amharic and Arabic). This is a roadmap, not a claim that every planned service is already operational.\n\n## Website sections
+- `index.html` — homepage and coverage overview\n- `vision.html` — strategic mission and seven development pillars
 - `news.html` — newsroom and dated reports
 - `research.html` — research desk
 - `analysis.html` — analysis desk
